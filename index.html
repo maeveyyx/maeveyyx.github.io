@@ -539,6 +539,62 @@
     }
     dialog .lb-actions button:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
 
+    /* Badminton Invite Dialog */
+    #badminton-dialog {
+      width: min(440px, 92vw);
+      padding: 24px 26px;
+      border-radius: 12px;
+    }
+    #badminton-dialog h3 { font-size: 22px; margin: 0 0 6px; }
+    #badminton-dialog p { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+    #badminton-dialog textarea {
+      width: 100%;
+      min-height: 90px;
+      font: 14px/1.6 var(--sans);
+      color: var(--ink-strong);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      resize: vertical;
+      margin-bottom: 14px;
+    }
+    .bm-email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f6f7f9;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--ink-strong);
+    }
+    .bm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bm-btn {
+      font: 13.5px/1 var(--sans);
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-strong);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bm-btn:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
+    .bm-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .bm-btn.primary:hover { background: #1f3f85; color: #fff; }
+    .bm-close {
+      float: right;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--subtle);
+      padding: 2px 6px;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--line);
@@ -1203,7 +1259,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
         <img width="186" alt="Pink badminton doll with a racket and shuttlecock" src="portfolio_assets/badminton.webp">
         <div><h2><span data-lang="en">Always up for a game.</span><span data-lang="zh">随时欢迎约球。</span></h2>
         <p><span data-lang="en">If we ever meet at a conference, bring your racket.</span><span data-lang="zh">要是哪天我们在学术会议上碰面，记得带上球拍。</span></p>
-        <a href="mailto:yyxmaeve@gmail.com?subject=Badminton"><span data-lang="en">Let’s play ↗</span><span data-lang="zh">约我打球 ↗</span></a></div>
+        <button type="button" onclick="openBadmintonDialog()" style="color:var(--accent);font-weight:500;"><span data-lang="en">Let’s play ↗</span><span data-lang="zh">约我打球 ↗</span></button></div>
       </div>
       <h2 class="photo-label"><span data-lang="en">Photo journal</span><span data-lang="zh">摄影日记</span></h2>
       <div class="filter-bar" role="tablist" aria-label="Filter photo gallery">
@@ -1329,6 +1385,22 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       </div>
     </footer>
   </div>
+
+  <!-- Badminton Email Invite Dialog -->
+  <dialog id="badminton-dialog" onclick="if (event.target === this) this.close()">
+    <button type="button" class="bm-close" onclick="document.getElementById('badminton-dialog').close()" aria-label="Close">×</button>
+    <h3><span data-lang="en">Let’s play badminton</span><span data-lang="zh">约我打球</span></h3>
+    <p><span data-lang="en">Copy my email, open Gmail directly, or launch your mail app.</span><span data-lang="zh">可以直接复制邮箱、打开 Gmail 写信，或拉起你的默认邮件应用。</span></p>
+    <div class="bm-email-row">
+      <span>yyxmaeve@gmail.com</span>
+      <button type="button" class="bm-btn" id="bm-copy-btn" onclick="copyBadmintonEmail()" style="padding:6px 10px;font-size:12.5px;"><span data-lang="en">Copy</span><span data-lang="zh">复制</span></button>
+    </div>
+    <textarea id="bm-msg" placeholder="想约的时间 / 地点 / 留言…"></textarea>
+    <div class="bm-actions">
+      <a class="bm-btn primary" id="bm-gmail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=yyxmaeve@gmail.com&su=Badminton" target="_blank" rel="noopener noreferrer"><span data-lang="en">Open Gmail ↗</span><span data-lang="zh">打开 Gmail 写信 ↗</span></a>
+      <a class="bm-btn" id="bm-mailto-link" href="mailto:yyxmaeve@gmail.com?subject=Badminton"><span data-lang="en">Mail App</span><span data-lang="zh">邮件应用</span></a>
+    </div>
+  </dialog>
 
   <!-- Lightbox -->
   <dialog id="lightbox" onclick="if (event.target === this) this.close()">
@@ -1476,6 +1548,44 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       currentPhotoIndex = (currentPhotoIndex + delta + list.length) % list.length;
       openDialog(list[currentPhotoIndex]);
     }
+
+    function syncBadmintonLinks() {
+      const msg = (document.getElementById('bm-msg')?.value || '').trim();
+      const body = encodeURIComponent(msg);
+      const su = encodeURIComponent('Badminton');
+      const g = document.getElementById('bm-gmail-link');
+      const m = document.getElementById('bm-mailto-link');
+      if (g) g.href = `https://mail.google.com/mail/?view=cm&fs=1&to=yyxmaeve@gmail.com&su=${su}${body ? '&body=' + body : ''}`;
+      if (m) m.href = `mailto:yyxmaeve@gmail.com?subject=${su}${body ? '&body=' + body : ''}`;
+    }
+
+    function openBadmintonDialog() {
+      const lang = document.documentElement.getAttribute('data-ui') || 'en';
+      const ta = document.getElementById('bm-msg');
+      if (ta && !ta.value.trim()) {
+        ta.value = lang === 'zh'
+          ? 'Hi 怡雪，想约你一起打羽毛球！时间/地点：'
+          : 'Hi Yixue, would love to play badminton sometime! When/where: ';
+      }
+      syncBadmintonLinks();
+      const dlg = document.getElementById('badminton-dialog');
+      if (dlg && !dlg.open) dlg.showModal();
+    }
+
+    function copyBadmintonEmail() {
+      const btn = document.getElementById('bm-copy-btn');
+      const lang = document.documentElement.getAttribute('data-ui') || 'en';
+      const done = () => {
+        const prev = btn.innerHTML;
+        btn.textContent = lang === 'zh' ? '已复制 ✓' : 'Copied ✓';
+        setTimeout(() => { btn.innerHTML = prev; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('yyxmaeve@gmail.com').then(done).catch(() => {});
+      }
+    }
+
+    document.getElementById('bm-msg')?.addEventListener('input', syncBadmintonLinks);
 
     window.addEventListener('keydown', e => {
       const dlg = document.getElementById('lightbox');
