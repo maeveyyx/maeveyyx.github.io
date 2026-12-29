@@ -191,6 +191,11 @@
 .fusion-col h4 { font: 600 14px/1.4 var(--sans); margin: 0 0 10px; color: var(--ink-strong); }
 .fusion-svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
 
+/* Roofline Explorer */
+.roofline-wrap { width: 100%; overflow-x: auto; }
+.roofline-svg { width: 100%; height: auto; display: block; min-width: 560px; cursor: ew-resize; touch-action: none; user-select: none; }
+.rf-op-note { font-size: 13.5px; color: var(--muted); line-height: 1.62; margin: 12px 0 0; }
+
 /* Inference Receipt */
 .receipt-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; align-items: start; }
 .receipt-paper {
