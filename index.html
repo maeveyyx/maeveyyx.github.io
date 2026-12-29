@@ -612,6 +612,96 @@
       .filter-bar { gap: 12px; }
       dialog .bar { flex-direction: column; }
     }
+
+    /* Restored playful Life collage & featured gallery grid */
+    .life-preview { grid-template-columns: minmax(0, 1fr) 1.35fr; gap: 32px; }
+    .life-collage {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      height: 272px;
+    }
+    .life-collage a {
+      display: block;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fafafa;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+    .life-collage a.main-shot { grid-row: 1 / -1; }
+    .life-collage img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .life-collage a:hover { transform: translateY(-3px) rotate(-0.6deg); box-shadow: 0 12px 24px rgba(17,18,20,0.08); }
+    .life-collage a:nth-child(2):hover { transform: translateY(-3px) rotate(1deg); }
+    .life-collage a:nth-child(3):hover { transform: translateY(-3px) rotate(-1deg); }
+    .life-collage a:hover img { transform: scale(1.05); }
+
+    .filter-bar { gap: 8px; border-bottom: 0; padding-bottom: 0; margin: 18px 0 34px; }
+    .filter-bar button {
+      font-size: 13.5px;
+      color: var(--muted);
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .filter-bar button:hover { border-color: var(--accent); color: var(--ink-strong); }
+    .filter-bar button.active { background: var(--ink-strong); border-color: var(--ink-strong); color: #fff; }
+    .gallery-group { border-top: 0; padding-top: 0; margin: 0 0 48px; }
+    .gallery-group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .gallery-group-head h2 { font-size: 24px; margin: 0; }
+    .gallery-group-head .group-note { margin: 0; font-size: 14px; color: var(--muted); }
+    .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+    .photos button { text-align: left; display: flex; flex-direction: column; }
+    .photos .img-frame {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .photos img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .photos img.top { object-position: 50% 22%; }
+    .photos img.contain-soft { object-fit: contain; background: #f8f8f8; }
+    .photos button.featured { grid-column: 1 / -1; }
+    .photos button.featured img { aspect-ratio: 2.2; object-position: center 48%; }
+    .photos button:hover .img-frame { border-color: #b7c8ea; box-shadow: 0 10px 24px rgba(17,18,20,0.06); }
+    .photos button:hover img { transform: scale(1.035); }
+    .photos .title { font: 500 15px/1.35 var(--sans); color: var(--ink-strong); transition: color 0.18s ease, transform 0.2s ease; }
+    .photos button:hover .title { color: var(--accent); transform: translateX(2px); }
+    .photos .note { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    @media (max-width: 780px) {
+      .life-preview { grid-template-columns: 1fr; }
+      .life-collage { height: 220px; }
+      .photos { grid-template-columns: 1fr; }
+      .photos button.featured img { aspect-ratio: 4 / 3; }
+      .gallery-group-head { flex-direction: column; gap: 4px; }
+    }
   </style>
 </head>
 <body>
@@ -962,9 +1052,11 @@ reduce_replica_grads_if_training(replicas)</code></pre>
             <p data-lang="zh">热爱打羽毛球，有空就喜欢徒步和一个人背着相机出门晃荡，热爱美食，保持好奇心。</p>
             <a href="#photos"><span data-lang="en">View photography →</span><span data-lang="zh">进入完整相册 →</span></a>
           </div>
-          <a class="preview-img" href="#photos" aria-label="View photography gallery">
-            <img loading="lazy" src="portfolio_assets/travel/japan/IMG_5160.jpg" alt="Mt. Fuji across a calm winter lake">
-          </a>
+          <div class="life-collage">
+            <a class="main-shot" href="#photos" aria-label="Mt. Fuji across a calm winter lake"><img src="portfolio_assets/travel/japan/IMG_5160.jpg" alt="Mt. Fuji across a calm winter lake" style="object-position:center 46%;"></a>
+            <a href="#photos" aria-label="New Year cards drawn for strangers in Jeju"><img src="portfolio_assets/travel/jeju/IMG_1156.jpg" alt="Hand-drawn 2026 New Year cards in Jeju" style="object-position:center 40%;"></a>
+            <a href="#photos" aria-label="Harbor pup on a red boat deck"><img src="portfolio_assets/travel/hk-macau/DSC_0183.jpg" alt="Fluffy golden dog on a red harbor boat" style="object-position:center 48%;"></a>
+          </div>
         </div>
       </section>
     </main>
@@ -1101,97 +1193,112 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       </div>
 
       <div class="filter-bar" role="tablist" aria-label="Filter photo gallery">
-        <button type="button" class="active" onclick="filterGallery('all', this)"><span data-lang="en">All</span><span data-lang="zh">全部</span></button>
-        <button type="button" onclick="filterGallery('japan', this)"><span data-lang="en">Japan</span><span data-lang="zh">日本</span></button>
-        <button type="button" onclick="filterGallery('jeju', this)"><span data-lang="en">Jeju</span><span data-lang="zh">济州岛</span></button>
-        <button type="button" onclick="filterGallery('hk-macau', this)"><span data-lang="en">HK &amp; Macau</span><span data-lang="zh">香港 &amp; 澳门</span></button>
-        <button type="button" onclick="filterGallery('thailand', this)"><span data-lang="en">Thailand</span><span data-lang="zh">泰国</span></button>
-        <button type="button" onclick="filterGallery('photography', this)"><span data-lang="en">Photography</span><span data-lang="zh">摄影</span></button>
+        <button type="button" class="active" onclick="filterGallery('all', this)"><span data-lang="en">All (51)</span><span data-lang="zh">全部 (51)</span></button>
+        <button type="button" onclick="filterGallery('japan', this)"><span data-lang="en">Japan (7)</span><span data-lang="zh">日本 (7)</span></button>
+        <button type="button" onclick="filterGallery('jeju', this)"><span data-lang="en">Jeju (11)</span><span data-lang="zh">济州岛 (11)</span></button>
+        <button type="button" onclick="filterGallery('hk-macau', this)"><span data-lang="en">HK &amp; Macau (15)</span><span data-lang="zh">香港 &amp; 澳门 (15)</span></button>
+        <button type="button" onclick="filterGallery('thailand', this)"><span data-lang="en">Thailand (7)</span><span data-lang="zh">泰国 (7)</span></button>
+        <button type="button" onclick="filterGallery('photography', this)"><span data-lang="en">Photography (11)</span><span data-lang="zh">摄影 (11)</span></button>
       </div>
 
       <!-- Japan (7) -->
-      <section class="gallery-group" data-group="japan" style="border-top:0;padding-top:0;">
-        <h2><span data-lang="en">Japan</span><span data-lang="zh">日本</span></h2>
-        <div class="masonry">
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_5160.jpg" alt="Mt. Fuji across a calm winter lake"><span class="title"><span data-lang="en">Mt. Fuji across the lake</span><span data-lang="zh">湖畔看富士山</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/dji_export_20250223_photo_0002.jpg" alt="Wide panoramic view of Mt. Fuji over the lake"><span class="title"><span data-lang="en">Cloud belt over Fuji</span><span data-lang="zh">云带与雪顶</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4968.jpg" alt="Golden afternoon light over the sea from a balcony"><span class="title"><span data-lang="en">Late sun from the balcony</span><span data-lang="zh">阳台落日</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4922.jpg" alt="Standing by the winter shoreline under clear blue sky"><span class="title"><span data-lang="en">Winter beach</span><span data-lang="zh">冬日海岸</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4973.jpg" alt="Rocky cove framed between coastal cliffs at dusk"><span class="title"><span data-lang="en">Cove at dusk</span><span data-lang="zh">崖间海湾</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4230.jpg" alt="Meeting deer under pine trees in Nara"><span class="title"><span data-lang="en">Nara afternoon</span><span data-lang="zh">奈良午后</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4222.jpg" alt="Close encounter with a small owl"><span class="title"><span data-lang="en">Small owl</span><span data-lang="zh">小猫头鹰</span></span></button>
+      <section class="gallery-group" data-group="japan">
+        <div class="gallery-group-head">
+          <h2><span data-lang="en">Japan</span><span data-lang="zh">日本</span></h2>
+          <p class="group-note"><span data-lang="en">Winter coast, Mt. Fuji, Nara deer.</span><span data-lang="zh">冬日海边、富士山、奈良小鹿。</span></p>
+        </div>
+        <div class="photos">
+          <button type="button" class="featured" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_5160.jpg" alt="Mt. Fuji across a calm winter lake" style="object-position:center 46%;"><span class="title"><span data-lang="en">Mt. Fuji across the lake</span><span data-lang="zh">湖畔看富士山</span></span><small class="note"><span data-lang="en">Cold clear afternoon with zero haze over the water.</span><span data-lang="zh">冷空气很透，湖对面整座富士山都看得很清楚。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/dji_export_20250223_photo_0002.jpg" alt="Wide panoramic view of Mt. Fuji over the lake"><span class="title"><span data-lang="en">Cloud belt over Fuji</span><span data-lang="zh">云带与雪顶</span></span><small class="note"><span data-lang="en">Pocket camera wide shot before heading back.</span><span data-lang="zh">走之前用口袋相机补的一张全景。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4968.jpg" alt="Golden afternoon light over the sea from a balcony"><span class="title"><span data-lang="en">Late sun from the balcony</span><span data-lang="zh">阳台落日</span></span><small class="note"><span data-lang="en">Just standing in the wind watching the water turn bright.</span><span data-lang="zh">站在阳台上吹了很久的海风。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/japan/IMG_4922.jpg" alt="Standing by the winter shoreline under clear blue sky"><span class="title"><span data-lang="en">Winter beach</span><span data-lang="zh">冬日海岸</span></span><small class="note"><span data-lang="en">Barely anyone on the sand, just blue sky and waves.</span><span data-lang="zh">没什么人的沙滩，天蓝得很干净。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4973.jpg" alt="Rocky cove framed between coastal cliffs at dusk"><span class="title"><span data-lang="en">Cove at dusk</span><span data-lang="zh">崖间海湾</span></span><small class="note"><span data-lang="en">Light fading between the cliffs.</span><span data-lang="zh">天快暗下来的时候刚好拐到这个口子。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4230.jpg" alt="Meeting deer under pine trees in Nara" style="object-position:50% 62%;"><span class="title"><span data-lang="en">Nara afternoon</span><span data-lang="zh">奈良午后</span></span><small class="note"><span data-lang="en">A very calm deer under the pines.</span><span data-lang="zh">遇到一只特别安静、不抢饼干的小鹿。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/japan/IMG_4222.jpg" alt="Close encounter with a small owl at a café"><span class="title"><span data-lang="en">Small owl</span><span data-lang="zh">小猫头鹰</span></span><small class="note"><span data-lang="en">Stared straight at the lens without blinking.</span><span data-lang="zh">眼睛圆溜溜的，一直在看镜头。</span></small></button>
         </div>
       </section>
 
-      <!-- Jeju (11) -->
+      <!-- Jeju Island (11) -->
       <section class="gallery-group" data-group="jeju">
-        <h2><span data-lang="en">Jeju Island</span><span data-lang="zh">济州岛</span></h2>
-        <div class="masonry">
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0936.jpg" alt="Sitting on a seawall overlooking blue water and an island in Jeju"><span class="title"><span data-lang="en">By the seawall</span><span data-lang="zh">海堤</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_1156.jpg" alt="Hand-drawn 2026 New Year greeting cards for strangers in Jeju"><span class="title"><span data-lang="en">New Year cards for strangers</span><span data-lang="zh">送给陌生人的新年贺卡</span></span><span class="note"><span data-lang="en">Hand-drawn 2026 Year of the Horse cards made for strangers in Jeju.</span><span data-lang="zh">新年附近在济州岛画给陌生人的 2026 马年贺卡。</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0514.jpg" alt="Volcanic rocks along the Jeju coastline"><span class="title"><span data-lang="en">Black rock shore</span><span data-lang="zh">火山岩岸</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_1374.jpg" alt="Snow-dusted Hallasan rising behind the Jeju coast"><span class="title"><span data-lang="en">Hallasan behind the harbor</span><span data-lang="zh">远处的汉拿山</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_1507.jpg" alt="Yellow coastal blooms with the sea behind"><span class="title"><span data-lang="en">Yellow flowers by the sea</span><span data-lang="zh">海边的黄花</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0342.jpg" alt="Sunny Jeju seaside square"><span class="title"><span data-lang="en">Seaside square</span><span data-lang="zh">海岸广场</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ffd1e986fc43dd3ce8785209ed356abb.jpg" alt="Feeding a seagull mid-flight by the harbor"><span class="title"><span data-lang="en">Harbor seagull</span><span data-lang="zh">港口海鸥</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0955.jpg" alt="Seabirds perched on volcanic rocks in the tide"><span class="title"><span data-lang="en">Birds on tide rocks</span><span data-lang="zh">礁石海鸟</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_1014.jpg" alt="Seogwipo Olle Trail station"><span class="title"><span data-lang="en">Seogwipo Olle Trail</span><span data-lang="zh">西归浦偶来小路</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_0883.jpg" alt="Wooden puppet and painted wind chimes"><span class="title"><span data-lang="en">Street corner chimes</span><span data-lang="zh">路边风铃和木偶</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_0875.jpg" alt="Jeju Airport on a rainy evening"><span class="title"><span data-lang="en">Rainy arrival</span><span data-lang="zh">雨夜抵达</span></span></button>
+        <div class="gallery-group-head">
+          <h2><span data-lang="en">Jeju Island</span><span data-lang="zh">济州岛</span></h2>
+          <p class="group-note"><span data-lang="en">New Year trip, sea wind, Olle trails &amp; hand-drawn cards.</span><span data-lang="zh">新年旅行、海风、偶来小路与手绘贺卡。</span></p>
+        </div>
+        <div class="photos">
+          <button type="button" class="featured" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0936.jpg" alt="Sitting on a seawall overlooking blue water and an island in Jeju" style="object-position:center 48%;"><span class="title"><span data-lang="en">By the seawall</span><span data-lang="zh">海堤坐了一会儿</span></span><small class="note"><span data-lang="en">One of my favorite quiet afternoons on the island.</span><span data-lang="zh">那趟旅行里最喜欢的一段安静发呆时间。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="contain-soft" src="portfolio_assets/travel/jeju/IMG_1156.jpg" alt="Hand-drawn 2026 New Year greeting cards for strangers in Jeju"><span class="title"><span data-lang="en">New Year cards for strangers</span><span data-lang="zh">送给陌生人的新年贺卡</span></span><small class="note"><span data-lang="en">Hand-drawn 2026 Year of the Horse cards in English, Chinese, and Korean to hand out on my New Year trip to Jeju.</span><span data-lang="zh">新年附近去济州岛时，亲手用中英韩三语画的 2026 马年贺卡，送给路上遇到的陌生人。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/ZYX_0514.jpg" alt="Standing on volcanic rocks along the Jeju coastline"><span class="title"><span data-lang="en">Black rock shore</span><span data-lang="zh">火山岩岸</span></span><small class="note"><span data-lang="en">Wind was strong enough to mess up hair instantly.</span><span data-lang="zh">海风特别大，站稳都费劲。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/IMG_1374.jpg" alt="Snow-dusted Hallasan rising behind the Jeju coast"><span class="title"><span data-lang="en">Hallasan behind the harbor</span><span data-lang="zh">远处的汉拿山</span></span><small class="note"><span data-lang="en">Caught a rare clear view of the snow line on top.</span><span data-lang="zh">那天能见度很好，山顶还有一层薄雪。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/IMG_1507.jpg" alt="Portrait among yellow coastal blooms with the sea behind"><span class="title"><span data-lang="en">Yellow flowers by the sea</span><span data-lang="zh">海边的黄花</span></span><small class="note"><span data-lang="en">Stopped by the roadside because the colors were too good.</span><span data-lang="zh">路过觉得配色很好看就停下来拍了。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/ZYX_0342.jpg" alt="Turning back with a smile along a sunny Jeju seaside square"><span class="title"><span data-lang="en">Seaside square</span><span data-lang="zh">海岸广场</span></span><small class="note"><span data-lang="en">Mid-walk turn-around snap.</span><span data-lang="zh">边走边回头的抓拍。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ffd1e986fc43dd3ce8785209ed356abb.jpg" alt="Feeding a seagull mid-flight by the harbor" style="object-position:center 35%;"><span class="title"><span data-lang="en">Harbor seagull</span><span data-lang="zh">港口喂海鸥</span></span><small class="note"><span data-lang="en">Timed the shutter right as it swooped in.</span><span data-lang="zh">刚好卡到海鸥张翅掠过的那一秒。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0955.jpg" alt="Seabirds perched on volcanic rocks in the tide"><span class="title"><span data-lang="en">Birds on the tide rocks</span><span data-lang="zh">礁石上的海鸟</span></span><small class="note"><span data-lang="en">Three seabirds sharing the same little outpost.</span><span data-lang="zh">几只海鸟占着同一块黑礁石晒太阳。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/ZYX_1014.jpg" alt="Checking in at the Seogwipo Olle Trail station"><span class="title"><span data-lang="en">Seogwipo Olle stamp stop</span><span data-lang="zh">西归浦偶来小路</span></span><small class="note"><span data-lang="en">Collected a trail stamp along the southern route.</span><span data-lang="zh">徒步偶来小路集章打卡点。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_0883.jpg" alt="Wooden puppet and painted wind chimes by a seaside lane"><span class="title"><span data-lang="en">Street corner chimes</span><span data-lang="zh">路边风铃和木偶</span></span><small class="note"><span data-lang="en">Spotted outside a tiny shop near the coast.</span><span data-lang="zh">海边小店门口挂着的一排手绘风铃。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/IMG_0875.jpg" alt="Arriving at Jeju Airport on a rainy evening"><span class="title"><span data-lang="en">Rainy arrival</span><span data-lang="zh">落地济州机场</span></span><small class="note"><span data-lang="en">Wet pavement right after stepping out of the terminal.</span><span data-lang="zh">刚落地出来还下着小雨。</span></small></button>
         </div>
       </section>
 
       <!-- Hong Kong & Macau (15) -->
       <section class="gallery-group" data-group="hk-macau">
-        <h2><span data-lang="en">Hong Kong &amp; Macau</span><span data-lang="zh">香港 &amp; 澳门</span></h2>
-        <div class="masonry">
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0257.jpg" alt="Late-night street stall in Hong Kong"><span class="title"><span data-lang="en">Late-night stall</span><span data-lang="zh">深夜小摊</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0183.jpg" alt="Golden dog on a red harbor boat deck"><span class="title"><span data-lang="en">Harbor pup</span><span data-lang="zh">码头小狗</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0287.jpg" alt="Tree roots beside a reservoir"><span class="title"><span data-lang="en">Reservoir roots</span><span data-lang="zh">水库边的树根</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2648.jpg" alt="Rain-slicked Hong Kong street with red taxis"><span class="title"><span data-lang="en">Red taxis after rain</span><span data-lang="zh">雨夜红色的士</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0409.jpg" alt="Macau tower and facade under overcast sky"><span class="title"><span data-lang="en">Macau facades</span><span data-lang="zh">澳门街景</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2726.jpg" alt="Twin classical sculptures"><span class="title"><span data-lang="en">Twin sculptures</span><span data-lang="zh">双人雕塑</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2680.jpg" alt="Ornate gilded carvings inside a hall"><span class="title"><span data-lang="en">Ornate hall</span><span data-lang="zh">浮雕大厅</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2688.jpg" alt="Courtyard with British-style guards in Macau"><span class="title"><span data-lang="en">Courtyard photo</span><span data-lang="zh">庭院合影</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2702.jpg" alt="Painted dome ceiling in Macau"><span class="title"><span data-lang="en">Under the dome</span><span data-lang="zh">穹顶之下</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2569.jpg" alt="Macaque sitting on a railing"><span class="title"><span data-lang="en">Railing macaque</span><span data-lang="zh">栏杆上的猕猴</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2534.jpg" alt="Macaque snacking along the trail"><span class="title"><span data-lang="en">Trailside snack</span><span data-lang="zh">山道猕猴</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2574.jpg" alt="Green hiking trail self-portrait"><span class="title"><span data-lang="en">Hiking trail</span><span data-lang="zh">徒步路上</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0235.jpg" alt="Sunny green hillside trail"><span class="title"><span data-lang="en">Hillside trail</span><span data-lang="zh">山道吹风</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0064.jpg" alt="Mirror check with backpack and camera"><span class="title"><span data-lang="en">Before heading out</span><span data-lang="zh">出发前</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2650.jpg" alt="Handwritten note from a fellow traveler"><span class="title"><span data-lang="en">Note in my journal</span><span data-lang="zh">手账里的留言</span></span></button>
+        <div class="gallery-group-head">
+          <h2><span data-lang="en">Hong Kong &amp; Macau</span><span data-lang="zh">香港 &amp; 澳门</span></h2>
+          <p class="group-note"><span data-lang="en">Hillside hikes, rain at night, harbor dogs, and journal notes.</span><span data-lang="zh">山径徒步、雨夜街头、码头小狗和手账留言。</span></p>
+        </div>
+        <div class="photos">
+          <button type="button" class="featured" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0257.jpg" alt="Warm glow of a late-night street stall in Hong Kong" style="object-position:center 55%;"><span class="title"><span data-lang="en">Late-night stall</span><span data-lang="zh">深夜小摊</span></span><small class="note"><span data-lang="en">Best kind of warm light after walking all evening.</span><span data-lang="zh">逛到很晚遇到这种亮堂堂的小摊最治愈。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0183.jpg" alt="Fluffy golden dog on the red deck of a harbor boat"><span class="title"><span data-lang="en">Harbor pup</span><span data-lang="zh">码头小狗</span></span><small class="note"><span data-lang="en">Standing guard on a bright red boat deck.</span><span data-lang="zh">站在红黄相间的船舷边笑得很开心。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0287.jpg" alt="Tangled tree roots beside a reservoir"><span class="title"><span data-lang="en">Reservoir tree roots</span><span data-lang="zh">水库边的树根</span></span><small class="note"><span data-lang="en">Halfway through a trail around the water.</span><span data-lang="zh">环水库徒步半路遇到的老树根。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2648.jpg" alt="Rain-slicked Hong Kong street with red taxis at night"><span class="title"><span data-lang="en">Red taxis after rain</span><span data-lang="zh">雨夜红色的士</span></span><small class="note"><span data-lang="en">Wet asphalt makes every streetlamp double.</span><span data-lang="zh">雨后的路面把所有灯都拉长了。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0409.jpg" alt="Macau tower and Victorian facade under overcast sky"><span class="title"><span data-lang="en">Macau skyline mix</span><span data-lang="zh">澳门街景</span></span><small class="note"><span data-lang="en">Overcast light suits these facades surprisingly well.</span><span data-lang="zh">阴天里的铁塔和欧式立面。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2726.jpg" alt="Monumental twin classical sculptures"><span class="title"><span data-lang="en">Twin sculptures</span><span data-lang="zh">双人雕塑</span></span><small class="note"><span data-lang="en">Gives a sense of scale with the person standing inside.</span><span data-lang="zh">旁边站了个人才显得这雕塑有多大。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2680.jpg" alt="Standing beside ornate gilded carvings inside a grand interior"><span class="title"><span data-lang="en">Ornate hall</span><span data-lang="zh">浮雕大厅</span></span><small class="note"><span data-lang="en">Intricate wood and stone carvings everywhere.</span><span data-lang="zh">到处都是很细密的古典浮雕。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2688.jpg" alt="Courtyard with British-style guards in Macau"><span class="title"><span data-lang="en">Courtyard photo</span><span data-lang="zh">庭院合影</span></span><small class="note"><span data-lang="en">Quick tourist shot with the guards.</span><span data-lang="zh">难得拍张标准游客照。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2702.jpg" alt="Looking up beneath a painted dome ceiling in Macau"><span class="title"><span data-lang="en">Under the dome</span><span data-lang="zh">穹顶之下</span></span><small class="note"><span data-lang="en">Looking up right before walking out.</span><span data-lang="zh">出门前抬头顺手拍了一张。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2569.jpg" alt="Macaque sitting on a railing along the hiking trail"><span class="title"><span data-lang="en">Railing macaque</span><span data-lang="zh">栏杆上的猕猴</span></span><small class="note"><span data-lang="en">Completely unbothered by hikers walking past.</span><span data-lang="zh">淡定看着所有路人从它面前走过。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2534.jpg" alt="Macaque snacking along the hillside trail"><span class="title"><span data-lang="en">Trailside snack</span><span data-lang="zh">认真吃东西</span></span><small class="note"><span data-lang="en">Too focused on its snack to look up.</span><span data-lang="zh">头都不抬，吃得特别专心。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2574.jpg" alt="Self-portrait on a green hiking trail"><span class="title"><span data-lang="en">Hiking trail</span><span data-lang="zh">徒步路上</span></span><small class="note"><span data-lang="en">Hat, pack, and a very humid climb.</span><span data-lang="zh">又闷又绿但走起来很爽的山路。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/DSC_0235.jpg" alt="Walking along a sunny green hillside trail"><span class="title"><span data-lang="en">Breezy climb</span><span data-lang="zh">山道吹风</span></span><small class="note"><span data-lang="en">Nice break halfway up the ridge.</span><span data-lang="zh">爬到半山腰吹了会儿风。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/DSC_0064.jpg" alt="Mirror photo geared up with backpack and camera"><span class="title"><span data-lang="en">Before heading out</span><span data-lang="zh">出发前</span></span><small class="note"><span data-lang="en">Standard solo-travel mirror check.</span><span data-lang="zh">背上包拿上相机，准备出门。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2650.jpg" alt="Handwritten note from a fellow traveler in a journal"><span class="title"><span data-lang="en">Note in my journal</span><span data-lang="zh">手账里的留言</span></span><small class="note"><span data-lang="en">A sweet page left by someone met on the road.</span><span data-lang="zh">路上认识的朋友在本子上留的话。</span></small></button>
         </div>
       </section>
 
       <!-- Thailand (7) -->
       <section class="gallery-group" data-group="thailand">
-        <h2><span data-lang="en">Thailand</span><span data-lang="zh">泰国</span></h2>
-        <div class="masonry">
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0012.jpg" alt="Tuk-tuks under neon lights in Bangkok Chinatown"><span class="title"><span data-lang="en">Yaowarat Rd. at dusk</span><span data-lang="zh">耀华力路黄昏</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250624_photo_0001.jpg" alt="Warm lantern-lit market kitchen"><span class="title"><span data-lang="en">Market kitchen</span><span data-lang="zh">夜市厨房</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/IMG_7668.jpg" alt="Chinatown manhole art in Bangkok"><span class="title"><span data-lang="en">Chinatown manhole art</span><span data-lang="zh">唐人街彩绘井盖</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0029.jpg" alt="Grilled prawns and pad thai"><span class="title"><span data-lang="en">Dinner</span><span data-lang="zh">泰式晚餐</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0024.jpg" alt="Watermelon along a Bangkok canal"><span class="title"><span data-lang="en">Canal-side watermelon</span><span data-lang="zh">桥边西瓜</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250624_photo_0014.jpg" alt="Under the skytrain in Bangkok"><span class="title"><span data-lang="en">Under the skytrain</span><span data-lang="zh">天轨下</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0032.jpg" alt="Boat ride collage along Bangkok canals"><span class="title"><span data-lang="en">Boat ride</span><span data-lang="zh">坐船三格</span></span></button>
+        <div class="gallery-group-head">
+          <h2><span data-lang="en">Thailand</span><span data-lang="zh">泰国</span></h2>
+          <p class="group-note"><span data-lang="en">Bangkok markets, tuk-tuks, river boats, and good food.</span><span data-lang="zh">曼谷夜市、嘟嘟车、水路小船和好吃的。</span></p>
+        </div>
+        <div class="photos">
+          <button type="button" class="featured" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0012.jpg" alt="Tuk-tuks lined up under neon lights in Bangkok Chinatown" style="object-position:center 55%;"><span class="title"><span data-lang="en">Yaowarat Rd. at dusk</span><span data-lang="zh">耀华力路黄昏</span></span><small class="note"><span data-lang="en">Tuk-tuks and neon signs waking up together.</span><span data-lang="zh">天刚擦黑，嘟嘟车和招牌一起亮起来了。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250624_photo_0001.jpg" alt="Market kitchen glowing with warm lantern light"><span class="title"><span data-lang="en">Market kitchen</span><span data-lang="zh">夜市厨房</span></span><small class="note"><span data-lang="en">Loud, smoky, and smelled incredible.</span><span data-lang="zh">烟火气很重，路过就被香味勾住了。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/IMG_7668.jpg" alt="Colorful Chinatown manhole cover in Bangkok"><span class="title"><span data-lang="en">Chinatown manhole art</span><span data-lang="zh">唐人街彩绘井盖</span></span><small class="note"><span data-lang="en">Looked down on Yaowarat Rd. and spotted this.</span><span data-lang="zh">低头刚好看到，画得特别精致。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0029.jpg" alt="Grilled river prawns and pad thai on a wooden table"><span class="title"><span data-lang="en">Post-walk dinner</span><span data-lang="zh">暴走后的晚餐</span></span><small class="note"><span data-lang="en">Grilled prawns, pad thai, and cold tea.</span><span data-lang="zh">烤大虾、炒河粉配冰饮，很满足。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0024.jpg" alt="Fresh watermelon along a Bangkok canal"><span class="title"><span data-lang="en">Canal-side watermelon</span><span data-lang="zh">桥边吃瓜</span></span><small class="note"><span data-lang="en">Essential survival snack in Bangkok heat.</span><span data-lang="zh">曼谷热得不行，一袋冰西瓜续命。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/thailand/dji_export_20250624_photo_0014.jpg" alt="Woven sun hat on a lively Bangkok street"><span class="title"><span data-lang="en">Under the skytrain</span><span data-lang="zh">天轨下面</span></span><small class="note"><span data-lang="en">Central Bangkok mid-afternoon.</span><span data-lang="zh">下午逛到市中心天轨底下拍的。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="contain-soft" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0032.jpg" alt="Three-frame collage from a boat ride along Bangkok canals"><span class="title"><span data-lang="en">Boat ride collage</span><span data-lang="zh">坐船三格</span></span><small class="note"><span data-lang="en">Riding a local boat under Bangkok’s bridges.</span><span data-lang="zh">在曼谷河道上坐本地小船的记录。</span></small></button>
         </div>
       </section>
 
       <!-- Photography (11) -->
       <section class="gallery-group" data-group="photography">
-        <h2><span data-lang="en">Photography</span><span data-lang="zh">摄影</span></h2>
-        <div class="masonry">
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0538.jpg" alt="White goose against dark water"><span class="title"><span data-lang="en">White goose on dark water</span><span data-lang="zh">暗水白鹅</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0647.jpg" alt="Four white geese gliding across dark water"><span class="title"><span data-lang="en">Single file</span><span data-lang="zh">排成一排</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0713.jpg" alt="Duck wading in green sunlit ripples"><span class="title"><span data-lang="en">Green ripples</span><span data-lang="zh">绿水野鸭</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0598.jpg" alt="Calico cat in dappled shade"><span class="title"><span data-lang="en">Dappled shade</span><span data-lang="zh">树荫三花</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0596.jpg" alt="Two cats walking along the curb"><span class="title"><span data-lang="en">Two regulars</span><span data-lang="zh">两只小猫</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0471.jpg" alt="Red dragonfly on a stone sphere"><span class="title"><span data-lang="en">Red dragonfly</span><span data-lang="zh">红蜻蜓</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0437.jpg" alt="Sparrow perched on a handlebar"><span class="title"><span data-lang="en">Breakfast catch</span><span data-lang="zh">麻雀</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0066.jpg" alt="Single green sprout emerging from soil"><span class="title"><span data-lang="en">One sprout</span><span data-lang="zh">一颗嫩芽</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0126.jpg" alt="Insect resting on white blossoms"><span class="title"><span data-lang="en">Tiny bug in white petals</span><span data-lang="zh">花里的小虫</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0095.jpg" alt="Yellow blossom in garden shade"><span class="title"><span data-lang="en">Yellow blossom</span><span data-lang="zh">小黄花</span></span></button>
-          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0474.jpg" alt="Red rose framed by pine branches"><span class="title"><span data-lang="en">Red rose &amp; pines</span><span data-lang="zh">松枝红玫瑰</span></span></button>
+        <div class="gallery-group-head">
+          <h2><span data-lang="en">Photography</span><span data-lang="zh">摄影</span></h2>
+          <p class="group-note"><span data-lang="en">Campus cats, birds, macro bugs &amp; quiet water.</span><span data-lang="zh">猫、水鸟、小虫子和光影。</span></p>
+        </div>
+        <div class="photos">
+          <button type="button" class="featured" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0538.jpg" alt="Solitary white goose against dark still water" style="object-position:center 48%;"><span class="title"><span data-lang="en">White goose on dark water</span><span data-lang="zh">暗水白鹅</span></span><small class="note"><span data-lang="en">Exposed for the feathers so the lake fell straight to black.</span><span data-lang="zh">压了点曝光，水面直接暗下去，只剩羽毛在亮。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0647.jpg" alt="Four white geese gliding across dark water"><span class="title"><span data-lang="en">Single file</span><span data-lang="zh">排成一排</span></span><small class="note"><span data-lang="en">Four of them cruising across the pond.</span><span data-lang="zh">四只鹅排着队从池塘中间划过去。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0713.jpg" alt="Duck wading in emerald sunlit ripples"><span class="title"><span data-lang="en">Green ripples</span><span data-lang="zh">绿水野鸭</span></span><small class="note"><span data-lang="en">Willow reflection turned the whole surface bright green.</span><span data-lang="zh">岸边柳树的倒影把整片水都染绿了。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0598.jpg" alt="Calico cat pausing in dappled shade"><span class="title"><span data-lang="en">Dappled shade</span><span data-lang="zh">树荫三花</span></span><small class="note"><span data-lang="en">Stopped for one second before bolting.</span><span data-lang="zh">就回头停了一秒，马上又跑了。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0596.jpg" alt="Two cats walking across cobblestones"><span class="title"><span data-lang="en">Two regulars</span><span data-lang="zh">两只路霸</span></span><small class="note"><span data-lang="en">Patrolling the curb together.</span><span data-lang="zh">每天都在这条路边巡逻。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0471.jpg" alt="Red dragonfly perched on a sunlit stone sphere"><span class="title"><span data-lang="en">Red dragonfly</span><span data-lang="zh">红蜻蜓</span></span><small class="note"><span data-lang="en">Sat completely still on the warm stone ball.</span><span data-lang="zh">在石球顶上停得一动不动。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0437.jpg" alt="Sparrow perched on a handlebar with an insect in its beak"><span class="title"><span data-lang="en">Breakfast catch</span><span data-lang="zh">叼着早饭</span></span><small class="note"><span data-lang="en">Borrowed a scooter handlebar as a pit stop.</span><span data-lang="zh">借停在路边的电动车把歇了一脚。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0066.jpg" alt="Single green sprout emerging from dry soil"><span class="title"><span data-lang="en">One sprout</span><span data-lang="zh">一颗嫩芽</span></span><small class="note"><span data-lang="en">Morning light hitting dry soil just right.</span><span data-lang="zh">早上斜光照在土块上刚好把它打亮。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0126.jpg" alt="Small insect resting on white garden blossoms"><span class="title"><span data-lang="en">Tiny bug in white petals</span><span data-lang="zh">花里的小虫</span></span><small class="note"><span data-lang="en">Almost missed it until reviewing the zoom.</span><span data-lang="zh">拍的时候没太注意，放大看才发现躲在里面。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0095.jpg" alt="Yellow flower glowing against dark foliage"><span class="title"><span data-lang="en">Yellow blossom</span><span data-lang="zh">小黄花</span></span><small class="note"><span data-lang="en">Brightest spot in the corner of the yard.</span><span data-lang="zh">院子角落里最亮的一点颜色。</span></small></button>
+          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0474.jpg" alt="Single red rose framed by green pine branches"><span class="title"><span data-lang="en">Red rose &amp; pines</span><span data-lang="zh">松枝后的红玫瑰</span></span><small class="note"><span data-lang="en">Liked the red against dark pine needles.</span><span data-lang="zh">很喜欢红花配深绿松针的色调。</span></small></button>
         </div>
       </section>
     </main>
@@ -1296,7 +1403,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
     }
 
     function getVisiblePhotos() {
-      return Array.from(document.querySelectorAll('.gallery-group:not([hidden]) .photo-card'));
+      return Array.from(document.querySelectorAll('.gallery-group:not([hidden]) .photos button'));
     }
 
     function filterGallery(group, activeBtn) {
@@ -1374,7 +1481,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
     }
 
     // Wrap Life gallery photos inside smooth zoom frames
-    document.querySelectorAll('.photo-card > img').forEach(img => {
+    document.querySelectorAll('.photos button > img').forEach(img => {
       const frame = document.createElement('span');
       frame.className = 'img-frame';
       img.parentNode.insertBefore(frame, img);
