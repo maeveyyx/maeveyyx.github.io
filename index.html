@@ -2349,11 +2349,10 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       document.getElementById("pc-stamp").innerHTML = STAMP_SVGS[currentPostcard.group] || STAMP_SVGS.photography;
       const dateLine = currentPostcard.date ? `<span class="pm-line"></span><span>${currentPostcard.date}</span>` : "";
       document.getElementById("pc-postmark").innerHTML = `<span>${loc.stampTitle}</span>${dateLine}`;
-      const { pool, collected } = getDeckState();
       document.getElementById("pc-counter").textContent =
         lang === "zh"
-          ? `点击明信片翻转 · 已收集 ${collected.length} / ${pool.length}`
-          : `Click card to flip · Collected ${collected.length} / ${pool.length}`;
+          ? "点击明信片翻转"
+          : "Click card to flip";
     }
 
     function drawNextPostcard() {
