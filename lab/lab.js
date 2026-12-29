@@ -63,6 +63,7 @@
             <select id="lab-mobile-select" aria-label="Select experiment"></select>
           </div>
           <div class="lab-main">
+            <h2 class="lab-exp-title" id="lab-exp-title"></h2>
             <div class="lab-exp-wrap" id="lab-panel-moe"></div>
             <div class="lab-exp-wrap" id="lab-panel-fusion" hidden></div>
             <div class="lab-exp-wrap" id="lab-panel-token-cost" hidden></div>
@@ -104,6 +105,12 @@
         if (el) el.hidden = it.key !== target;
       });
       this.renderFooter();
+      const meta = itemMeta(target);
+      const tEl = document.getElementById("lab-exp-title");
+      if (tEl) tEl.textContent = this.isZh() ? meta.zh : meta.en;
+      if (typeof document !== "undefined") {
+        document.title = meta.en + " · InfraScope";
+      }
       if (pushHash) {
         const nextHash = "#lab/" + target;
         if (location.hash.split("?")[0] !== nextHash) {
@@ -207,6 +214,11 @@
         : "Interactive experiments across AI infrastructure and numerical computing, from kernels to mixed-precision solvers.";
       this.renderNav();
       this.renderFooter();
+      const tEl = document.getElementById("lab-exp-title");
+      if (tEl) {
+        const meta = itemMeta(this.activeKey);
+        tEl.textContent = zh ? meta.zh : meta.en;
+      }
       if (window.renderMoELang)       window.renderMoELang();
       if (window.renderFusionLang)    window.renderFusionLang();
       if (window.renderTokenLang)     window.renderTokenLang();

@@ -13,7 +13,7 @@
 
   function roundToFP16(val) {
     if (!Number.isFinite(val)) return val;
-    if (val === 0) return 0;
+    if (val === 0) return val; // preserve +0 and -0
     const sign = val < 0 ? -1 : 1;
     const abs = Math.abs(val);
     if (abs > FP16_MAX) {
@@ -21,7 +21,7 @@
       return abs >= 65520 ? sign * Infinity : sign * FP16_MAX;
     }
     if (abs < FP16_MIN_SUB * 0.5) {
-      return 0; // rounds to zero
+      return sign * 0; // rounds to signed zero
     }
     // Extract FP32 bits
     _f32View.setFloat32(0, abs, false);
@@ -407,6 +407,7 @@
       </div>
 
       <div class="lab-metrics" id="fp-metrics"></div>
+      <div class="lab-observation" id="fp-obs"></div>
 
       <div class="fp16-top-grid">
         <div class="lab-panel" style="margin-bottom:0;">
@@ -479,16 +480,19 @@
       r.onload = () => {
         try {
           const obj = JSON.parse(r.result);
-          if (!obj || !Number.isInteger(obj.N) || !Array.isArray(obj.entries)) throw new Error("Invalid schema");
+          if (!obj || !Number.isInteger(obj.N) || obj.N < 1 || obj.N > 128 || !Array.isArray(obj.entries) || obj.entries.length > 20000) throw new Error("Invalid schema or size limit (N<=128, nnz<=20000)");
           const rows = Array.from({ length: obj.N }, () => []);
+          const cleanEntries = [];
           obj.entries.forEach(en => {
-            if (en.r >= 0 && en.r < obj.N && en.c >= 0 && en.c < obj.N && Number.isFinite(en.val)) {
+            if (en && Number.isInteger(en.r) && Number.isInteger(en.c) && en.r >= 0 && en.r < obj.N && en.c >= 0 && en.c < obj.N && typeof en.val === "number" && Number.isFinite(en.val)) {
               rows[en.r].push(en);
+              cleanEntries.push(en);
             }
           });
+          if (!cleanEntries.length) throw new Error("No valid finite entries found");
           const rng = mulberry32(42);
-          const x = Array.isArray(obj.x) && obj.x.length === obj.N ? obj.x : Array.from({ length: obj.N }, () => rng() * 2 - 1);
-          importedData = { N: obj.N, entries: obj.entries, rows, x, source: "measured", label: obj.name || f.name };
+          const x = Array.isArray(obj.x) && obj.x.length === obj.N && obj.x.every(v => typeof v === "number" && Number.isFinite(v)) ? obj.x : Array.from({ length: obj.N }, () => rng() * 2 - 1);
+          importedData = { N: obj.N, entries: cleanEntries, rows, x, source: "measured", label: obj.name || f.name };
           host.querySelector("#fp-clear-import").hidden = false;
           selectedRow = 0;
           render();
@@ -761,8 +765,56 @@
         <div class="lab-metric"><small>${zh ? "上溢 / 归零数" : "Overflow / Zeroed"}</small><strong>${ev.overflowCount} / ${ev.zeroedCount}</strong><span>${zh ? `共 ${ev.nnz} 个非零元` : `of ${ev.nnz} nnz`}</span></div>
         <div class="lab-metric"><small>${zh ? "已恢复元素" : "Recovered Entries"}</small><strong>${ev.recoveredCount}</strong><span>${cfg.method === "fallback" ? `${ev.fallbackRatio.toFixed(1)}% FP32 fallback` : (zh ? "残差/回退" : "via residual/guard")}</span></div>
         <div class="lab-metric"><small>${zh ? "最大绝对误差" : "Max Abs Error"}</small><strong>${fmtSci(ev.maxAbsErr)}</strong><span>max |y − ŷ|</span></div>
-        <div class="lab-metric"><small>${zh ? "存储成本" : "Storage Cost"}</small><strong>${ev.bytesPerNnz.toFixed(2)} B/nnz</strong><span>${ev.overheadPct >= 0 ? "+" : ""}${ev.overheadPct.toFixed(1)}% vs FP16</span></div>
+        <div class="lab-metric"><small>${zh ? "存储成本" : "Storage Cost"}</small><strong>${ev.bytesPerNnz.toFixed(2)} B/nnz</strong><span>${ev.overheadPct >= 0 ? "+" : ""}${ev.overheadPct.toFixed(1)}% vs FP16 vals</span></div>
       `;
+
+      // Rule-based Observation comparing current method against Naive FP16 and Row-wise Scaling
+      const naiveEv = evaluateMethod(currentMat, "naive", 0, cfg.tol);
+      const scaleEv = evaluateMethod(currentMat, "rowscale", 0, cfg.tol);
+      let obsText = "";
+      if (cfg.method === "fp32") {
+        obsText = zh
+          ? `FP32 参考基线无上溢/归零，用于作为 ‖Ax − Âx‖₂ / ‖Ax‖₂ 的对照输出（数值存储 4.00 B/nnz）。`
+          : `FP32 reference produces no overflow or zeroed entries and serves as the baseline for ‖Ax − Âx‖₂ / ‖Ax‖₂ (4.00 B/nnz for values).`;
+      } else if (cfg.method === "naive") {
+        if (ev.overflowCount > 0) {
+          obsText = zh
+            ? `Naive FP16 出现了 ${ev.overflowCount} 处上溢（±Inf）和 ${ev.zeroedCount} 处下溢归零，SpMV 相对 L2 误差直接发散为 Inf。`
+            : `Naive FP16 triggered ${ev.overflowCount} overflow(s) to ±Inf and ${ev.zeroedCount} underflow(s) to zero, corrupting the SpMV output to Inf.`;
+        } else if (ev.zeroedCount > 0) {
+          obsText = zh
+            ? `当前矩阵未发生上溢，但有 ${ev.zeroedCount} 个极小非零元被舍入为零；剩余误差主要来自小值丢失与舍入。`
+            : `No overflow occurs in this matrix; ${ev.zeroedCount} small entries rounded to zero, driving the remaining ${fmtSci(ev.relL2)} relative error.`;
+        } else {
+          obsText = zh
+            ? `所有非零元均位于 binary16 有限范围内，无上溢或归零，相对 L2 误差仅 ${fmtSci(ev.relL2)}。`
+            : `All nonzeros fit within finite binary16 range with no overflow or zeroing; relative L2 error is ${fmtSci(ev.relL2)}.`;
+        }
+      } else if (cfg.method === "rowscale") {
+        if (naiveEv.overflowCount > 0 && ev.overflowCount === 0) {
+          obsText = zh
+            ? `按行二次幂缩放消除了全部 ${naiveEv.overflowCount} 处上溢，但将归零元素从 ${naiveEv.zeroedCount} 处变为 ${ev.zeroedCount} 处（相对误差 ${fmtSci(ev.relL2)}）。`
+            : `Row-wise scaling eliminated all ${naiveEv.overflowCount} overflows, while zeroed entries shifted from ${naiveEv.zeroedCount} to ${ev.zeroedCount} (rel. L2 error ${fmtSci(ev.relL2)}).`;
+        } else {
+          obsText = zh
+            ? `按行缩放将相对 L2 误差控制为 ${fmtSci(ev.relL2)}，额外行缩放因子使数值存储升至 ${ev.bytesPerNnz.toFixed(2)} B/nnz。`
+            : `Row-wise scaling yields relative L2 error ${fmtSci(ev.relL2)} at ${ev.bytesPerNnz.toFixed(2)} B/nnz including FP32 row scales.`;
+        }
+      } else if (cfg.method === "residual") {
+        const dropPct = Number.isFinite(scaleEv.relL2) && scaleEv.relL2 > 0 && Number.isFinite(ev.relL2)
+          ? ((1 - ev.relL2 / scaleEv.relL2) * 100)
+          : null;
+        const moreThanFp32 = ev.bytesPerNnz > 4.0;
+        obsText = zh
+          ? `残差修正保留了 ${ev.residualEntries} 个关键元素${dropPct !== null && dropPct > 0 ? `，相对纯行缩放将 L2 误差降低 ${dropPct.toFixed(1)}%` : ""}；当前存储 ${ev.bytesPerNnz.toFixed(2)} B/nnz${moreThanFp32 ? "（已高于直接存 FP32 的 4.00 B/nnz）" : ""}。`
+          : `Residual correction preserved ${ev.residualEntries} entries${dropPct !== null && dropPct > 0 ? `, reducing relative L2 error by ${dropPct.toFixed(1)}% vs. row-wise scaling alone` : ""}; storage is ${ev.bytesPerNnz.toFixed(2)} B/nnz${moreThanFp32 ? " (now exceeds storing plain FP32 at 4.00 B/nnz)" : ""}.`;
+      } else if (cfg.method === "fallback") {
+        const moreThanFp32 = ev.bytesPerNnz > 4.0;
+        obsText = zh
+          ? `受保护回退将 ${ev.fallbackRatio.toFixed(1)}% 的非零元升级回 FP32（相对误差 ${fmtSci(ev.relL2)}）。${moreThanFp32 ? "当前表示已超过纯 FP32 存储开销（4.00 B/nnz），此时直接保留 FP32 更紧凑。" : "相对纯 FP32 仍节省部分数值存储空间。"}`
+          : `Guarded fallback upgraded ${ev.fallbackRatio.toFixed(1)}% of entries to FP32 (rel. L2 error ${fmtSci(ev.relL2)}). ${moreThanFp32 ? "This representation now exceeds plain FP32 (4.00 B/nnz), so keeping FP32 directly is more compact." : "Still more compact than storing all values in FP32."}`;
+      }
+      host.querySelector("#fp-obs").innerHTML = `<strong>${zh ? "观察" : "Observation"}</strong>${obsText}`;
 
       host.querySelector("#fp-mat-h").innerHTML = `${zh ? "A · 稀疏矩阵状态视图" : "A · Sparse Matrix View"} <span>${zh ? "悬停查看详情 · 点击选行" : "Hover for details · click row"}</span>`;
       host.querySelector("#fp-leg").innerHTML = `
@@ -779,12 +831,12 @@
       host.querySelector("#fp-rigor").innerHTML = zh ? `
         <details><summary>数学模型、数值实现与局限性</summary><div class="rbody">
           浏览器端直接执行 IEEE 754 binary16 舍入（round-to-nearest-even，保留次正规数 2⁻²⁴ ~ 2⁻¹⁴，超过 65504 上溢为 Inf），并采用 FP64 累加计算参考输出 <code>Ax</code> 与转换后输出 <code>Âx</code>，报告相对 L2 误差 <code>‖Ax − Âx‖₂ / ‖Ax‖₂</code>（已处理零分母、Inf/NaN）。<br>
-          按行二次幂缩放通过 <em>s</em><sub><em>i</em></sub> = 2<sup><em>e</em><sub><em>i</em></sub></sup> 将每行最大幅值平移至 2<sup>8</sup> 附近，仅修改指数位而不引入额外尾数舍入误差。本实验为浏览器数值模拟，不代表真实 GPU 上 Pyramid-SpMV 算子的实测加速比。
+          按行二次幂缩放通过 <em>s</em><sub><em>i</em></sub> = 2<sup><em>e</em><sub><em>i</em></sub></sup> 将每行最大幅值平移至 2<sup>8</sup> 附近，仅修改指数位而不引入额外尾数舍入误差。存储开销统计包含数值本身、行缩放因子及残差/回退辅助数据，不含公共 CSR <code>col_idx</code> 与 <code>row_ptr</code>。本实验为浏览器数值模拟，不代表真实 GPU 上 Pyramid-SpMV 算子的实测加速比。
         </div></details>
       ` : `
         <details><summary>Mathematical model, implementation &amp; limitations</summary><div class="rbody">
           This experiment performs genuine IEEE 754 binary16 rounding (round-to-nearest-even, subnormals from 2⁻²⁴ to 2⁻¹⁴, overflow past 65,504 to ±Inf) and computes actual sparse matrix-vector products <code>Ax</code> and <code>Âx</code> with FP64 accumulation. Relative L2 error is <code>‖Ax − Âx‖₂ / ‖Ax‖₂</code> with safe handling for zero denominators, Inf, and NaN.<br>
-          Row-wise power-of-two scaling picks <em>s</em><sub><em>i</em></sub> = 2<sup><em>e</em><sub><em>i</em></sub></sup> to align each row's peak magnitude near 2<sup>8</sup> without mantissa rounding loss. While numerical behavior is real, storage overhead is modeled analytically and does not report hardware kernel speedups.
+          Row-wise power-of-two scaling picks <em>s</em><sub><em>i</em></sub> = 2<sup><em>e</em><sub><em>i</em></sub></sup> to align each row's peak magnitude near 2<sup>8</sup> without mantissa rounding loss. Reported B/nnz covers matrix values, row scales, and residual/fallback metadata — excluding shared CSR <code>col_idx</code> and <code>row_ptr</code> arrays. Does not report hardware kernel speedups.
         </div></details>
       `;
     }

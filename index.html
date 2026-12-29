@@ -3,7 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Yixue Yang — AI Infrastructure &amp; HPC</title>
+  <title>Yixue Yang | AI Infrastructure &amp; High-Performance Computing</title>
+  <meta name="description" content="Yixue Yang is a master’s student at Beijing Normal University working on AI infrastructure, heterogeneous computing, and mixed-precision numerical algorithms.">
+  <link rel="canonical" href="https://maeveyyx.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffffff' stroke='%23111214' stroke-width='2'/%3E%3Cpath d='M9 9.5L16 17.5L23 9.5M16 17.5V24' fill='none' stroke='%23111214' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.5' cy='22.5' r='2.6' fill='%23274c9b'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maeveyyx.github.io/">
+  <meta property="og:title" content="Yixue Yang | AI Infrastructure &amp; High-Performance Computing">
+  <meta property="og:description" content="Research homepage of Yixue Yang (Beijing Normal University): AI infrastructure, heterogeneous HPC, and mixed-precision sparse linear solvers.">
+  <meta property="og:image" content="https://maeveyyx.github.io/portfolio_assets/portrait.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Yixue Yang | AI Infrastructure &amp; High-Performance Computing">
+  <meta name="twitter:description" content="AI infrastructure, heterogeneous computing, and mixed-precision numerical algorithms.">
+  <meta name="twitter:image" content="https://maeveyyx.github.io/portfolio_assets/portrait.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yixue Yang",
+    "alternateName": "杨怡雪",
+    "url": "https://maeveyyx.github.io/",
+    "image": "https://maeveyyx.github.io/portfolio_assets/portrait.jpg",
+    "email": "mailto:yyxmaeve@gmail.com",
+    "sameAs": ["https://github.com/maeveyyx"],
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Beijing Normal University"
+    },
+    "knowsAbout": ["AI Infrastructure", "High-Performance Computing", "Mixed-Precision Computing", "Sparse Linear Algebra", "Mixture of Experts"]
+  }
+  </script>
   <style>
     :root {
       --bg: #ffffff;
@@ -35,6 +64,7 @@
     html[data-ui="en"] [data-lang="zh"] { display: none !important; }
     html[data-ui="zh"] [data-lang="en"] { display: none !important; }
 
+    section, .research-item, .article-item { scroll-margin-top: 78px; }
     .container { max-width: 980px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
 
     a, button, summary {
@@ -1203,8 +1233,8 @@
       <header class="hero">
         <div class="hero-copy">
           <h1><span data-lang="en">Yixue Yang</span><span data-lang="zh">杨怡雪</span></h1>
-          <p data-lang="en">I am a master’s student (expected 2028) in the School of Artificial Intelligence at <strong>Beijing Normal University</strong>, focusing on AI infrastructure and high-performance computing. My current work investigates Mixture-of-Experts load balancing, operator fusion, and communication overlap on NPUs, as well as mixed-precision sparse linear solvers on GPUs.</p>
-          <p data-lang="zh">我是<strong>北京师范大学人工智能学院</strong> 2028 届硕士，研究方向是 AI 基础设施与高性能计算，目前聚焦于如何在 NPU 上做 MoE 负载均衡、算子融合与通信重叠，也在 GPU 上探索混合精度稀疏线性求解器。</p>
+          <p data-lang="en">I am a master’s student (expected 2028) in the School of Artificial Intelligence at Beijing Normal University, working on AI infrastructure and high-performance computing. My work spans efficient Mixture-of-Experts execution on NPUs and mixed-precision sparse linear solvers on GPUs, focusing on how numerical precision, data movement, and hardware-aware execution shape large-scale computation.</p>
+          <p data-lang="zh">北京师范大学人工智能学院 2028 届硕士在读，研究方向集中在 AI 基础设施与高性能计算。目前主要在 NPU 上开展 MoE 高效执行优化，在 GPU 上研究混合精度稀疏线性求解器，关注数值精度、数据搬移与硬件感知调度如何影响大规模计算效率。</p>
           <div class="hero-links">
             <a class="icon-link" href="mailto:yyxmaeve@gmail.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -1379,7 +1409,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               <figcaption><span data-lang="en">Overview of SPTuner combining structure-driven pruning with short trial runs and pause-and-resume scheduling.</span><span data-lang="zh">SPTuner 整体流程：结合结构剪枝、短时试运行与可恢复暂停调度。</span></figcaption>
             </figure>
 
-            <p class="research-result"><span data-lang="en"><strong>Result:</strong> Solved <strong>46/46</strong> linear systems (compared with 37/46 for Optuna) while reducing total tuning time by <strong>86.58%</strong> relative to Optuna.</span><span data-lang="zh"><strong>实验结果：</strong>成功求解 <strong>46/46</strong> 个线性系统（Optuna 为 37/46），相对 Optuna 调优总耗时降低 <strong>86.58%</strong>。</span></p>
+            <p class="research-result"><span data-lang="en"><strong>Result:</strong> Solved <strong>46/46</strong> linear systems (compared with 37/46 for Optuna) while reducing total <em>search/tuning time</em> by <strong>86.58%</strong> relative to Optuna (distinct from single-solve runtime).</span><span data-lang="zh"><strong>实验结果：</strong>成功求解 <strong>46/46</strong> 个线性系统（Optuna 为 37/46），相对 Optuna <strong>调优搜索总耗时</strong>降低 <strong>86.58%</strong>（注意区分搜索时间与单次求解执行时间）。</span></p>
           </div>
         </details>
 
@@ -1415,7 +1445,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               <figcaption><span data-lang="en">Offline schedule selection via dynamic programming paired with online 4-GPU speculative execution and true-residual verification.</span><span data-lang="zh">SpecGMRES 的离线动态规划筛选与在线 4 GPU 并行投机执行流程。</span></figcaption>
             </figure>
 
-            <p class="research-result"><span data-lang="en"><strong>Result:</strong> In the <strong>15-matrix online evaluation</strong>, SpecGMRES achieved a <strong>1.188×</strong> geometric mean speedup. In a separate <strong>600+ matrix study</strong>, it reported a <strong>1.45× average</strong> speedup and up to <strong>6.9× maximum</strong>.</span><span data-lang="zh"><strong>实验结果：</strong>在 <strong>15 个矩阵的在线实验</strong>中取得 <strong>1.188×</strong> 几何平均加速比；在另一组 <strong>600+ 矩阵实验</strong>中，平均加速比为 <strong>1.45×</strong>，最高达到 <strong>6.9×</strong>。</span></p>
+            <p class="research-result"><span data-lang="en"><strong>Result:</strong> In the <strong>15-matrix online evaluation</strong>, SpecGMRES achieved a <strong>1.188×</strong> geometric mean speedup (parallel 4-GPU speculation lowers wall-clock latency while consuming extra GPU compute across branches). In a separate <strong>600+ matrix study</strong>, it reported a <strong>1.45× average</strong> speedup and up to <strong>6.9× maximum</strong>.</span><span data-lang="zh"><strong>实验结果：</strong>在 <strong>15 个矩阵的在线实验</strong>中取得 <strong>1.188×</strong> 几何平均加速比（4 GPU 并行投机缩短了墙钟等待时间，同时伴随额外并行算力消耗）；在另一组 <strong>600+ 矩阵实验</strong>中，平均加速比为 <strong>1.45×</strong>，最高达到 <strong>6.9×</strong>。</span></p>
           </div>
         </details>
 
@@ -1433,8 +1463,8 @@ reduce_replica_grads_if_training(replicas)</code></pre>
           </summary>
           <div class="research-body">
             <h4><span data-lang="en">Motivation</span><span data-lang="zh">研究动机</span></h4>
-            <p data-lang="en">Storing sparse matrix values in FP16 cuts memory traffic in half, but direct conversion overflows easily on real scientific matrices (10 of the 60 SuiteSparse matrices we tested produced infinite errors).</p>
-            <p data-lang="zh">把稀疏矩阵数值存成 FP16 能省下不少访存带宽，但真实科学计算矩阵动不动就超出 FP16 的表示范围——直接强转的话，我们测的 60 个 SuiteSparse 矩阵里有 10 个直接溢出了无穷大。</p>
+            <p data-lang="en">Storing matrix values in FP16 halves their storage footprint and can reduce memory traffic in SpMV, though index arrays (<code>col_idx</code>, <code>row_ptr</code>) and vectors still incur transfers. Direct conversion also overflows easily on real scientific matrices (10 of the 60 SuiteSparse matrices we tested produced infinite errors).</p>
+            <p data-lang="zh">将稀疏矩阵数值存为 FP16 可使数值本身存储减半，并有助于降低 SpMV 访存开销（列索引、行偏移及向量仍需传输）。但在真实科学计算矩阵上直接转换极易溢出：在测试的 60 个 SuiteSparse 矩阵中，有 10 个出现了无穷大误差。</p>
 
             <h4><span data-lang="en">Method &amp; Implementation</span><span data-lang="zh">核心方法与实现</span></h4>
             <ul data-lang="en">
@@ -1575,6 +1605,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
    -> Address EP load imbalance before fine-grained slicing.
 2. Align packet sizes to HCCL transfer granularity and coalesce small tails.
 3. Evaluate moderate chunk counts n ∈ {2, 3, 4, 6, 8} and monitor GEMM duration.</code></pre>
+              <p><a class="research-lab-link" href="#lab/moe?preset=chunk">Experiment with chunk count in MoE Playground ↗</a></p>
             </div>
             <div data-lang="zh">
               <p>将 Dispatch、Grouped GEMM 和 Combine 划分为 <code>n</code> 块后，第 <code>i+1</code> 块的通信可以与第 <code>i</code> 块的计算重叠。但在 8× 昇腾 950（EP8、DeepSeek-V4 配置：384 路由 + 1 共享专家，Top-6）上，增大分块数 <code>n</code> 并不会让单层耗时单调下降。</p>
@@ -1595,6 +1626,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
    -> 若负载倾斜明显，先做动态副本均衡。
 2. 对齐 HCCL 包粒度，合并尾部小包。
 3. 仅评估适中候选 n ∈ {2, 3, 4, 6, 8}，同步监测单个 GEMM 耗时。</code></pre>
+              <p><a class="research-lab-link" href="#lab/moe?preset=chunk">在 MoE Playground 中验证分块数影响 ↗</a></p>
             </div>
           </div>
         </details>
@@ -1944,8 +1976,10 @@ reduce_replica_grads_if_training(replicas)</code></pre>
         const sub = hashPath.startsWith('#lab/') ? hashPath.slice(5) : '';
         ensureLabLoaded(sub, hashQuery);
         window.scrollTo(0, 0);
+        updateDocTitle(target, sub);
         return;
       }
+      updateDocTitle(target, '');
 
       if (isWritingArticle) {
         const slug = hashPath.slice(1);
@@ -1958,7 +1992,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
         const el = document.querySelector(hashPath);
         if (el) {
           if (el.tagName === 'DETAILS') el.open = true;
-          el.scrollIntoView({ behavior: 'smooth' });
+          requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
         }
       } else {
         window.scrollTo(0, 0);
@@ -1975,15 +2009,27 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       });
     });
 
+    function updateDocTitle(target, sub) {
+      const zh = document.documentElement.getAttribute('data-ui') === 'zh';
+      const base = zh ? '杨怡雪 | AI 基础设施与高性能计算' : 'Yixue Yang | AI Infrastructure & High-Performance Computing';
+      if (target === '#blog') document.title = (zh ? '技术笔记' : 'Writing') + ' · ' + (zh ? '杨怡雪' : 'Yixue Yang');
+      else if (target === '#photos') document.title = (zh ? '生活与摄影' : 'Life & Photography') + ' · Maeve';
+      else if (target === '#lab') {
+        const map = { moe: 'MoE Playground', fusion: 'Kernel Fusion', 'token-cost': 'The Cost of One Token', roofline: 'Roofline Explorer', fp16: 'When FP16 Breaks', solver: 'Solver Tuning Simulator', precision: 'Precision Path Explorer' };
+        document.title = (map[sub] || 'InfraScope') + ' · InfraScope';
+      } else document.title = base;
+    }
+
     function applyLanguage(lang) {
       const safe = lang === 'zh' ? 'zh' : 'en';
       document.documentElement.setAttribute('data-ui', safe);
       document.documentElement.lang = safe === 'zh' ? 'zh-CN' : 'en';
       const btn = document.getElementById('lang-toggle');
       if (btn) btn.textContent = safe === 'zh' ? 'EN' : '中文';
-      document.title = safe === 'zh'
-        ? '杨怡雪 — AI 基础设施与高性能计算'
-        : 'Yixue Yang — AI Infrastructure & HPC';
+      const rawHash = location.hash || '#home';
+      const hp = rawHash.split('?')[0];
+      const tgt = (hp === '#blog' || hp.startsWith('#writing/')) ? '#blog' : (hp === '#lab' || hp.startsWith('#lab/')) ? '#lab' : hp === '#photos' ? '#photos' : '#home';
+      updateDocTitle(tgt, hp.startsWith('#lab/') ? hp.slice(5) : '');
       try { localStorage.setItem('maeve_lang', safe); } catch (_) {}
       const dlg = document.getElementById('lightbox');
       if (typeof renderPostcardContent === 'function' && document.getElementById('postcard-dialog')?.open) renderPostcardContent();
@@ -2176,29 +2222,44 @@ reduce_replica_grads_if_training(replicas)</code></pre>
 
     const POSTCARD_MESSAGES = {
       japan: [
-        { en: "A quiet little moment,\nfrom my side of the world to yours.", zh: "一点安静的片刻，\n从我这边寄给你。" },
-        { en: "I thought you might like this view, too.", zh: "我想你大概也会喜欢这片风景。" },
-        { en: "Cold air, clear sky,\nand a view worth pausing for.", zh: "空气很透，天很蓝，\n刚好值得停下来看一会儿。" }
+        { en: "A quiet little moment,\nfrom my side of the world to yours.\nHope today treats you gently.", zh: "一点安静的片刻，\n从我这边寄给你。\n愿你今天也被温柔以待。" },
+        { en: "I thought you might like this view, too.\nTake a slow breath when things get loud.", zh: "我想你大概也会喜欢这片风景。\n如果最近有点忙，记得停下来缓一缓。" },
+        { en: "Cold air, clear sky,\nand a view worth pausing for.\nSending you a little calm.", zh: "空气很透，天很蓝，\n刚好值得停下来看一会儿。\n分你一点冬天的清澈与安心。" },
+        { en: "Somewhere far from the desk,\nthe afternoon light felt unusually soft.\nHope your week feels lighter.", zh: "离开书桌的那个下午，\n光线格外温柔。\n希望你这一周过得轻松一点。" },
+        { en: "Even on quiet winter days,\nsmall bright moments still show up.\nGlad you stopped by.", zh: "就算在安静的冬日里，\n也总会遇到让人心软的瞬间。\n谢谢你路过这里。" },
+        { en: "Wish you clear skies,\nwarm drinks, and good company\nwherever you are today.", zh: "祝你今天有好天气，\n手边有热饮，\n也有刚刚好的好心情。" }
       ],
       jeju: [
-        { en: "Somewhere in the world,\na little piece of my day found its way to you.", zh: "在世界的某个角落，\n我把今天的一小块光影留给你。" },
-        { en: "Sea wind, dark rocks,\nand nowhere in a hurry to be.", zh: "海风吹过来，\n不用赶着去哪里。" },
-        { en: "I thought you might like this view, too.", zh: "我想你大概也会喜欢这片海。" }
+        { en: "Somewhere in the world,\na little piece of my day found its way to you.\nHope it makes you smile.", zh: "在世界的某个角落，\n我把今天的一小块光影留给你。\n希望你看到时会心情好一点。" },
+        { en: "Sea wind, dark rocks,\nand nowhere in a hurry to be.\nYou do not have to rush everything.", zh: "海风吹过来，\n不用赶着去哪里。\n很多事情都可以慢慢来。" },
+        { en: "I thought you might like this sea breeze.\nMay your worries drift out with the tide.", zh: "我想你大概也会喜欢这片海。\n愿烦恼跟着海浪一起慢慢退远。" },
+        { en: "Standing by the coast for a few extra minutes\nmade the whole day feel kinder.", zh: "在海边多站了几分钟，\n好像一整天都变得温柔了。\n把这份安静寄给你。" },
+        { en: "Here is a small postcard from the wind.\nMay good luck find you unexpectedly.", zh: "这是一张顺着海风寄出的明信片。\n愿好运悄悄敲你的门。" },
+        { en: "Whatever you are working through right now,\nhope you find a quiet pocket of joy today.", zh: "不管你此刻正在忙什么，\n都希望今天能有一小段完全属于你的开心。" }
       ],
       "hk-macau": [
-        { en: "Warm light on a quiet walk —\nsaving this frame for you.", zh: "晚上的光很好看，\n顺手存下来寄给你。" },
-        { en: "Somewhere in the world,\na little piece of my day found its way to you.", zh: "穿过潮湿的山路和街角，\n把这一幕分享给你。" },
-        { en: "A quiet little moment,\nfrom my side of the world to yours.", zh: "走走停停遇到的风景，\n寄一张给你看。" }
+        { en: "Warm light on a quiet walk —\nsaving this frame for you.\nHope you get home safe and unhurried.", zh: "晚上的光很好看，\n顺手存下来寄给你。\n愿你每天都能平平安安、不慌不忙。" },
+        { en: "Somewhere between hills and street corners,\nthe evening felt worth remembering.\nTake good care of yourself.", zh: "穿过山路和街角，\n这一幕让人很想好好记住。\n记得好好吃饭、照顾自己。" },
+        { en: "A quiet little moment,\nfrom my side of the world to yours.\nThank you for spending a minute here.", zh: "走走停停遇到的风景，\n寄一张给你看。\n谢谢你在这里停留了一会儿。" },
+        { en: "City lights always look softer\nafter a long walk.\nHope your evening feels cozy.", zh: "走了很久以后再看城市灯火，\n总觉得格外柔和。\n祝你今晚有个舒服的好梦。" },
+        { en: "May you always have street lights\nwaiting for you on the way back.", zh: "愿你走过的每一条晚归的路，\n都有一盏刚刚好亮着的灯。" },
+        { en: "Small corners can hold\nsurprisingly warm memories.\nSending a friendly hello.", zh: "小小的街角，\n有时也会藏着很暖的瞬间。\n给你寄去一声轻轻的问候。" }
       ],
       thailand: [
-        { en: "Warm evening air and bright signs —\nhope your day feels easy.", zh: "傍晚的风和刚亮起来的灯，\n祝你今天顺顺当当。" },
-        { en: "I thought you might like this view, too.", zh: "路过的时候觉得很有烟火气，\n分享给你。" },
-        { en: "Somewhere in the world,\na little piece of my day found its way to you.", zh: "把一点热闹和好心情\n装进这张明信片里。" }
+        { en: "Warm evening air and bright signs —\nhope your day feels easy and unhurried.", zh: "傍晚的风和刚亮起来的灯，\n祝你今天顺顺当当、轻松自在。" },
+        { en: "The street smelled like dinner and laughter.\nHope you eat something really good today.", zh: "路过的时候觉得很有烟火气，\n希望你今天也能吃到一顿超满足的好饭。" },
+        { en: "Somewhere in the world,\na little piece of my day found its way to you.\nKeep the bright moments close.", zh: "把一点热闹和好心情\n装进这张明信片里。\n记得把快乐的事留得久一点。" },
+        { en: "Sending you a bit of summer warmth\nfor whenever your day feels gray.", zh: "分你一点傍晚的暖意，\n留着在觉得有点累的日子里打开。" },
+        { en: "Bright colors, warm breeze, no checklist.\nI hope you get a day like this soon.", zh: "色彩很明亮，风很暖，\n也没有做不完的清单。\n希望你很快也能拥有这样的一天。" },
+        { en: "Good food, kind strangers, and easy smiles —\nwishing all three for you.", zh: "美味的食物、友善的相遇、\n还有轻松的笑容，\n全都祝你拥有。" }
       ],
       photography: [
-        { en: "A quiet little moment,\nfrom my side of the world to yours.", zh: "偶然按下的快门，\n把这份安静寄给你。" },
-        { en: "Small things worth noticing\nalong an ordinary walk.", zh: "平常路边遇到的小事，\n仔细看其实很可爱。" },
-        { en: "I thought you might like this view, too.", zh: "我想你大概也会喜欢这一刻的光影。" }
+        { en: "A quiet little moment,\nfrom my side of the world to yours.\nMay small things keep surprising you.", zh: "偶然按下的快门，\n把这份安静寄给你。\n愿生活里的小惊喜一直陪着你。" },
+        { en: "Small things worth noticing\nalong an ordinary walk.\nThank you for looking closely.", zh: "平常路边遇到的小事，\n仔细看其实很可爱。\n谢谢你愿意停下来看一眼。" },
+        { en: "I thought you might like this light, too.\nHope something gentle finds you today.", zh: "我想你大概也会喜欢这一刻的光影。\n愿今天有件温柔的小事发生。" },
+        { en: "Not every good moment is loud.\nMost of the best ones happen quietly.", zh: "美好的瞬间不一定轰轰烈烈，\n很多时候，\n它们就安静地落在日常里。" },
+        { en: "Here is a small reminder to pause,\nlook up, and enjoy the sky once in a while.", zh: "一张小小的提醒：\n再忙的时候，\n也别忘了偶尔抬头看看天空。" },
+        { en: "Wishing you steady days,\ncurious eyes, and plenty of good light.", zh: "祝你日子安稳，\n眼睛依然充满好奇，\n身边总有好看的光。" }
       ]
     };
 

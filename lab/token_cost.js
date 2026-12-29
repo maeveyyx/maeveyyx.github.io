@@ -23,6 +23,7 @@
             <div class="lab-field"><label>Weight Prec</label><select id="t-wp"><option value="2" selected>BF16 / FP16</option><option value="1">FP8 / INT8</option><option value="0.5">INT4</option></select></div>
             <div class="lab-field"><label>KV Prec</label><select id="t-kp"><option value="2" selected>BF16 / FP16</option><option value="1">FP8 / INT8</option></select></div>
           </div>
+          <div class="lab-observation" id="t-obs"></div>
           <div class="rigor-notes" id="t-rigor"></div>
         </div>
         <div>
@@ -118,6 +119,10 @@
         <div class="receipt-foot">Thank you for computing.</div>
       `;
 
+      host.querySelector("#t-obs").innerHTML = zh
+        ? `<strong>观察</strong>当前 ${mode} 下，单次 Decode 读取权重 ${paramGB.toFixed(2)} GB 与平均 KV Cache ${((2 * L * B * (S + G / 2) * kvDim * kp) / 1e9).toFixed(2)} GB；理论访存耗时 ${decodeMemMs.toFixed(2)} ms ${decodeMemMs > decodeCompMs ? "高于" : "低于"} 计算耗时 ${decodeCompMs.toFixed(2)} ms（${B === 1 ? "小 Batch 时权重读取占主导" : `Batch=${B} 分摊了权重读取开销`}）。`
+        : `<strong>Observation</strong>Under ${mode}, each decode step transfers ${paramGB.toFixed(2)} GB of weights plus ${((2 * L * B * (S + G / 2) * kvDim * kp) / 1e9).toFixed(2)} GB of KV cache; estimated memory time (${decodeMemMs.toFixed(2)} ms) is ${decodeMemMs > decodeCompMs ? "above" : "below"} compute time (${decodeCompMs.toFixed(2)} ms).`;
+
       host.querySelector("#t-rigor").innerHTML = zh ? `
         <details><summary>GQA 与 MHA 计算说明</summary><div class="rbody">KV Cache 体积为 <code>2 · L · B · (S + G) · (nk · d_head) · byte_kv</code>，其中 <code>nk &lt; nh</code> 时即为分组查询注意力（GQA），显著降低 Decode 阶段的访存压力。</div></details>
       ` : `
@@ -167,8 +172,29 @@
     if (window.InfraScope && window.InfraScope.registerState) {
       window.InfraScope.registerState(
         "token-cost",
-        () => ({}),
-        () => {}
+        () => ({
+          arch: host.querySelector("#t-arch").value,
+          B: host.querySelector("#t-B").value,
+          S: host.querySelector("#t-S").value,
+          G: host.querySelector("#t-G").value,
+          wp: host.querySelector("#t-wp").value,
+          kp: host.querySelector("#t-kp").value
+        }),
+        params => {
+          if (params.arch && ARCHS[params.arch]) {
+            host.querySelector("#t-arch").value = params.arch;
+            const a = ARCHS[params.arch];
+            host.querySelector("#t-L").value = a.L;
+            host.querySelector("#t-H").value = a.H;
+            host.querySelector("#t-nh").value = a.heads;
+            host.querySelector("#t-nk").value = a.kvHeads;
+          }
+          if (params.B) host.querySelector("#t-B").value = Math.max(1, Math.min(512, Number(params.B) || 1));
+          if (params.S) host.querySelector("#t-S").value = Math.max(1, Math.min(131072, Number(params.S) || 2048));
+          if (params.G) host.querySelector("#t-G").value = Math.max(1, Math.min(16384, Number(params.G) || 256));
+          if (params.wp) host.querySelector("#t-wp").value = params.wp;
+          if (params.kp) host.querySelector("#t-kp").value = params.kp;
+        }
       );
     }
 

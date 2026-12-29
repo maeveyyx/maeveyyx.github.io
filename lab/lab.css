@@ -315,6 +315,12 @@
 .lab-share-btn:hover { text-decoration: underline; text-underline-offset: 3px; opacity: 1; }
 .lab-share-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.6; }
 
+.lab-exp-title {
+  font: 500 26px/1.25 var(--serif);
+  color: var(--ink-strong);
+  margin: 0 0 8px;
+  letter-spacing: -0.015em;
+}
 .lab-intro {
   font-size: 14.5px;
   color: var(--muted);
@@ -322,6 +328,44 @@
   margin: 0 0 16px;
   max-width: 70ch;
 }
+.lab-observation {
+  border-left: 2px solid #9aa4b5;
+  padding: 2px 0 2px 13px;
+  margin: 16px 0 18px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 74ch;
+}
+.lab-observation strong {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.lab-adv-details {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin-bottom: 16px;
+  background: #fafbfc;
+}
+.lab-adv-details summary {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+.lab-adv-details summary::-webkit-details-marker { display: none; }
+.lab-adv-details summary::after { content: "+"; color: var(--subtle); }
+.lab-adv-details[open] summary::after { content: "−"; color: var(--accent); }
+.lab-adv-details .lab-controls { border: 0; padding: 12px 0 4px; margin: 0; background: none; }
 
 /* Experiment 05: When FP16 Breaks */
 .fp16-top-grid {

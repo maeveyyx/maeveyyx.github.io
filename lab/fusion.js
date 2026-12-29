@@ -12,6 +12,7 @@
         <div class="lab-field" id="f-reg-wrap" hidden><label><span id="fl-reg">Register Pressure</span> <strong id="f-reg-v">1.00×</strong></label><input id="f-reg" type="range" min="1.0" max="2.5" step="0.05" value="1.0"></div>
       </div>
       <div class="lab-metrics" id="f-metrics"></div>
+      <div class="lab-observation" id="f-obs"></div>
       <div class="fusion-split">
         <div class="fusion-col">
           <h4 id="f-uh"></h4>
@@ -70,6 +71,9 @@
         <div class="lab-metric"><small>${zh ? "算术强度 (FLOP/B)" : "Arithmetic Intensity"}</small><strong>${aiUnfused.toFixed(2)} → ${aiFused.toFixed(2)}</strong><span>3× higher</span></div>
         <div class="lab-metric"><small>${zh ? "理论耗时（未融合 → 融合）" : "Theoretical Time"}</small><strong>${tUnfusedUs.toFixed(1)} → ${tFusedUs.toFixed(1)} μs</strong><span>${speedup >= 1 ? speedup.toFixed(2) + "× faster" : speedup.toFixed(2) + "× slower!"}</span></div>
       `;
+      host.querySelector("#f-obs").innerHTML = zh
+        ? `<strong>观察</strong>融合将 Kernel 启动次数从 3 次减为 1 次，并消除了 ${interMB.toFixed(0)} MB 的中间张量往返读写。${speedup < 1 ? `由于寄存器压力系数为 ${regFactor.toFixed(2)}×，有效带宽下降导致融合后反而变慢。` : "该简化模型未计入真实编译器指令调度与非规则内存访问限制。"}`
+        : `<strong>Observation</strong>Fusion cuts kernel launches from 3 to 1 and eliminates ${interMB.toFixed(0)} MB of intermediate HBM round-trips. ${speedup < 1 ? `With register pressure at ${regFactor.toFixed(2)}×, lower effective bandwidth makes the fused kernel slower.` : "Model omits compiler scheduling and irregular access constraints."}`;
 
       host.querySelector("#f-svg-unfused").innerHTML = `
         <rect x="20" y="16" width="320" height="36" rx="4" fill="#f3f4f6" stroke="#d5d8df"/>

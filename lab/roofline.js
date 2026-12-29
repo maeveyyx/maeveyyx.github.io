@@ -124,6 +124,7 @@
       </div>
 
       <div class="lab-metrics" id="rf-metrics"></div>
+      <div class="lab-observation" id="rf-obs"></div>
 
       <div class="lab-panel">
         <h4><span id="rf-chart-title">Roofline Model (log-log)</span><span id="rf-drag-hint"></span></h4>
@@ -232,7 +233,7 @@
 
       renderOpButtons();
       host.querySelector("#rf-notice").textContent = zh
-        ? "解析屋顶线模型（Analytical Roofline Model）：采用可配置的通用参考算力与带宽，仅用于机制演示。Simulated results. Not measured on physical hardware."
+        ? "解析屋顶线模型（Analytical Roofline Model）：采用可配置的通用参考算力与带宽，Simulated results. Not measured on physical hardware."
         : "Analytical Roofline model with generic configurable ceilings. Simulated results. Not measured on physical hardware.";
 
       host.querySelector("#rfl-prec").textContent = zh ? "精度 Precision" : "Precision";
@@ -279,6 +280,9 @@
           <span>${isCompute ? (zh ? `超过拐点 ${(ai / ridge).toFixed(1)}×` : `${(ai / ridge).toFixed(1)}× past ridge`) : (zh ? `距拐点还差 ${(ridge / Math.max(1e-6, ai)).toFixed(1)}×` : `${(ridge / Math.max(1e-6, ai)).toFixed(1)}× below ridge`)}</span>
         </div>
       `;
+      host.querySelector("#rf-obs").innerHTML = zh
+        ? `<strong>观察</strong>当前拐点为 ${fmtAI(ridge)} FLOP/B；${op.zh} 处于${isCompute ? "算力受限区" : "访存受限区"}（AI = ${fmtAI(ai)}），理论上界为 ${fmtP(perf)} TFLOP/s。${isCompute ? "继续提高算术强度不会再抬高理论上限。" : `距拐点还差 ${(ridge / Math.max(1e-6, ai)).toFixed(1)}×，优先减少访存字节或提升数据复用更有收益。`}`
+        : `<strong>Observation</strong>With ridge point ${fmtAI(ridge)} FLOP/B, ${op.en} is ${isCompute ? "compute-bound" : "memory-bound"} (AI = ${fmtAI(ai)}), capped theoretically at ${fmtP(perf)} TFLOP/s. ${isCompute ? "Raising AI further will not increase the ceiling." : `It sits ${(ridge / Math.max(1e-6, ai)).toFixed(1)}× below the ridge, so reducing bytes moved matters most.`}`;
 
       // Build Roofline SVG
       const xTicks = [0.0625, 0.25, 1, 4, 16, 64, 256, 1024];

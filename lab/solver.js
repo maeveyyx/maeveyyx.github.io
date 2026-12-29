@@ -101,6 +101,7 @@
       </div>
 
       <div class="lab-metrics" id="sv-metrics"></div>
+      <div class="lab-observation" id="sv-obs"></div>
 
       <div class="lab-panel">
         <h4 id="sv-chart-h"></h4>
@@ -146,11 +147,11 @@
       const fewestIter = cands.filter(c => !c.staticPruned && c.converged).reduce((a, b) => (b.iters < a.iters ? b : a), winner);
 
       host.querySelector("#sv-intro").textContent = zh
-        ? "稀疏线性方程组求解没有万能组合：迭代次数最少的方法，未必拥有最短的总求解时间。本实验演示 SPTuner 如何通过结构剪枝、短时探测与成本预测缩小搜索空间。"
-        : "No single solver stack dominates every sparse matrix, and fewest iterations does not guarantee shortest wall-time. This educational simulator illustrates how SPTuner combines static pruning, short probing, and runtime prediction.";
+        ? "稀疏线性方程组求解没有万能组合：迭代次数最少的方法，未必拥有最短的总求解时间。本实验展示 SPTuner 如何通过结构剪枝、短时探测与成本预测缩小搜索空间。"
+        : "No single solver stack dominates every sparse matrix, and fewest iterations does not guarantee shortest wall-time. This simulator shows how SPTuner combines static pruning, short probing, and runtime prediction.";
       host.querySelector("#sv-notice").textContent = zh
-        ? "教学模拟模型（Educational Model）：收敛率与耗时为合成示例数据，非 SPTuner 论文完整复现或真实集群测量。"
-        : "Educational model using synthetic convergence rates and costs. Not a full reproduction of SPTuner paper benchmarks.";
+        ? "解析模拟（Analytical Model）：收敛率与耗时采用归一化合成参数，非 SPTuner 论文原始基准数据。"
+        : "Analytical model using synthetic convergence rates and costs; not a reproduction of SPTuner paper benchmarks.";
 
       const mh = host.querySelector("#sv-mats");
       mh.innerHTML = Object.entries(MATRICES).map(([k, m]) =>
@@ -175,6 +176,11 @@
         <div class="lab-metric"><small>${zh ? "迭代最少组合" : "Fewest Iterations"}</small><strong>${fewestIter.id}</strong><span>${fewestIter.iters} iters · ${fewestIter.solveMs.toFixed(1)} ms</span></div>
         <div class="lab-metric"><small>${zh ? "构建时间占比" : "Setup Cost of Winner"}</small><strong>${stage >= 5 ? `${((winner.setup / winner.solveMs) * 100).toFixed(0)}%` : "—"}</strong><span>${stage >= 5 ? `${winner.setup.toFixed(1)} ms setup` : ""}</span></div>
       `;
+      const staticCut = cands.filter(c => c.staticPruned).length;
+      const probeCut = cands.filter(c => !c.staticPruned && c.probePruned).length;
+      host.querySelector("#sv-obs").innerHTML = zh
+        ? `<strong>观察</strong>${stage < 5 ? `当前位于阶段 ${stage}，已剔除 ${cands.length - activeCount} 个候选组合。` : `${winner.id} 以 ${winner.solveMs.toFixed(1)} ms 胜出（构建占 ${((winner.setup / winner.solveMs) * 100).toFixed(0)}%）。${winner.id !== fewestIter.id ? `迭代最少的 ${fewestIter.id} 仅需 ${fewestIter.iters} 步，但总时间 ${fewestIter.solveMs.toFixed(1)} ms 反而更慢。` : ""}${staticCut ? ` 静态剪枝排除了 ${staticCut} 个无效/劣势组合。` : ""}${probeCut ? ` 探测淘汰了 ${probeCut} 个慢收敛组合。` : ""}`}`
+        : `<strong>Observation</strong>${stage < 5 ? `At stage ${stage}, ${cands.length - activeCount} candidate(s) have been pruned so far.` : `${winner.id} wins on total time at ${winner.solveMs.toFixed(1)} ms (${((winner.setup / winner.solveMs) * 100).toFixed(0)}% setup). ${winner.id !== fewestIter.id ? `${fewestIter.id} takes fewer iterations (${fewestIter.iters}) yet finishes slower at ${fewestIter.solveMs.toFixed(1)} ms due to setup/step cost.` : ""}${staticCut ? ` Static pruning removed ${staticCut} unsuitable stack(s).` : ""}${probeCut ? ` Early probing stopped ${probeCut} slow stack(s).` : ""}`}`;
 
       // Convergence SVG
       const W = 760, H = 280, PL = 58, PR = 24, PT = 22, PB = 42;
@@ -255,7 +261,7 @@
         </div></details>
       ` : `
         <details><summary>Model notes &amp; limitations</summary><div class="rbody">
-          This educational model uses synthetic convergence rates and timing parameters to illustrate SPTuner's workflow: static feasibility pruning, early log-residual probing, and selecting by <strong>total time = setup + iterations × step cost</strong> rather than raw iteration count. Measured paper results (46/46 solved, 86.58% faster tuning vs. Optuna) are reported on the Research page.
+          This analytical model uses synthetic convergence rates and timing parameters to show SPTuner's workflow: static feasibility pruning, early log-residual probing, and selecting by <strong>total time = setup + iterations × step cost</strong> rather than raw iteration count. Measured paper results (46/46 solved, 86.58% faster tuning vs. Optuna) are reported on the Research page.
         </div></details>
       `;
     }

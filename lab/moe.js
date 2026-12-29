@@ -262,6 +262,7 @@
         <span class="lab-stage-pill" id="m-stage"></span>
       </div>
       <div class="lab-metrics" id="m-metrics"></div>
+      <div class="lab-observation" id="m-obs"></div>
       <div class="lab-panel">
         <h4 id="m-cluster-h"></h4>
         <div class="cluster-grid" id="m-cluster"></div>
@@ -387,6 +388,11 @@
         <div class="lab-metric"><small>${zh ? "最慢设备" : "Slowest Rank"}</small><strong>D${res.slowest.d}</strong><span>${zh ? `总空闲 ${res.totalIdle.toFixed(0)} μs` : `${res.totalIdle.toFixed(0)} μs total idle`}</span></div>
         <div class="lab-metric"><small>${zh ? "副本显存" : "Replica Mem"}</small><strong>+${res.extraMemMB.toFixed(0)} MB</strong><span>${res.replicas.size} ${zh ? "个副本" : (res.replicas.size === 1 ? "replica" : "replicas")}</span></div>
       `;
+
+      const obsM = zh
+        ? `最忙设备 D${res.slowest.d} 承担了平均负载的 ${res.imbalance.toFixed(2)}×${res.imbalance > 1.5 ? "，其余设备在其计算期间处于等待状态" : ""}。${speedup < 0.99 ? `当前配置比基线更慢（${speedup.toFixed(2)}×），通常是因为分块过细拉低了 GEMM tile 利用率（${(res.tileEff * 100).toFixed(0)}%）或放大了启动开销。` : speedup > 1.02 ? `相对无优化基线模拟加速 ${speedup.toFixed(2)}×${res.replicas.size > 0 ? `，其中 ${res.replicas.size} 个热点副本带来 +${res.extraMemMB.toFixed(0)} MB 显存开销` : ""}。` : "当前与基线性能接近。"}`
+        : `The busiest rank (D${res.slowest.d}) processes ${res.imbalance.toFixed(2)}× the average load${res.imbalance > 1.5 ? ", leaving other devices idle while it finishes" : ""}. ${speedup < 0.99 ? `Current settings run slower than baseline (${speedup.toFixed(2)}×), typically due to fine chunking lowering GEMM tile efficiency (${(res.tileEff * 100).toFixed(0)}%) or extra launch overhead.` : speedup > 1.02 ? `Simulated speedup is ${speedup.toFixed(2)}× over baseline${res.replicas.size > 0 ? `, with ${res.replicas.size} replica(s) adding +${res.extraMemMB.toFixed(0)} MB memory` : ""}.` : "Performance is close to the unoptimized baseline."}`;
+      host.querySelector("#m-obs").innerHTML = `<strong>${zh ? "观察" : "Observation"}</strong>${obsM}`;
 
       // Cluster nodes (clean, restrained — no decorative dot spam)
       host.querySelector("#m-cluster-h").innerHTML = `${zh ? "各卡负载" : "Per-Device Load"} <span>${res.D} ${zh ? "张卡" : "ranks"} · ${res.expertsPerDev} ${zh ? "专家/卡" : "experts/rank"}</span>`;

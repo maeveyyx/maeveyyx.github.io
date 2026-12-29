@@ -68,6 +68,7 @@
       </div>
 
       <div class="lab-metrics" id="pr-metrics"></div>
+      <div class="lab-observation" id="pr-obs"></div>
 
       <div class="lab-panel">
         <h4 id="pr-tl-h"></h4>
@@ -88,8 +89,8 @@
         ? "混合精度 GMRES 中，低精度阶段更便宜但存在停滞或假收敛风险。自由组合四个阶段的精度路径，或开启投机并行模式对比多路径竞速的延迟收益与额外算力成本。"
         : "In mixed-precision GMRES, lower precision reduces stage cost but risks stagnation or false convergence. Compose a 4-stage precision path, or enable speculative parallel execution to weigh latency savings against extra compute cost.";
       host.querySelector("#pr-notice").textContent = zh
-        ? "教学成本模型（Educational Model）：各阶段耗时与收敛降幅为归一化示例值，非真实 4-GPU 集群实测。"
-        : "Educational cost model with normalized stage durations and residual drops; not measured on physical GPUs.";
+        ? "解析成本模型（Analytical Cost Model）：各阶段耗时与收敛降幅为归一化参数，非真实 GPU 集群实测。"
+        : "Analytical cost model with normalized stage durations and residual drops; not measured on physical GPUs.";
 
       // Mode buttons
       const mh = host.querySelector("#pr-modes");
@@ -152,6 +153,9 @@
         <div class="lab-metric"><small>${zh ? "总算力资源消耗" : "Total Compute Cost"}</small><strong>${totalParallelCost.toFixed(1)} u</strong><span>${mode === "spec" ? (zh ? `含 4 路并行开销` : `sum across 4 branches`) : (zh ? "单路径开销" : "single branch")}</span></div>
         <div class="lab-metric"><small>${zh ? "优胜路径" : "Winning Path"}</small><strong>${winner.name}</strong><span>${mode === "spec" ? (zh ? "达标后终止其余分支" : "stops other branches") : (zh ? "单路径模式" : "single mode")}</span></div>
       `;
+      host.querySelector("#pr-obs").innerHTML = zh
+        ? `<strong>观察</strong>${!winner.converged ? "当前所有路径均未达到 10^-7 残差目标，需要更长的阶段或更高的精度。" : mode === "spec" ? `${winner.name} 最先达到真实残差目标（${winner.timeToConv.toFixed(1)} u），较纯 FP64（${fp64Base.timeToConv.toFixed(1)} u）${winner.timeToConv < fp64Base.timeToConv ? `快 ${((1 - winner.timeToConv / fp64Base.timeToConv) * 100).toFixed(1)}%` : "未更快"}；但 4 路并行累计消耗了 ${totalParallelCost.toFixed(1)} u 算力。` : `单路径耗时 ${winner.timeToConv.toFixed(1)} u，累计消耗算力 ${totalParallelCost.toFixed(1)} u，最终残差 10^${winner.finalRes.toFixed(1)}。`}`
+        : `<strong>Observation</strong>${!winner.converged ? "None of the active paths reached the 10^-7 true residual target; higher precision or additional stages are required." : mode === "spec" ? `${winner.name} converges first at ${winner.timeToConv.toFixed(1)} u vs. pure FP64 (${fp64Base.timeToConv.toFixed(1)} u), while total compute consumed across 4 concurrent branches reaches ${totalParallelCost.toFixed(1)} u.` : `Single path finishes in ${winner.timeToConv.toFixed(1)} u using ${totalParallelCost.toFixed(1)} u of compute (final residual 10^${winner.finalRes.toFixed(1)}).`}`;
 
       // Horizontal timeline
       const maxT = Math.max(...specBranches.map(b => b.timeToConv), fp64Base.timeToConv, 35);
@@ -208,7 +212,7 @@
 
       host.querySelector("#pr-rigor").innerHTML = zh ? `
         <details><summary>成本模型说明与局限性</summary><div class="rbody">
-          本实验展示 SpecGMRES 的核心权衡：投机并行虽然能用最先通过真实残差复核的路径缩短端到端等待时间，但<strong>所有并行分支在终止前都会消耗算力</strong>。模型使用归一化成本（BF16=0.35、FP32=0.62、FP64=1.00，每次精度切换计 0.8 惩罚），仅用于教学演示。论文实验数据（15 矩阵在线 1.188×，600+ 矩阵平均 1.45×）见 Research 页。
+          本实验展示 SpecGMRES 的核心权衡：投机并行虽然能用最先通过真实残差复核的路径缩短端到端等待时间，但<strong>所有并行分支在终止前都会消耗算力</strong>。模型使用归一化成本（BF16=0.35、FP32=0.62、FP64=1.00，每次精度切换计 0.8 惩罚）。论文实验数据（15 矩阵在线 1.188×，600+ 矩阵平均 1.45×）见 Research 页。
         </div></details>
       ` : `
         <details><summary>Cost model &amp; limitations</summary><div class="rbody">
