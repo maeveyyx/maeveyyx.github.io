@@ -620,7 +620,7 @@
         : "";
 
       const ticks = [-10, -7, -4, -1, 2, 5, 8].map(t =>
-        `<text x="${toX(t)}" y="${base + 16}" text-anchor="middle" font-size="10" fill="#6f7580">10^${t}</text>`
+        `<text x="${toX(t)}" y="${base + 16}" text-anchor="middle" font-size="10" fill="#6f7580">10<tspan dy="-4" font-size="7.5">${t}</tspan><tspan dy="4"></tspan></text>`
       ).join("");
 
       svg.innerHTML = `
@@ -642,13 +642,13 @@
         ${arrow}
         <line x1="${PL}" y1="${base}" x2="${PL + PW}" y2="${base}" stroke="#b9bec8" stroke-width="1.1"/>
         ${ticks}
-        <text x="${PL + PW / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#444850">${zh ? "非零元绝对值 |a_ij|（对数刻度）" : "Entry magnitude |a_ij| (log10 scale)"}</text>
+        <text x="${PL + PW / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#444850">${zh ? "非零元绝对值 |a" : "Entry magnitude |a"}<tspan dy="2.5" font-size="8">ij</tspan><tspan dy="-2.5">${zh ? "|（对数刻度）" : "| (log₁₀ scale)"}</tspan></text>
       `;
 
       host.querySelector("#fp-hist-h").innerHTML = `${zh ? "B · IEEE 754 binary16 表示范围分布" : "B · Floating-Point Range (IEEE 754 binary16)"} <span>Row ${selectedRow}</span>`;
       host.querySelector("#fp-hist-note").textContent = showScaled
         ? (zh ? `灰色为原始分布，蓝色为按行二次幂缩放后分布；点击左侧矩阵任意一行可查看该行平移（当前 Row ${selectedRow}，scale=${fmtSci(rScale)}）。`
-              : `Gray = original |a_ij|; blue = after row-wise power-of-two scaling. Click any row on the matrix to inspect its shift (Row ${selectedRow}, scale=${fmtSci(rScale)}).`)
+              : `Gray = original |aᵢⱼ|; blue = after row-wise power-of-two scaling. Click any row on the matrix to inspect its shift (Row ${selectedRow}, scale=${fmtSci(rScale)}).`)
         : (zh ? "虚线标出 binary16 的 2⁻²⁴（最小正次正规数）、2⁻¹⁴（最小正正规数）与 65504（最大有限值）。"
               : "Dashed guides mark binary16 limits: 2⁻²⁴ (min subnormal), 2⁻¹⁴ (min normal), and 65,504 (max finite).");
     }
@@ -677,7 +677,7 @@
       const yTicks = [-6, -4, -2, 0].map(t => {
         const py = yToPx(Math.pow(10, t));
         return `<line x1="${PL}" y1="${py}" x2="${PL + PW}" y2="${py}" stroke="#eceef2"/>
-                <text x="${PL - 8}" y="${py + 4}" text-anchor="end" font-size="10.5" fill="#6f7580">10^${t}</text>`;
+                <text x="${PL - 8}" y="${py + 4}" text-anchor="end" font-size="10.5" fill="#6f7580">10<tspan dy="-4" font-size="7.5">${t}</tspan><tspan dy="4"></tspan></text>`;
       }).join("");
       const xTicks = [0, 25, 50, 75, 100, 150].filter(v => v <= xMax * 1.02).map(v => {
         const px = xToPx(v);
@@ -746,7 +746,7 @@
       host.querySelector("#fpl-method").textContent = zh ? "计算方法" : "Method";
       host.querySelector("#fpl-size").textContent = zh ? "矩阵维度" : "Matrix Size";
       host.querySelector("#fpl-sp").textContent = zh ? "稀疏度" : "Sparsity";
-      host.querySelector("#fpl-dr").textContent = zh ? "动态范围 (10^k)" : "Dynamic Range";
+      host.querySelector("#fpl-dr").innerHTML = zh ? "动态范围 (10<sup>k</sup>)" : "Dynamic Range (10<sup>k</sup>)";
       host.querySelector("#fpl-bud").textContent = zh ? "残差预算" : "Residual Budget";
       host.querySelector("#fpl-tol").textContent = zh ? "容差阈值" : "Error Tolerance";
       host.querySelector("#fpl-seed").textContent = zh ? "随机种子" : "Random Seed";
@@ -779,12 +779,12 @@
       host.querySelector("#fp-rigor").innerHTML = zh ? `
         <details><summary>数学模型、数值实现与局限性</summary><div class="rbody">
           浏览器端直接执行 IEEE 754 binary16 舍入（round-to-nearest-even，保留次正规数 2⁻²⁴ ~ 2⁻¹⁴，超过 65504 上溢为 Inf），并采用 FP64 累加计算参考输出 <code>Ax</code> 与转换后输出 <code>Âx</code>，报告相对 L2 误差 <code>‖Ax − Âx‖₂ / ‖Ax‖₂</code>（已处理零分母、Inf/NaN）。<br>
-          按行二次幂缩放通过 <code>s_i = 2^e_i</code> 将每行最大幅值平移至 <code>2^8</code> 附近，仅修改指数位而不引入额外尾数舍入误差。本实验为浏览器数值模拟，不代表真实 GPU 上 Pyramid-SpMV 算子的实测加速比。
+          按行二次幂缩放通过 <em>s</em><sub><em>i</em></sub> = 2<sup><em>e</em><sub><em>i</em></sub></sup> 将每行最大幅值平移至 2<sup>8</sup> 附近，仅修改指数位而不引入额外尾数舍入误差。本实验为浏览器数值模拟，不代表真实 GPU 上 Pyramid-SpMV 算子的实测加速比。
         </div></details>
       ` : `
         <details><summary>Mathematical model, implementation &amp; limitations</summary><div class="rbody">
           This experiment performs genuine IEEE 754 binary16 rounding (round-to-nearest-even, subnormals from 2⁻²⁴ to 2⁻¹⁴, overflow past 65,504 to ±Inf) and computes actual sparse matrix-vector products <code>Ax</code> and <code>Âx</code> with FP64 accumulation. Relative L2 error is <code>‖Ax − Âx‖₂ / ‖Ax‖₂</code> with safe handling for zero denominators, Inf, and NaN.<br>
-          Row-wise power-of-two scaling picks <code>s_i = 2^e_i</code> to align each row's peak magnitude near <code>2^8</code> without mantissa rounding loss. While numerical behavior is real, storage overhead is modeled analytically and does not report hardware kernel speedups.
+          Row-wise power-of-two scaling picks <em>s</em><sub><em>i</em></sub> = 2<sup><em>e</em><sub><em>i</em></sub></sup> to align each row's peak magnitude near 2<sup>8</sup> without mantissa rounding loss. While numerical behavior is real, storage overhead is modeled analytically and does not report hardware kernel speedups.
         </div></details>
       `;
     }
