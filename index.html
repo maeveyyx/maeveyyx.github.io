@@ -702,6 +702,15 @@
       .photos button.featured img { aspect-ratio: 4 / 3; }
       .gallery-group-head { flex-direction: column; gap: 4px; }
     }
+  
+    #photos .court-invite{display:flex;align-items:center;gap:clamp(24px,5vw,68px);border-block:1px solid var(--line);padding:24px 5%;margin:28px 0 40px;background:#fff}
+    #photos .court-invite img{display:block;width:clamp(140px,19vw,186px);height:auto;object-fit:contain;background:transparent}
+    #photos .court-invite h2{margin:0;font:italic 400 clamp(28px,3vw,38px)/1.2 var(--serif);letter-spacing:-.025em}
+    html[data-ui="zh"] #photos .court-invite h2{font:500 26px/1.4 "Songti SC",serif;letter-spacing:.02em}
+    #photos .court-invite p{font-size:15px;line-height:1.65;color:var(--muted);margin:10px 0 14px}
+    #photos .court-invite a{font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+    #photos .photo-label{font:normal 27px/1.25 var(--serif);margin:0 0 16px}
+    @media(max-width:570px){#photos .court-invite{flex-direction:column;gap:16px;text-align:center;padding:20px 0 26px;margin:22px 0 32px}#photos .court-invite img{width:136px}#photos .court-invite p{max-width:31ch;margin:10px auto}}
   </style>
 </head>
 <body>
@@ -1187,11 +1196,16 @@ reduce_replica_grads_if_training(replicas)</code></pre>
 
     <!-- ==================== LIFE (Maeve, all 51 photos, original aspect ratios) ==================== -->
     <main id="photos" class="page" hidden>
-      <div class="page-head">
-        <h1>Maeve</h1>
-        <p><span data-lang="en">I love badminton, hiking, and solo travel with a camera.</span><span data-lang="zh">热爱羽毛球，也喜欢徒步和一个人背着相机出门晃荡。</span></p>
+      <div class="page-head"><h1>Maeve</h1>
+        <p><span data-lang="en">I play badminton, hike, and travel solo with my camera.</span><span data-lang="zh">喜欢打羽毛球、徒步，也喜欢一个人背着相机去旅行。</span></p>
       </div>
-
+      <div class="court-invite">
+        <img width="186" alt="Pink badminton doll with a racket and shuttlecock" src="portfolio_assets/badminton.webp">
+        <div><h2><span data-lang="en">Always up for a game.</span><span data-lang="zh">随时欢迎约球。</span></h2>
+        <p><span data-lang="en">If we ever meet at a conference, bring your racket.</span><span data-lang="zh">要是哪天我们在学术会议上碰面，记得带上球拍。</span></p>
+        <a href="mailto:yyxmaeve@gmail.com?subject=Badminton"><span data-lang="en">Let’s play ↗</span><span data-lang="zh">约我打球 ↗</span></a></div>
+      </div>
+      <h2 class="photo-label"><span data-lang="en">Photo journal</span><span data-lang="zh">摄影日记</span></h2>
       <div class="filter-bar" role="tablist" aria-label="Filter photo gallery">
         <button type="button" class="active" onclick="filterGallery('all', this)"><span data-lang="en">All (51)</span><span data-lang="zh">全部 (51)</span></button>
         <button type="button" onclick="filterGallery('japan', this)"><span data-lang="en">Japan (7)</span><span data-lang="zh">日本 (7)</span></button>
