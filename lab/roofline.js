@@ -376,6 +376,21 @@
       `;
     }
 
+    if (window.InfraScope && window.InfraScope.registerState) {
+      window.InfraScope.registerState(
+        "roofline",
+        () => ({ op: opKey, prec: precKey, batch: getBatch(), prof: profileKey, bw: inpBW.value }),
+        params => {
+          if (params.op && OPS[params.op]) opKey = params.op;
+          if (params.prec && PRECISIONS[params.prec]) { precKey = params.prec; selPrec.value = precKey; }
+          if (params.batch) inpBatch.value = Math.max(0, Math.min(8, Math.round(Math.log2(Math.max(1, Number(params.batch))))));
+          if (params.prof && PROFILES[params.prof]) { profileKey = params.prof; selProf.value = profileKey; }
+          if (params.bw) inpBW.value = params.bw;
+          manualAI = null;
+        }
+      );
+    }
+
     window.renderRooflineLang = render;
     render();
   };

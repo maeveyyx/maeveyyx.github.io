@@ -493,6 +493,44 @@
       `;
     }
 
+    if (window.InfraScope && window.InfraScope.registerState) {
+      window.InfraScope.registerState(
+        "moe",
+        () => ({
+          preset: activePreset || "",
+          devices: state.devices,
+          experts: state.experts,
+          tokens: state.tokens,
+          topk: state.topK,
+          skew: state.skew,
+          chunks: state.chunks,
+          prec: state.prec,
+          seed: state.seed,
+          rep: state.replica ? 1 : 0,
+          ovl: state.overlap ? 1 : 0,
+          fus: state.fusion ? 1 : 0
+        }),
+        params => {
+          if (params.preset && PRESETS[params.preset]) {
+            activePreset = params.preset;
+            state = { ...PRESETS[params.preset].cfg };
+          }
+          if (params.devices) state.devices = Number(params.devices) || state.devices;
+          if (params.experts) state.experts = Number(params.experts) || state.experts;
+          if (params.tokens) state.tokens = Number(params.tokens) || state.tokens;
+          if (params.topk) state.topK = Math.min(Number(params.topk) || state.topK, state.experts);
+          if (params.skew !== undefined) state.skew = Number(params.skew);
+          if (params.chunks) state.chunks = Number(params.chunks) || state.chunks;
+          if (params.prec) state.prec = params.prec;
+          if (params.seed) state.seed = Number(params.seed) || state.seed;
+          if (params.rep !== undefined) state.replica = params.rep === "1";
+          if (params.ovl !== undefined) state.overlap = params.ovl === "1";
+          if (params.fus !== undefined) state.fusion = params.fus === "1";
+          writeUI(state);
+        }
+      );
+    }
+
     window.renderMoELang = render;
     render();
   };

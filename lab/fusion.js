@@ -109,6 +109,24 @@
       `;
     }
 
+    if (window.InfraScope && window.InfraScope.registerState) {
+      window.InfraScope.registerState(
+        "fusion",
+        () => ({
+          size: host.querySelector("#f-size").value,
+          bw: host.querySelector("#f-bw").value,
+          ln: host.querySelector("#f-ln").value,
+          adv: host.querySelector("#f-adv").checked ? 1 : 0
+        }),
+        params => {
+          if (params.size) host.querySelector("#f-size").value = params.size;
+          if (params.bw) host.querySelector("#f-bw").value = params.bw;
+          if (params.ln) host.querySelector("#f-ln").value = params.ln;
+          if (params.adv !== undefined) host.querySelector("#f-adv").checked = params.adv === "1";
+        }
+      );
+    }
+
     window.renderFusionLang = render;
     render();
   };

@@ -260,6 +260,18 @@
       color: var(--subtle);
       line-height: 1.5;
     }
+    .research-lab-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 7px; }
+    .research-lab-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .research-lab-link:hover { text-decoration: underline; text-underline-offset: 3px; opacity: 1; }
+    .research-lab-link svg { width: 13px; height: 13px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.6; }
     .research-body {
       padding: 4px 0 26px;
       max-width: 76ch;
@@ -658,10 +670,12 @@
       .masonry { column-count: 1; }
     }
     @media (max-width: 560px) {
-      .container { padding: 0 18px; }
-      nav { gap: 11px; font-size: 13px; height: 54px; }
+      html, body { overflow-x: clip; }
+      .container { padding: 0 14px; }
+      nav { gap: 9px; font-size: 12px; height: 52px; }
+      nav a.nav-link { white-space: nowrap; }
       .brand { gap: 6px; }
-      .lang-btn { padding-left: 10px; font-size: 12.5px; }
+      .lang-btn { padding-left: 8px; font-size: 12px; white-space: nowrap; }
       .hero { grid-template-columns: 1fr; gap: 18px; padding: 24px 0 22px; }
       .hero-photo { max-width: 132px; order: -1; }
       .brand-text { display: none; }
@@ -1232,6 +1246,10 @@
               <h3>MegaMoE</h3>
               <p class="research-summary-desc"><span data-lang="en">Co-designed expert load balancing, Triton operator fusion, and chunked HCCL overlap for MoE layers on Ascend 950.</span><span data-lang="zh">在昇腾 950 上协同设计 MoE 动态专家负载均衡、Triton 算子融合与 HCCL 分块通信重叠。</span></p>
               <p class="research-stack">Ascend 950 · Triton · HCCL · Dynamic EP · Operator Fusion</p>
+              <div class="research-lab-links">
+                <a class="research-lab-link" href="#lab/moe?preset=hot" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="4" height="4" rx="1"/><rect x="10" y="2" width="4" height="4" rx="1"/><rect x="6" y="10" width="4" height="4" rx="1"/><path d="M6 4h4M4 6l3 4M12 6l-3 4"/></svg><span data-lang="en">Explore the MoE simulation ↗</span><span data-lang="zh">打开 MoE 交互模拟 ↗</span></a>
+                <a class="research-lab-link" href="#lab/fusion" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h4M10 8h4"/><rect x="6" y="4.5" width="4" height="7" rx="1"/></svg><span data-lang="en">Explore kernel fusion ↗</span><span data-lang="zh">探索算子融合 ↗</span></a>
+              </div>
             </div>
           </summary>
           <div class="research-body">
@@ -1336,6 +1354,9 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               <h3>SPTuner</h3>
               <p class="research-summary-desc"><span data-lang="en">Systematic AutoTuning of PETSc solver and preconditioner stacks for time-to-solution.</span><span data-lang="zh">面向求解总时间的 PETSc 稀疏求解器与预条件器自动调优框架。</span></p>
               <p class="research-stack">PETSc · KSP/PC · Static Pruning · Runtime Prediction</p>
+              <div class="research-lab-links">
+                <a class="research-lab-link" href="#lab/solver?matrix=ill" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12L5 9l3 2 6-7"/><circle cx="14" cy="4" r="1.4"/></svg><span data-lang="en">Try the solver tuning simulator ↗</span><span data-lang="zh">打开求解器调优模拟 ↗</span></a>
+              </div>
             </div>
           </summary>
           <div class="research-body">
@@ -1369,6 +1390,9 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               <h3>SpecGMRES</h3>
               <p class="research-summary-desc"><span data-lang="en">Speculative multi-GPU execution over dynamic-programming-selected mixed-precision GMRES schedules.</span><span data-lang="zh">基于动态规划路径筛选的多 GPU 投机混合精度 GMRES 求解方法。</span></p>
               <p class="research-stack">Multi-GPU · Speculative Execution · Dynamic Programming · Mixed Precision</p>
+              <div class="research-lab-links">
+                <a class="research-lab-link" href="#lab/precision?mode=spec" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h5l2 3h5M2 11h5l2-3"/><circle cx="14" cy="8" r="1.3"/></svg><span data-lang="en">Explore precision paths ↗</span><span data-lang="zh">探索混合精度路径 ↗</span></a>
+              </div>
             </div>
           </summary>
           <div class="research-body">
@@ -1402,6 +1426,9 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               <h3>Pyramid-SpMV</h3>
               <p class="research-summary-desc"><span data-lang="en">Row-wise exponent migration and sparse residual correction for overflow-free FP16 SpMV.</span><span data-lang="zh">结合行级指数迁移与稀疏残差修正的防溢出 FP16 SpMV 算子。</span></p>
               <p class="research-stack">CUDA · cuSPARSE · Exponent Migration · Residual Correction</p>
+              <div class="research-lab-links">
+                <a class="research-lab-link" href="#lab/fp16?matrix=wide&method=naive" onclick="event.stopPropagation()"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M5 5h1M9 6h1M6 10h1M10 10h1M10 4h1"/></svg><span data-lang="en">See when FP16 breaks ↗</span><span data-lang="zh">查看 FP16 何时失效 ↗</span></a>
+              </div>
             </div>
           </summary>
           <div class="research-body">
@@ -1893,16 +1920,18 @@ reduce_replica_grads_if_training(replicas)</code></pre>
     let lightboxMode = 'gallery';
 
     function showPage() {
-      const hash = location.hash || '#home';
-      const isWritingArticle = hash.startsWith('#writing/');
+      const rawHash = location.hash || '#home';
+      const qIdx = rawHash.indexOf('?');
+      const hashPath = qIdx >= 0 ? rawHash.slice(0, qIdx) : rawHash;
+      const hashQuery = qIdx >= 0 ? rawHash.slice(qIdx + 1) : '';
+      const isWritingArticle = hashPath.startsWith('#writing/');
+      const isLabRoute = hashPath === '#lab' || hashPath.startsWith('#lab/');
       const homeAnchors = ['#publication', '#projects', '#systems', '#education', '#honors', '#life-preview', '#moe', '#spt', '#spec', '#pyramid'];
       let target = '#home';
-      if (hash === '#blog' || isWritingArticle) target = '#blog';
-      else if (hash === '#lab') target = '#lab';
-      else if (hash === '#photos') target = '#photos';
-      else if (hash === '#home' || homeAnchors.includes(hash)) target = '#home';
-
-      if (target === '#lab') ensureLabLoaded();
+      if (hashPath === '#blog' || isWritingArticle) target = '#blog';
+      else if (isLabRoute) target = '#lab';
+      else if (hashPath === '#photos') target = '#photos';
+      else if (hashPath === '#home' || homeAnchors.includes(hashPath)) target = '#home';
 
       document.querySelectorAll('main').forEach(el => {
         el.hidden = ('#' + el.id) !== target;
@@ -1911,15 +1940,22 @@ reduce_replica_grads_if_training(replicas)</code></pre>
         link.classList.toggle('active', link.getAttribute('href') === target);
       });
 
+      if (isLabRoute) {
+        const sub = hashPath.startsWith('#lab/') ? hashPath.slice(5) : '';
+        ensureLabLoaded(sub, hashQuery);
+        window.scrollTo(0, 0);
+        return;
+      }
+
       if (isWritingArticle) {
-        const slug = hash.slice(1);
+        const slug = hashPath.slice(1);
         const art = document.querySelector(`.article-item[data-slug="${slug}"]`);
         if (art) {
           art.open = true;
           art.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      } else if (homeAnchors.includes(hash)) {
-        const el = document.querySelector(hash);
+      } else if (homeAnchors.includes(hashPath)) {
+        const el = document.querySelector(hashPath);
         if (el) {
           if (el.tagName === 'DETAILS') el.open = true;
           el.scrollIntoView({ behavior: 'smooth' });
@@ -2444,17 +2480,27 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       });
     }
     let labLoading = false;
-    async function ensureLabLoaded() {
+    let pendingLabRoute = null;
+    async function ensureLabLoaded(expKey, query) {
+      pendingLabRoute = { expKey: expKey || '', query: query || '' };
       loadCSS('lab/lab.css');
-      if (window.InfraScope && window.InfraScope.initialized) { window.InfraScope.refreshLang(); return; }
+      if (window.InfraScope && window.InfraScope.initialized) {
+        window.InfraScope.navigate(pendingLabRoute.expKey, pendingLabRoute.query);
+        return;
+      }
       if (labLoading) return;
       labLoading = true;
       await loadScript('lab/moe.js');
       await loadScript('lab/fusion.js');
       await loadScript('lab/token_cost.js');
       await loadScript('lab/roofline.js');
+      await loadScript('lab/fp16.js');
+      await loadScript('lab/solver.js');
+      await loadScript('lab/precision.js');
       await loadScript('lab/lab.js');
-      if (window.InfraScope) window.InfraScope.init();
+      if (window.InfraScope) {
+        window.InfraScope.init(pendingLabRoute.expKey, pendingLabRoute.query);
+      }
     }
 
     applyLanguage(savedLang);

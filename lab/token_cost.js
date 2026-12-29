@@ -164,6 +164,14 @@
       a.click();
     });
 
+    if (window.InfraScope && window.InfraScope.registerState) {
+      window.InfraScope.registerState(
+        "token-cost",
+        () => ({}),
+        () => {}
+      );
+    }
+
     window.renderTokenLang = render;
     render();
   };
