@@ -1,0 +1,185 @@
+/* Leave a Little Light — quiet deep-night sky overlay */
+#light-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: radial-gradient(ellipse at 50% 35%, #11182c 0%, #090d19 58%, #05070e 100%);
+  color: #f3f1eb;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+#light-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+#light-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.light-center {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  max-width: 520px;
+  width: 86vw;
+  transition: opacity 0.8s ease;
+}
+.light-center h2 {
+  font: 400 clamp(26px, 4vw, 38px)/1.25 Georgia, "Songti SC", "STSong", serif;
+  color: rgba(248, 244, 234, 0.92);
+  margin: 0 0 14px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 24px rgba(255, 245, 210, 0.14);
+}
+.light-center p {
+  font: 400 clamp(14px, 1.8vw, 16px)/1.75 Georgia, "Songti SC", serif;
+  color: rgba(226, 224, 214, 0.68);
+  margin: 0;
+  white-space: pre-line;
+}
+.light-center.dimmed { opacity: 0.18; }
+.light-constellation-msg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  max-width: 560px;
+  width: 88vw;
+  font: 400 clamp(18px, 2.5vw, 24px)/1.5 Georgia, "Songti SC", serif;
+  color: rgba(250, 244, 228, 0.92);
+  text-shadow: 0 2px 28px rgba(255, 235, 190, 0.25);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.light-constellation-msg.show { opacity: 1; }
+
+.light-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translate(-50%, 8px);
+  font: 400 14.5px/1.5 Georgia, "Songti SC", serif;
+  color: rgba(252, 246, 232, 0.92);
+  background: rgba(16, 22, 38, 0.62);
+  border: 1px solid rgba(255, 244, 214, 0.16);
+  border-radius: 999px;
+  padding: 8px 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.light-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.light-top-bar {
+  position: absolute;
+  top: 22px;
+  left: 26px;
+  right: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+}
+.light-status {
+  font-size: 12px;
+  color: rgba(220, 224, 235, 0.5);
+  letter-spacing: 0.02em;
+}
+.light-close {
+  font: 13px/1 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: rgba(240, 238, 232, 0.72);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.light-close:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.light-bottom-bar {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  z-index: 2;
+}
+.light-count {
+  font: 400 13.5px/1.4 Georgia, "Songti SC", serif;
+  color: rgba(235, 232, 222, 0.7);
+}
+.light-connect-btn {
+  font: 400 12.5px/1.4 -apple-system, "PingFang SC", sans-serif;
+  color: rgba(230, 226, 214, 0.54);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(230, 226, 214, 0.24);
+  padding: 2px 0;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.light-connect-btn:hover {
+  color: rgba(255, 245, 214, 0.94);
+  border-bottom-color: rgba(255, 245, 214, 0.6);
+}
+.light-mode-label {
+  font-size: 11.5px;
+  color: rgba(215, 222, 240, 0.62);
+  margin-left: 8px;
+}
+
+/* Footer entry hover glow */
+.light-footer-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #787e87;
+  font-size: 13.5px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  transition: color 0.25s ease;
+}
+.light-footer-entry .spark {
+  display: inline-block;
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+.light-footer-entry:hover { color: #2b2e35; opacity: 1; }
+.light-footer-entry:hover .spark {
+  color: #d9a441;
+  text-shadow: 0 0 10px rgba(235, 190, 92, 0.85);
+  transform: scale(1.18);
+}
+@media (max-width: 600px) {
+  .light-top-bar { top: 16px; left: 16px; right: 16px; }
+  .light-bottom-bar { bottom: 16px; left: 16px; right: 16px; }
+  .light-toast { bottom: 72px; font-size: 13px; }
+}

@@ -1173,6 +1173,7 @@
         </a>
         <a class="nav-link active" href="#home"><span data-lang="en">Research</span><span data-lang="zh">研究</span></a>
         <a class="nav-link" href="#blog"><span data-lang="en">Writing</span><span data-lang="zh">笔记</span></a>
+        <a class="nav-link" href="#lab"><span data-lang="en">Lab</span><span data-lang="zh">实验室</span></a>
         <a class="nav-link" href="#photos"><span data-lang="en">Life</span><span data-lang="zh">生活</span></a>
         <a class="nav-link" download="Yixue_Yang_CV.pdf" href="portfolio_assets/Yixue_Yang_CV.pdf">CV ↓</a>
         <button type="button" class="lang-btn" id="lang-toggle" onclick="toggleLanguage()" aria-label="Switch language">中文</button>
@@ -1787,11 +1788,21 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       </section>
     </main>
 
+    <!-- ==================== LAB (InfraScope, lazy-loaded) ==================== -->
+    <main id="lab" class="page" hidden>
+      <div class="page-head">
+        <h1>InfraScope</h1>
+        <p id="lab-subtitle"><span data-lang="en">An interactive laboratory for understanding AI systems, from tokens to hardware.</span><span data-lang="zh">从 Token 到硬件，探索 AI 系统的运行机制。</span></p>
+      </div>
+      <div id="lab-root"></div>
+    </main>
+
     <!-- Footer -->
     <footer>
       <div class="footer-inner">
         <span>© 2026 <span data-lang="en">Yixue Yang</span><span data-lang="zh">杨怡雪</span></span>
         <div class="footer-links">
+          <button type="button" class="light-footer-entry" onclick="launchLightSky()"><span data-lang="en">Leave a little light</span><span data-lang="zh">留下一盏灯</span> <span class="spark">✧</span></button>
           <a href="https://github.com/maeveyyx" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="mailto:yyxmaeve@gmail.com">yyxmaeve@gmail.com</a>
           <a download="Yixue_Yang_CV.pdf" href="portfolio_assets/Yixue_Yang_CV.pdf">CV</a>
@@ -1888,8 +1899,11 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       const homeAnchors = ['#publication', '#projects', '#systems', '#education', '#honors', '#life-preview', '#moe', '#spt', '#spec', '#pyramid'];
       let target = '#home';
       if (hash === '#blog' || isWritingArticle) target = '#blog';
+      else if (hash === '#lab') target = '#lab';
       else if (hash === '#photos') target = '#photos';
       else if (hash === '#home' || homeAnchors.includes(hash)) target = '#home';
+
+      if (target === '#lab') ensureLabLoaded();
 
       document.querySelectorAll('main').forEach(el => {
         el.hidden = ('#' + el.id) !== target;
@@ -1938,6 +1952,8 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       try { localStorage.setItem('maeve_lang', safe); } catch (_) {}
       const dlg = document.getElementById('lightbox');
       if (typeof renderPostcardContent === 'function' && document.getElementById('postcard-dialog')?.open) renderPostcardContent();
+      if (window.InfraScope && window.InfraScope.initialized) window.InfraScope.refreshLang();
+      if (window.refreshLightSkyLang) window.refreshLightSkyLang();
       if (dlg.open && lightboxMode === 'gallery' && currentPhotoIndex >= 0) {
         const list = getVisiblePhotos();
         if (list[currentPhotoIndex]) syncLightboxText(list[currentPhotoIndex]);
@@ -2410,6 +2426,48 @@ reduce_replica_grads_if_training(replicas)</code></pre>
           : "Browsers restrict canvas export from local file:// URLs. Once deployed on https://maeveyyx.github.io/, saving the high-res PNG works directly.");
       }
     }
+
+    // Lazy loaders for InfraScope Lab & Leave a Little Light
+    function loadCSS(href) {
+      if (document.querySelector(`link[href="${href}"]`)) return;
+      const l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = href;
+      document.head.appendChild(l);
+    }
+    function loadScript(src) {
+      return new Promise((res, rej) => {
+        if (document.querySelector(`script[src="${src}"]`)) return res();
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = res;
+        s.onerror = rej;
+        document.body.appendChild(s);
+      });
+    }
+    let labLoading = false;
+    async function ensureLabLoaded() {
+      loadCSS('lab/lab.css');
+      if (window.InfraScope && window.InfraScope.initialized) { window.InfraScope.refreshLang(); return; }
+      if (labLoading) return;
+      labLoading = true;
+      await loadScript('lab/moe.js');
+      await loadScript('lab/fusion.js');
+      await loadScript('lab/token_cost.js');
+      await loadScript('lab/lab.js');
+      if (window.InfraScope) window.InfraScope.init();
+    }
+    let lightLoaded = false;
+    async function launchLightSky() {
+      loadCSS('light/light.css');
+      if (!lightLoaded) {
+        await loadScript('light/light.js');
+        lightLoaded = true;
+      }
+      if (window.openLightSky) window.openLightSky();
+    }
+    // Load tiny light CSS early only for footer star hover glow
+    loadCSS('light/light.css');
 
     applyLanguage(savedLang);
     showPage();
