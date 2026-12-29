@@ -767,6 +767,391 @@
     #photos .court-invite a{font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
     #photos .photo-label{font:normal 27px/1.25 var(--serif);margin:0 0 16px}
     @media(max-width:570px){#photos .court-invite{flex-direction:column;gap:16px;text-align:center;padding:20px 0 26px;margin:22px 0 32px}#photos .court-invite img{width:136px}#photos .court-invite p{max-width:31ch;margin:10px auto}}
+
+    /* ===== Interactive Badminton Plush ===== */
+    .court-doll-wrap {
+      position: relative;
+      width: 186px;
+      height: 170px;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .doll-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .doll-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      display: block;
+    }
+    .doll-body {
+      transform-origin: 50% 92%;
+    }
+    .doll-racket {
+      transform-origin: 72.3% 69.3%;
+    }
+    .court-doll-wrap.swinging .doll-body {
+      animation: dollBodyLean 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .court-doll-wrap.swinging .doll-racket {
+      animation: dollRacketSwing 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes dollBodyLean {
+      0%   { transform: rotate(0deg) translate(0, 0); }
+      22%  { transform: rotate(2.8deg) translate(2px, 1px); }
+      40%  { transform: rotate(-3.2deg) translate(-3px, -1px); }
+      58%  { transform: rotate(-1.5deg) translate(-1px, 0); }
+      100% { transform: rotate(0deg) translate(0, 0); }
+    }
+    @keyframes dollRacketSwing {
+      0%   { transform: rotate(0deg); }
+      22%  { transform: rotate(20deg); }
+      38%  { transform: rotate(-42deg); }
+      50%  { transform: rotate(-48deg); }
+      72%  { transform: rotate(-10deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .shuttle-fx {
+      position: absolute;
+      left: 74%;
+      top: 14%;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 6;
+    }
+    .court-doll-wrap.swinging .shuttle-fx {
+      animation: shuttleFlight 1.35s cubic-bezier(0.16, 0.84, 0.44, 1) 0.44s forwards;
+    }
+    @keyframes shuttleFlight {
+      0%   { opacity: 0; transform: translate(0, 8px) rotate(-18deg) scale(0.9); }
+      12%  { opacity: 1; transform: translate(26px, -22px) rotate(12deg) scale(1); }
+      38%  { opacity: 1; transform: translate(92px, -64px) rotate(48deg) scale(0.94); }
+      70%  { opacity: 0.92; transform: translate(152px, -74px) rotate(86deg) scale(0.84); }
+      100% { opacity: 0; transform: translate(196px, -50px) rotate(122deg) scale(0.74); }
+    }
+    .spark-fx {
+      position: absolute;
+      left: 76%;
+      top: 16%;
+      width: 44px;
+      height: 44px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 5;
+    }
+    .court-doll-wrap.swinging .spark-fx {
+      animation: sparkPop 0.6s ease-out 0.42s forwards;
+    }
+    @keyframes sparkPop {
+      0%   { opacity: 0; transform: scale(0.45); }
+      35%  { opacity: 0.9; transform: scale(1.05); }
+      100% { opacity: 0; transform: scale(1.25); }
+    }
+    .doll-bubble {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      transform: translate(-50%, 6px);
+      background: #ffffff;
+      color: var(--ink-strong);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(17, 18, 20, 0.08);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 10;
+    }
+    .doll-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 9px;
+      height: 9px;
+      margin-top: -5px;
+      background: #fff;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .doll-bubble.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ===== Photo Journal Header + Postcard Entry ===== */
+    .photo-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .photo-header-row .photo-label { margin-bottom: 0; }
+    .postcard-entry {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .postcard-entry:hover { color: var(--accent); border-bottom-color: var(--accent); opacity: 1; }
+    .postcard-entry svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ===== Postcard Modal ===== */
+    #postcard-dialog {
+      width: min(760px, 95vw);
+      max-width: 95vw;
+      padding: 28px 28px 22px;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
+    #postcard-dialog::backdrop {
+      background: rgba(18, 20, 24, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .pc-stage {
+      perspective: 1600px;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      margin: 0 auto;
+    }
+    .pc-tilt {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.18s ease-out;
+      transform-style: preserve-3d;
+    }
+    .pc-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .pc-card.flipped { transform: rotateY(180deg); }
+    .pc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 6px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+    /* Front face */
+    .pc-front {
+      background: #fcfaf6;
+      padding: 18px 18px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid #e9e4da;
+    }
+    .pc-photo-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      background: #f4f1ea;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .pc-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pc-photo-wrap img.portrait-fit {
+      object-fit: contain;
+      background: #f3f0e9;
+    }
+    .pc-front-foot {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #6b6861;
+    }
+    .pc-front-loc {
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    .pc-signature {
+      font-family: "Snell Roundhand", "Zapfino", "Apple Chancery", Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: #2f333a;
+      line-height: 1;
+    }
+    /* Back face */
+    .pc-back {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(rgba(140, 128, 108, 0.06) 1px, transparent 1px),
+        #fcfaf5;
+      background-size: 14px 14px;
+      border: 1px solid #e7e1d5;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      padding: 34px 36px;
+      color: #2b2d32;
+    }
+    .pc-back-left {
+      padding-right: 28px;
+      border-right: 1px solid #dcd5c8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .pc-msg {
+      font-family: var(--serif);
+      font-size: clamp(14px, 1.8vw, 17.5px);
+      line-height: 1.75;
+      white-space: pre-line;
+      color: #282a30;
+      margin: 0;
+    }
+    .pc-signoff {
+      margin-top: 18px;
+      font-family: "Snell Roundhand", "Apple Chancery", Georgia, serif;
+      font-style: italic;
+      font-size: 23px;
+      color: #1f2329;
+    }
+    .pc-back-right {
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pc-postal-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 10px;
+      position: relative;
+    }
+    .pc-postmark {
+      width: 78px;
+      height: 78px;
+      border: 1.25px solid rgba(90, 92, 98, 0.55);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 9px;
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(70, 72, 78, 0.72);
+      transform: rotate(-11deg);
+      margin-right: -12px;
+      margin-top: 14px;
+      pointer-events: none;
+    }
+    .pc-postmark .pm-line { width: 72%; height: 1px; background: rgba(90, 92, 98, 0.35); margin: 3px 0; }
+    .pc-stamp {
+      width: 74px;
+      height: 90px;
+      background: #f5f0e4;
+      border: 2px dashed #c8bfa9;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .pc-stamp svg { width: 100%; height: 100%; display: block; }
+    .pc-address-lines { display: grid; gap: 18px; margin-bottom: 10px; }
+    .pc-address-lines span {
+      display: block;
+      height: 1px;
+      background: #d7d0c2;
+    }
+    .pc-address-cap {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8b8579;
+      margin-bottom: 8px;
+    }
+    .pc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      color: #f3f4f6;
+      font-size: 13px;
+    }
+    .pc-toolbar-left { opacity: 0.85; }
+    .pc-toolbar-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pc-btn {
+      font: 13px/1 var(--sans);
+      color: #111214;
+      background: rgba(255, 255, 255, 0.94);
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 15px;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .pc-btn:hover { background: #ffffff; transform: translateY(-1px); opacity: 1; }
+    .pc-btn.subtle { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .pc-btn.subtle:hover { background: rgba(255, 255, 255, 0.25); }
+    @media (max-width: 640px) {
+      #postcard-dialog { padding: 14px; }
+      .pc-front { padding: 10px 10px 28px; }
+      .pc-back { padding: 16px 18px; }
+      .pc-back-left { padding-right: 12px; }
+      .pc-back-right { padding-left: 12px; }
+      .pc-msg { font-size: 11.5px; line-height: 1.5; }
+      .pc-signoff { font-size: 16px; margin-top: 8px; }
+      .pc-stamp { width: 46px; height: 56px; }
+      .pc-postmark { width: 52px; height: 52px; font-size: 7px; margin-right: -8px; margin-top: 6px; }
+      .pc-address-lines { gap: 10px; margin-bottom: 2px; }
+      .doll-bubble { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .court-doll-wrap.swinging .doll-body,
+      .court-doll-wrap.swinging .doll-racket,
+      .court-doll-wrap.swinging .shuttle-fx,
+      .court-doll-wrap.swinging .spark-fx { animation: none !important; }
+      .pc-card, .pc-tilt { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1256,12 +1641,41 @@ reduce_replica_grads_if_training(replicas)</code></pre>
         <p><span data-lang="en">I play badminton, hike, and travel solo with my camera.</span><span data-lang="zh">喜欢打羽毛球、徒步，也喜欢一个人背着相机去旅行。</span></p>
       </div>
       <div class="court-invite">
-        <img width="186" alt="Pink badminton doll with a racket and shuttlecock" src="portfolio_assets/badminton.webp">
+        <div class="court-doll-wrap" id="badminton-doll" role="button" tabindex="0" aria-label="Interactive badminton doll">
+          <div class="doll-bubble" id="doll-bubble" aria-live="polite"></div>
+          <div class="doll-stage">
+            <img class="doll-layer doll-body" src="portfolio_assets/doll_body.webp" alt="Pink Yonex badminton doll">
+            <img class="doll-layer doll-racket" src="portfolio_assets/doll_racket.webp" alt="">
+            <!-- Small restrained sparkles on impact -->
+            <svg class="spark-fx" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M22 6L23.5 12L29.5 13.5L23.5 15L22 21L20.5 15L14.5 13.5L20.5 12L22 6Z" fill="#e6b95c"/>
+              <path d="M35 20L35.9 23.1L39 24L35.9 24.9L35 28L34.1 24.9L31 24L34.1 23.1L35 20Z" fill="#6f91d6"/>
+              <circle cx="11" cy="24" r="1.8" fill="#e6b95c"/>
+            </svg>
+            <!-- White flying shuttlecock SVG -->
+            <svg class="shuttle-fx" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M10 24L18 6L25 13L10 24Z" fill="#ffffff" stroke="#cfd4dc" stroke-width="1"/>
+              <line x1="14" y1="18" x2="21" y2="10" stroke="#dfe3ea" stroke-width="0.8"/>
+              <line x1="15" y1="20" x2="23" y2="12" stroke="#dfe3ea" stroke-width="0.8"/>
+              <ellipse cx="10.5" cy="23.5" rx="4.2" ry="3.2" transform="rotate(-42 10.5 23.5)" fill="#ffffff" stroke="#222428" stroke-width="1.1"/>
+              <path d="M12.2 21.6L14.4 23.8" stroke="#222428" stroke-width="1.4"/>
+            </svg>
+          </div>
+        </div>
         <div><h2><span data-lang="en">Always up for a game.</span><span data-lang="zh">随时欢迎约球。</span></h2>
-        <p><span data-lang="en">If we ever meet at a conference, bring your racket.</span><span data-lang="zh">要是哪天我们在学术会议上碰面，记得带上球拍。</span></p>
+        <p><span data-lang="en">If we ever cross paths, I hope you brought a racket.</span><span data-lang="zh">如果哪天我们遇见，希望你带着球拍。</span></p>
         <button type="button" onclick="openBadmintonDialog()" style="color:var(--accent);font-weight:500;"><span data-lang="en">Let’s play ↗</span><span data-lang="zh">约我打球 ↗</span></button></div>
       </div>
-      <h2 class="photo-label"><span data-lang="en">Photo journal</span><span data-lang="zh">摄影日记</span></h2>
+      <div class="photo-header-row">
+        <h2 class="photo-label"><span data-lang="en">Photo journal</span><span data-lang="zh">摄影日记</span></h2>
+        <button type="button" class="postcard-entry" onclick="openPostcardModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="M3 7l9 6 9-6"/>
+          </svg>
+          <span><span data-lang="en">A postcard from Maeve ↗</span><span data-lang="zh">来自 Maeve 的明信片 ↗</span></span>
+        </button>
+      </div>
       <div class="filter-bar" role="tablist" aria-label="Filter photo gallery">
         <button type="button" class="active" onclick="filterGallery('all', this)"><span data-lang="en">All (51)</span><span data-lang="zh">全部 (51)</span></button>
         <button type="button" onclick="filterGallery('japan', this)"><span data-lang="en">Japan (7)</span><span data-lang="zh">日本 (7)</span></button>
@@ -1402,6 +1816,52 @@ reduce_replica_grads_if_training(replicas)</code></pre>
     </div>
   </dialog>
 
+  <!-- Random Photography Postcard Dialog -->
+  <dialog id="postcard-dialog" onclick="if (event.target === this) this.close()">
+    <div class="pc-stage">
+      <div class="pc-tilt" id="pc-tilt">
+        <div class="pc-card" id="pc-card" onclick="flipPostcard()" role="button" tabindex="0" aria-label="Flip postcard">
+          <!-- Front -->
+          <div class="pc-face pc-front">
+            <div class="pc-photo-wrap">
+              <img id="pc-img" alt="">
+            </div>
+            <div class="pc-front-foot">
+              <span class="pc-front-loc" id="pc-front-loc"></span>
+              <span class="pc-signature">Maeve</span>
+            </div>
+          </div>
+          <!-- Back -->
+          <div class="pc-face pc-back">
+            <div class="pc-back-left">
+              <p class="pc-msg" id="pc-msg"></p>
+              <div class="pc-signoff">Maeve</div>
+            </div>
+            <div class="pc-back-right">
+              <div class="pc-postal-top">
+                <div class="pc-postmark" id="pc-postmark"></div>
+                <div class="pc-stamp" id="pc-stamp"></div>
+              </div>
+              <div>
+                <div class="pc-address-cap">TO</div>
+                <div class="pc-address-lines"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pc-toolbar">
+      <span class="pc-toolbar-left" id="pc-counter"></span>
+      <div class="pc-toolbar-btns">
+        <button type="button" class="pc-btn subtle" onclick="flipPostcard()"><span data-lang="en">Flip</span><span data-lang="zh">翻面</span></button>
+        <button type="button" class="pc-btn subtle" onclick="drawNextPostcard()"><span data-lang="en">Another postcard</span><span data-lang="zh">再抽一张</span></button>
+        <button type="button" class="pc-btn" id="pc-save-btn" onclick="savePostcard()"><span data-lang="en">Save postcard</span><span data-lang="zh">保存明信片</span></button>
+        <button type="button" class="pc-btn subtle" onclick="document.getElementById('postcard-dialog').close()"><span data-lang="en">Close</span><span data-lang="zh">关闭</span></button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Lightbox -->
   <dialog id="lightbox" onclick="if (event.target === this) this.close()">
     <img id="lb-img" alt="">
@@ -1477,6 +1937,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
         : 'Yixue Yang — AI Infrastructure & HPC';
       try { localStorage.setItem('maeve_lang', safe); } catch (_) {}
       const dlg = document.getElementById('lightbox');
+      if (typeof renderPostcardContent === 'function' && document.getElementById('postcard-dialog')?.open) renderPostcardContent();
       if (dlg.open && lightboxMode === 'gallery' && currentPhotoIndex >= 0) {
         const list = getVisiblePhotos();
         if (list[currentPhotoIndex]) syncLightboxText(list[currentPhotoIndex]);
@@ -1598,6 +2059,358 @@ reduce_replica_grads_if_training(replicas)</code></pre>
 
     let savedLang = 'en';
     try { savedLang = localStorage.getItem('maeve_lang') || 'en'; } catch (_) {}
+
+    // ===== Interactive Badminton Doll (swing + 9 non-repeating bilingual quotes) =====
+    const DOLL_QUOTES = [
+      { en: "One more game?", zh: "再来一局？" },
+      { en: "My favorite kind of parallelism is doubles.", zh: "我最喜欢的并行计算是双打。" },
+      { en: "Research can wait five minutes.", zh: "科研可以再等五分钟。" },
+      { en: "Good rallies, good research.", zh: "好球，好科研。" },
+      { en: "See you on court!", zh: "球场见！" },
+      { en: "My code is running. Let’s play.", zh: "代码在跑，走，打球去。" },
+      { en: "Low latency, fast reflexes.", zh: "低延迟，快反应。" },
+      { en: "Still waiting for convergence?", zh: "还在等收敛吗？" },
+      { en: "GPU busy. Me too.", zh: "GPU 忙着，我也忙着。" }
+    ];
+    let lastQuoteIdx = -1;
+    let bubbleTimer = null;
+    let swingCooldown = false;
+
+    function triggerDollSwing() {
+      const wrap = document.getElementById("badminton-doll");
+      if (!wrap || swingCooldown) return;
+      swingCooldown = true;
+      wrap.classList.remove("swinging");
+      void wrap.offsetWidth;
+      wrap.classList.add("swinging");
+      setTimeout(() => {
+        wrap.classList.remove("swinging");
+        swingCooldown = false;
+      }, 1600);
+    }
+
+    function showDollQuote() {
+      const bubble = document.getElementById("doll-bubble");
+      if (!bubble) return;
+      let idx = Math.floor(Math.random() * DOLL_QUOTES.length);
+      if (idx === lastQuoteIdx) idx = (idx + 1) % DOLL_QUOTES.length;
+      lastQuoteIdx = idx;
+      const lang = document.documentElement.getAttribute("data-ui") || "en";
+      bubble.textContent = DOLL_QUOTES[idx][lang];
+      bubble.classList.add("show");
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 3000);
+    }
+
+    (function initDoll() {
+      const wrap = document.getElementById("badminton-doll");
+      if (!wrap) return;
+      wrap.addEventListener("mouseenter", () => {
+        if (window.matchMedia("(hover: hover)").matches) triggerDollSwing();
+      });
+      wrap.addEventListener("click", () => {
+        triggerDollSwing();
+        showDollQuote();
+      });
+      wrap.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerDollSwing();
+          showDollQuote();
+        }
+      });
+    })();
+
+    // ===== Random Photography Postcard Generator =====
+    const VERIFIED_DATES = {"portfolio_assets/travel/japan/dji_export_20250223_photo_0002.jpg": "2025.02.23", "portfolio_assets/travel/jeju/ZYX_0936.jpg": "2026.02.13", "portfolio_assets/travel/jeju/ZYX_0514.jpg": "2026.02.12", "portfolio_assets/travel/jeju/ZYX_0342.jpg": "2026.02.11", "portfolio_assets/travel/jeju/ZYX_0955.jpg": "2026.02.13", "portfolio_assets/travel/jeju/ZYX_1014.jpg": "2026.02.13", "portfolio_assets/travel/hk-macau/DSC_0257.jpg": "2026.05.02", "portfolio_assets/travel/hk-macau/DSC_0183.jpg": "2026.05.02", "portfolio_assets/travel/hk-macau/DSC_0287.jpg": "2026.05.03", "portfolio_assets/travel/hk-macau/DSC_0409.jpg": "2026.05.04", "portfolio_assets/travel/hk-macau/DSC_0235.jpg": "2026.05.02", "portfolio_assets/travel/hk-macau/DSC_0064.jpg": "2026.04.30", "portfolio_assets/travel/thailand/dji_export_20250626_photo_0012.jpg": "2025.06.26", "portfolio_assets/travel/thailand/dji_export_20250624_photo_0001.jpg": "2025.06.24", "portfolio_assets/travel/thailand/dji_export_20250626_photo_0029.jpg": "2025.06.26", "portfolio_assets/travel/thailand/dji_export_20250626_photo_0024.jpg": "2025.06.26", "portfolio_assets/travel/thailand/dji_export_20250624_photo_0014.jpg": "2025.06.24", "portfolio_assets/travel/thailand/dji_export_20250626_photo_0032.jpg": "2025.06.26", "portfolio_assets/photography/DSC_0538.jpg": "2026.10.04", "portfolio_assets/photography/DSC_0647.jpg": "2026.10.04", "portfolio_assets/photography/DSC_0713.jpg": "2026.10.05", "portfolio_assets/photography/DSC_0598.jpg": "2026.10.04", "portfolio_assets/photography/DSC_0596.jpg": "2026.10.04", "portfolio_assets/photography/DSC_0471.jpg": "2026.10.03", "portfolio_assets/photography/DSC_0437.jpg": "2026.10.03", "portfolio_assets/photography/DSC_0066.jpg": "2026.10.01", "portfolio_assets/photography/DSC_0126.jpg": "2026.10.02", "portfolio_assets/photography/DSC_0095.jpg": "2026.10.02", "portfolio_assets/photography/DSC_0474.jpg": "2026.10.03"};
+
+    const POSTCARD_MESSAGES = {
+      japan: [
+        { en: "A quiet little moment,\nfrom my side of the world to yours.", zh: "一点安静的片刻，\n从我这边寄给你。" },
+        { en: "I thought you might like this view, too.", zh: "我想你大概也会喜欢这片风景。" },
+        { en: "Cold air, clear sky,\nand a view worth pausing for.", zh: "空气很透，天很蓝，\n刚好值得停下来看一会儿。" }
+      ],
+      jeju: [
+        { en: "Somewhere in the world,\na little piece of my day found its way to you.", zh: "在世界的某个角落，\n我把今天的一小块光影留给你。" },
+        { en: "Sea wind, dark rocks,\nand nowhere in a hurry to be.", zh: "海风吹过来，\n不用赶着去哪里。" },
+        { en: "I thought you might like this view, too.", zh: "我想你大概也会喜欢这片海。" }
+      ],
+      "hk-macau": [
+        { en: "Warm light on a quiet walk —\nsaving this frame for you.", zh: "晚上的光很好看，\n顺手存下来寄给你。" },
+        { en: "Somewhere in the world,\na little piece of my day found its way to you.", zh: "穿过潮湿的山路和街角，\n把这一幕分享给你。" },
+        { en: "A quiet little moment,\nfrom my side of the world to yours.", zh: "走走停停遇到的风景，\n寄一张给你看。" }
+      ],
+      thailand: [
+        { en: "Warm evening air and bright signs —\nhope your day feels easy.", zh: "傍晚的风和刚亮起来的灯，\n祝你今天顺顺当当。" },
+        { en: "I thought you might like this view, too.", zh: "路过的时候觉得很有烟火气，\n分享给你。" },
+        { en: "Somewhere in the world,\na little piece of my day found its way to you.", zh: "把一点热闹和好心情\n装进这张明信片里。" }
+      ],
+      photography: [
+        { en: "A quiet little moment,\nfrom my side of the world to yours.", zh: "偶然按下的快门，\n把这份安静寄给你。" },
+        { en: "Small things worth noticing\nalong an ordinary walk.", zh: "平常路边遇到的小事，\n仔细看其实很可爱。" },
+        { en: "I thought you might like this view, too.", zh: "我想你大概也会喜欢这一刻的光影。" }
+      ]
+    };
+
+    const LOC_LABELS = {
+      japan:       { en: "Japan", zh: "日本", stampTitle: "JAPAN" },
+      jeju:        { en: "Jeju Island", zh: "济州岛", stampTitle: "JEJU" },
+      "hk-macau":  { en: "Hong Kong & Macau", zh: "香港 · 澳门", stampTitle: "HK / MO" },
+      thailand:    { en: "Thailand", zh: "泰国", stampTitle: "THAILAND" },
+      photography: { en: "Everyday Notes", zh: "日常光影", stampTitle: "FIELD" }
+    };
+
+    const STAMP_SVGS = {
+      japan: `<svg viewBox="0 0 64 80"><rect width="64" height="80" fill="#eef3fb"/><circle cx="44" cy="22" r="8" fill="#d97254"/><path d="M6 62L28 32L36 42L44 34L58 62Z" fill="#274c9b"/><path d="M22 40L28 32L34 40L30 38L28 41L25 38Z" fill="#ffffff"/><text x="32" y="74" text-anchor="middle" font-size="8" font-family="Georgia,serif" fill="#274c9b" letter-spacing="1.4">JAPAN</text></svg>`,
+      jeju: `<svg viewBox="0 0 64 80"><rect width="64" height="80" fill="#eef6f8"/><path d="M8 50Q20 44 32 50T56 50V66H8Z" fill="#3b7ca5"/><path d="M16 46Q32 24 48 46Z" fill="#4f6d7a"/><circle cx="45" cy="21" r="6" fill="#e5b869"/><text x="32" y="74" text-anchor="middle" font-size="8" font-family="Georgia,serif" fill="#3b7ca5" letter-spacing="1.4">JEJU</text></svg>`,
+      "hk-macau": `<svg viewBox="0 0 64 80"><rect width="64" height="80" fill="#f3f2ef"/><rect x="12" y="34" width="10" height="28" fill="#2d3138"/><rect x="26" y="20" width="12" height="42" fill="#274c9b"/><rect x="42" y="28" width="10" height="34" fill="#5b616e"/><path d="M8 62H56" stroke="#2d3138" stroke-width="1.5"/><text x="32" y="74" text-anchor="middle" font-size="7.5" font-family="Georgia,serif" fill="#2d3138" letter-spacing="1">HK / MO</text></svg>`,
+      thailand: `<svg viewBox="0 0 64 80"><rect width="64" height="80" fill="#fbf3e8"/><path d="M32 18L42 36H22Z" fill="#c77a3c"/><path d="M18 36H46L50 60H14Z" fill="#9a5b32"/><rect x="27" y="46" width="10" height="14" rx="5" fill="#fbf3e8"/><text x="32" y="74" text-anchor="middle" font-size="7" font-family="Georgia,serif" fill="#9a5b32" letter-spacing="1">BANGKOK</text></svg>`,
+      photography: `<svg viewBox="0 0 64 80"><rect width="64" height="80" fill="#f2f4f6"/><circle cx="32" cy="38" r="17" fill="none" stroke="#2d3138" stroke-width="2"/><circle cx="32" cy="38" r="9" fill="#274c9b" opacity="0.85"/><circle cx="44" cy="24" r="2.5" fill="#2d3138"/><text x="32" y="74" text-anchor="middle" font-size="7" font-family="Georgia,serif" fill="#2d3138" letter-spacing="1.2">PHOTO</text></svg>`
+    };
+
+    let allPostcards = [];
+    let currentPostcard = null;
+
+    function buildPostcardPool() {
+      if (allPostcards.length) return allPostcards;
+      document.querySelectorAll("#photos .gallery-group").forEach(sec => {
+        const group = sec.dataset.group || "photography";
+        sec.querySelectorAll(".photos button").forEach((btn, i) => {
+          const img = btn.querySelector("img");
+          if (!img) return;
+          const src = img.getAttribute("src");
+          const msgs = POSTCARD_MESSAGES[group] || POSTCARD_MESSAGES.photography;
+          const msg = msgs[i % msgs.length];
+          const tEn = btn.querySelector(".title [data-lang=en]")?.textContent || "";
+          const tZh = btn.querySelector(".title [data-lang=zh]")?.textContent || "";
+          allPostcards.push({
+            id: src,
+            group,
+            src,
+            titleEn: tEn,
+            titleZh: tZh,
+            msgEn: msg.en,
+            msgZh: msg.zh,
+            date: VERIFIED_DATES[src] || "",
+            isPortrait: img.classList.contains("contain-soft") || img.classList.contains("top")
+          });
+        });
+      });
+      return allPostcards;
+    }
+
+    function getDeckState() {
+      const pool = buildPostcardPool();
+      let collected = [];
+      let deck = [];
+      try {
+        collected = JSON.parse(localStorage.getItem("maeve_pc_collected") || "[]");
+        deck = JSON.parse(localStorage.getItem("maeve_pc_deck") || "[]");
+      } catch (_) {}
+      deck = deck.filter(id => pool.some(p => p.id === id));
+      if (!deck.length) {
+        deck = pool.map(p => p.id);
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+      }
+      return { pool, collected, deck };
+    }
+
+    function saveDeckState(collected, deck) {
+      try {
+        localStorage.setItem("maeve_pc_collected", JSON.stringify(collected));
+        localStorage.setItem("maeve_pc_deck", JSON.stringify(deck));
+      } catch (_) {}
+    }
+
+    function renderPostcardContent() {
+      if (!currentPostcard) return;
+      const lang = document.documentElement.getAttribute("data-ui") || "en";
+      const loc = LOC_LABELS[currentPostcard.group] || LOC_LABELS.photography;
+      const img = document.getElementById("pc-img");
+      img.src = currentPostcard.src;
+      img.alt = lang === "zh" ? currentPostcard.titleZh : currentPostcard.titleEn;
+      img.classList.toggle("portrait-fit", currentPostcard.isPortrait);
+      document.getElementById("pc-front-loc").textContent = lang === "zh" ? loc.zh : loc.en;
+      document.getElementById("pc-msg").textContent = lang === "zh" ? currentPostcard.msgZh : currentPostcard.msgEn;
+      document.getElementById("pc-stamp").innerHTML = STAMP_SVGS[currentPostcard.group] || STAMP_SVGS.photography;
+      const dateLine = currentPostcard.date ? `<span class="pm-line"></span><span>${currentPostcard.date}</span>` : "";
+      document.getElementById("pc-postmark").innerHTML = `<span>${loc.stampTitle}</span>${dateLine}`;
+      const { pool, collected } = getDeckState();
+      document.getElementById("pc-counter").textContent =
+        lang === "zh"
+          ? `点击明信片翻转 · 已收集 ${collected.length} / ${pool.length}`
+          : `Click card to flip · Collected ${collected.length} / ${pool.length}`;
+    }
+
+    function drawNextPostcard() {
+      const { pool, collected, deck } = getDeckState();
+      const nextId = deck.pop();
+      currentPostcard = pool.find(p => p.id === nextId) || pool[0];
+      if (currentPostcard && !collected.includes(currentPostcard.id)) collected.push(currentPostcard.id);
+      saveDeckState(collected, deck);
+      document.getElementById("pc-card").classList.remove("flipped");
+      renderPostcardContent();
+    }
+
+    function openPostcardModal() {
+      const dlg = document.getElementById("postcard-dialog");
+      if (!currentPostcard) drawNextPostcard();
+      else renderPostcardContent();
+      if (dlg && !dlg.open) dlg.showModal();
+    }
+
+    function flipPostcard() {
+      document.getElementById("pc-card").classList.toggle("flipped");
+    }
+
+    // Subtle hover parallax on postcard (disabled for reduced motion)
+    (function initParallax() {
+      const stage = document.querySelector(".pc-stage");
+      const tilt = document.getElementById("pc-tilt");
+      if (!stage || !tilt || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      stage.addEventListener("mousemove", e => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        tilt.style.transform = `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+      });
+      stage.addEventListener("mouseleave", () => { tilt.style.transform = ""; });
+    })();
+
+    // Export high-res side-by-side Front + Back PNG postcard
+    async function savePostcard() {
+      if (!currentPostcard) return;
+      const btn = document.getElementById("pc-save-btn");
+      const lang = document.documentElement.getAttribute("data-ui") || "en";
+      const loc = LOC_LABELS[currentPostcard.group] || LOC_LABELS.photography;
+      const W = 2400, H = 860, CW = 1110, CH = 740, GAP = 60, OY = 60;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      // Soft warm mat backdrop
+      ctx.fillStyle = "#f2efe9";
+      ctx.fillRect(0, 0, W, H);
+
+      // Front card
+      const fx = 60;
+      ctx.shadowColor = "rgba(0,0,0,0.12)";
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = "#fcfaf6";
+      ctx.fillRect(fx, OY, CW, CH);
+      ctx.shadowColor = "transparent";
+
+      // Reuse already-loaded front photo directly (no CORS taint on same-origin)
+      const img = document.getElementById("pc-img");
+      if (!img.complete || !img.naturalWidth) {
+        await new Promise(res => { img.onload = res; img.onerror = res; });
+      }
+
+      // Fit photo inside front frame preserving ratio
+      const pad = 40, fw = CW - pad * 2, fh = CH - 110;
+      ctx.fillStyle = "#f2efe8";
+      ctx.fillRect(fx + pad, OY + pad, fw, fh);
+      if (img.naturalWidth) {
+        const ir = img.naturalWidth / img.naturalHeight;
+        const fr = fw / fh;
+        let dw = fw, dh = fh, dx = fx + pad, dy = OY + pad;
+        if (ir > fr) { dh = fw / ir; dy += (fh - dh) / 2; }
+        else { dw = fh * ir; dx += (fw - dw) / 2; }
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+      ctx.fillStyle = "#6b6861";
+      ctx.font = "22px -apple-system, PingFang SC, sans-serif";
+      ctx.fillText((lang === "zh" ? loc.zh : loc.en).toUpperCase(), fx + pad, OY + CH - 26);
+      ctx.fillStyle = "#2b2d32";
+      ctx.font = "italic 34px Georgia, serif";
+      ctx.textAlign = "right";
+      ctx.fillText("Maeve", fx + CW - pad, OY + CH - 24);
+      ctx.textAlign = "left";
+
+      // Back card
+      const bx = fx + CW + GAP;
+      ctx.shadowColor = "rgba(0,0,0,0.12)";
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = "#fcfaf5";
+      ctx.fillRect(bx, OY, CW, CH);
+      ctx.shadowColor = "transparent";
+
+      // Divider
+      ctx.strokeStyle = "#dcd5c8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(bx + CW * 0.54, OY + 70);
+      ctx.lineTo(bx + CW * 0.54, OY + CH - 70);
+      ctx.stroke();
+
+      // Message
+      const msg = (lang === "zh" ? currentPostcard.msgZh : currentPostcard.msgEn).split("\n");
+      ctx.fillStyle = "#282a30";
+      ctx.font = "30px Georgia, Songti SC, serif";
+      let my = OY + 280;
+      msg.forEach(line => { ctx.fillText(line, bx + 72, my); my += 54; });
+      ctx.font = "italic 44px Georgia, serif";
+      ctx.fillText("Maeve", bx + 72, my + 48);
+
+      // Stamp box
+      const sx = bx + CW - 210, sy = OY + 72;
+      ctx.fillStyle = "#eef3fb";
+      ctx.fillRect(sx, sy, 134, 162);
+      ctx.strokeStyle = "#c8bfa9";
+      ctx.setLineDash([8, 6]);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(sx, sy, 134, 162);
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#274c9b";
+      ctx.font = "20px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText(loc.stampTitle, sx + 67, sy + 92);
+
+      // Postmark
+      ctx.strokeStyle = "rgba(70,72,78,0.5)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(sx - 44, sy + 90, 56, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(70,72,78,0.75)";
+      ctx.font = "14px -apple-system, sans-serif";
+      ctx.fillText(loc.stampTitle, sx - 44, sy + (currentPostcard.date ? 80 : 94));
+      if (currentPostcard.date) ctx.fillText(currentPostcard.date, sx - 44, sy + 106);
+      ctx.textAlign = "left";
+
+      // Address lines
+      ctx.fillStyle = "#8b8579";
+      ctx.font = "18px -apple-system, sans-serif";
+      ctx.fillText("TO", bx + CW * 0.59, OY + 440);
+      ctx.strokeStyle = "#d7d0c2";
+      [485, 545, 605].forEach(dy => {
+        ctx.beginPath();
+        ctx.moveTo(bx + CW * 0.59, OY + dy);
+        ctx.lineTo(bx + CW - 72, OY + dy);
+        ctx.stroke();
+      });
+
+      try {
+        const a = document.createElement("a");
+        a.download = `maeve-postcard-${currentPostcard.group}.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        const prev = btn.innerHTML;
+        btn.textContent = lang === "zh" ? "已保存 ✓" : "Saved ✓";
+        setTimeout(() => { btn.innerHTML = prev; }, 1600);
+      } catch (err) {
+        alert(lang === "zh"
+          ? "本地 file:// 直接打开时浏览器限制导出画布图片；部署到 GitHub Pages（https://maeveyyx.github.io/）后即可一键保存高清正反面明信片。"
+          : "Browsers restrict canvas export from local file:// URLs. Once deployed on https://maeveyyx.github.io/, saving the high-res PNG works directly.");
+      }
+    }
+
     applyLanguage(savedLang);
     showPage();
     if (!location.hash || location.hash === '#home' || location.hash === '#blog' || location.hash === '#photos') {
