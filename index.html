@@ -3,32 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Yixue Yang (Maeve) — AI Infrastructure &amp; HPC</title>
+  <title>Yixue Yang — AI Infrastructure &amp; HPC</title>
   <style>
     :root {
-      --bg: #fafaf8;
-      --surface: #f2f3f5;
-      --surface-hover: #eaecf0;
-      --card: #ffffff;
-      --ink: #222428;
+      --bg: #ffffff;
+      --ink: #1e2024;
       --ink-strong: #111214;
-      --muted: #5c6068;
-      --subtle: #787d86;
-      --line: #e4e5e8;
-      --line-strong: #cdcfd5;
+      --muted: #5a5f67;
+      --subtle: #787e87;
+      --line: #e6e7ea;
       --accent: #274c9b;
-      --accent-mid: #355fb8;
-      --accent-soft: #eef3fb;
-      --warm: #274c9b;
-      --warm-soft: #eef3fb;
-      --code-bg: #f4f5f7;
+      --code-bg: #f6f7f9;
       --code-ink: #1c2026;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Songti SC", "STSong", serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
@@ -37,134 +26,35 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font: 16px/1.68 var(--sans);
+      font: 15.5px/1.7 var(--sans);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
 
     html[data-ui="en"] [data-lang="zh"] { display: none !important; }
     html[data-ui="zh"] [data-lang="en"] { display: none !important; }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
 
     a, button, summary {
       color: var(--accent);
       text-decoration: none;
       cursor: pointer;
-      transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+      transition: color 0.15s ease, opacity 0.15s ease;
     }
     button { font: inherit; background: none; border: 0; padding: 0; }
-    a:hover, button:hover { color: var(--warm); }
+    a:hover, button:hover { opacity: 0.78; }
     strong { color: var(--ink-strong); font-weight: 600; }
     code {
-      font: 0.86em/1.4 var(--mono);
-      background: var(--surface);
+      font: 0.87em/1.4 var(--mono);
+      background: var(--code-bg);
       color: var(--ink-strong);
-      padding: 2px 6px;
-      border-radius: 5px;
-      border: 1px solid var(--line);
+      padding: 1px 5px;
+      border-radius: 3px;
     }
 
-    /* Sticky Frosted Top Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(250, 250, 248, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      height: 64px;
-      font-size: 14px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-right: auto;
-      color: var(--ink-strong);
-      font: 400 19px/1 var(--serif);
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-    .brand:hover { color: var(--accent); }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1.4px solid var(--ink-strong);
-      background: var(--card);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .brand:hover .brand-mark { transform: rotate(-6deg); border-color: var(--accent); }
-    nav a.nav-link {
-      color: var(--muted);
-      font-weight: 500;
-      padding: 6px 2px;
-      position: relative;
-      white-space: nowrap;
-    }
-    nav a.nav-link:hover { color: var(--ink-strong); }
-    nav a.nav-link.active { color: var(--accent); }
-    nav a.nav-link.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 2px;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-    .lang-btn {
-      font: 13px/1 var(--sans);
-      color: var(--ink-strong);
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      padding: 7px 14px;
-      white-space: nowrap;
-    }
-    .lang-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-
-    /* Headings */
-    h1, h2, h3 {
-      font-family: var(--serif);
-      font-weight: 400;
-      color: var(--ink-strong);
-      margin: 0;
-    }
-    h1 { font-size: clamp(42px, 5.4vw, 66px); line-height: 1.06; letter-spacing: -0.035em; }
-    h1 .zh-name {
-      display: inline-block;
-      margin-left: 12px;
-      font: 400 clamp(18px, 2vw, 24px)/1.2 var(--serif);
-      letter-spacing: 0.12em;
-      color: var(--subtle);
-    }
-    h2 { font-size: clamp(28px, 3vw, 34px); line-height: 1.18; letter-spacing: -0.025em; }
-    h3 { font-size: 22px; line-height: 1.28; letter-spacing: -0.015em; }
-    html[data-ui="zh"] h2, html[data-ui="zh"] h3 { letter-spacing: 0; }
-    p { margin: 12px 0; max-width: 72ch; color: #313d3a; }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 290px;
-      align-items: center;
-      gap: clamp(32px, 6vw, 72px);
-      padding: 64px 0 44px;
-    }
-    .status-dot { display: none; }
-    /* Scroll progress bar */
+    /* Subtle Scroll Progress Bar */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -175,817 +65,568 @@
       z-index: 60;
       transition: width 0.08s linear;
     }
-    .hero-copy .lead {
-      font-size: clamp(17px, 1.5vw, 19px);
-      line-height: 1.68;
-      color: #2c3835;
-      margin-top: 20px;
-      max-width: 58ch;
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .hero-copy .sub {
-      font-size: 15px;
-      color: var(--muted);
-      margin-top: 12px;
-    }
-    .hero-actions {
+    nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 28px;
+      align-items: center;
+      gap: 24px;
+      height: 58px;
+      font-size: 14px;
     }
-    .btn {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
+      gap: 9px;
+      margin-right: auto;
       color: var(--ink-strong);
-      background: var(--bg);
+      font: 400 18.5px/1 var(--serif);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
-    .btn:hover { background: var(--surface); border-color: var(--ink-strong); color: var(--ink-strong); }
-    .btn-primary {
-      background: var(--ink-strong);
-      border-color: var(--ink-strong);
-      color: #fff;
+    .brand:hover { color: var(--accent); opacity: 1; }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.25px solid var(--ink-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
     }
-    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .hero-photo figure { margin: 0; }
+    .brand:hover .brand-mark { transform: rotate(-8deg); border-color: var(--accent); }
+    nav a.nav-link {
+      color: var(--muted);
+      font-weight: 400;
+      padding: 4px 0;
+      position: relative;
+      white-space: nowrap;
+    }
+    nav a.nav-link:hover { color: var(--ink-strong); opacity: 1; }
+    nav a.nav-link.active { color: var(--accent); font-weight: 500; }
+    nav a.nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+    .lang-btn {
+      font: 13px/1 var(--sans);
+      color: var(--muted);
+      border-left: 1px solid var(--line);
+      padding: 2px 0 2px 18px;
+      white-space: nowrap;
+    }
+    .lang-btn:hover { color: var(--ink-strong); opacity: 1; }
+
+    /* Headings */
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      color: var(--ink-strong);
+      margin: 0;
+    }
+    h1 { font-size: clamp(36px, 4.2vw, 48px); line-height: 1.12; letter-spacing: -0.03em; }
+    h2 { font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; }
+    h3 { font-size: 19px; line-height: 1.35; letter-spacing: -0.01em; }
+    html[data-ui="zh"] h1, html[data-ui="zh"] h2, html[data-ui="zh"] h3 { letter-spacing: 0; }
+    p { margin: 10px 0; color: var(--ink); max-width: 74ch; }
+
+    /* About Me / Hero — compact so Pub + Research appear above the fold at 1440x900 */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 172px;
+      align-items: center;
+      gap: 48px;
+      padding: 36px 0 30px;
+    }
+    .hero-copy p {
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: #2b2e35;
+      margin: 14px 0 0;
+      max-width: 62ch;
+    }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 400;
+    }
+    .icon-link svg { width: 15px; height: 15px; flex-shrink: 0; }
     .hero-photo img {
       display: block;
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      object-position: 50% 28%;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
+      object-position: 50% 26%;
+      border-radius: 3px;
       border: 1px solid var(--line);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
     }
-    .hero-photo figcaption {
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      font: 14px/1.4 var(--sans);
-      color: var(--subtle);
-      padding: 0 4px;
+    .hero-photo img:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 14px 32px rgba(17, 18, 20, 0.08);
     }
 
-    /* Highlights KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin: 12px 0 64px;
+    /* Sections */
+    section {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 72px;
     }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-    .kpi-card:hover {
-      transform: translateY(-3px);
-      border-color: #b7c8ea;
-      background: var(--card);
-    }
-    .kpi-card strong {
-      display: block;
-      font: 400 32px/1.05 var(--serif);
-      color: var(--ink-strong);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-    .kpi-card span {
-      display: block;
-      margin-top: 8px;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink);
-      line-height: 1.45;
-    }
-    .kpi-card small {
-      display: block;
-      margin-top: 5px;
-      font: 14px/1.4 var(--sans);
-      color: var(--muted);
-    }
-
-    /* Section Header */
-    section { margin-top: 68px; scroll-margin-top: 84px; }
     .section-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
-    }
-    .section-head small {
-      font: 13px/1.4 var(--sans);
-      color: var(--subtle);
-      white-space: nowrap;
-    }
-
-    /* Primary Research Cards */
-    .proj {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: var(--card);
       margin-bottom: 16px;
-      overflow: hidden;
-      transition: border-color 0.18s ease;
     }
-    .proj:hover { border-color: var(--line-strong); }
-    .proj[open] { border-color: #b7c8ea; }
-    .proj > summary {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 52px minmax(0, 1fr) auto 30px;
-      gap: 18px;
-      align-items: center;
-      padding: 22px 26px;
-      background: var(--card);
-    }
-    .proj[open] > summary { background: var(--surface); border-bottom: 1px solid var(--line); }
-    .proj > summary::-webkit-details-marker { display: none; }
-    .proj-index {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      font: 14px/1 var(--sans);
-      color: var(--accent);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .proj[open] .proj-index { background: var(--ink-strong); border-color: var(--ink-strong); color: #fff; }
-    .proj-title p {
-      margin: 4px 0 0;
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-    .proj-badge {
-      font: 13px/1 var(--sans);
-      font-weight: 500;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #d1def6;
-      border-radius: 999px;
-      padding: 7px 14px;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    .proj-badge.warm { color: var(--ink-strong); background: var(--surface); border-color: var(--line-strong); }
-    .proj-toggle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      font: 18px/1 var(--sans);
-      color: var(--muted);
-      background: var(--card);
-    }
-    .proj[open] .proj-toggle { color: var(--accent); border-color: #b7c8ea; }
-    .proj-toggle::before { content: '+'; }
-    .proj[open] .proj-toggle::before { content: '−'; }
+    .section-head a { font-size: 14px; }
 
-    .proj-body { padding: 28px; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
-    .tag {
-      font: 13.5px/1 var(--sans);
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 6px 11px;
-    }
-
-    .spec-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      padding: 16px 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      margin: 18px 0 22px;
-    }
-    .spec-strip small {
-      display: block;
-      font: 13.5px/1.4 var(--sans);
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .spec-strip span { font-size: 15px; font-weight: 500; color: var(--ink-strong); }
-
-    .tech-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 20px 0;
-    }
-    .tech-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-    }
-    .tech-card h4 {
-      font: 600 14.5px/1.4 var(--sans);
+    /* Publication */
+    .pub-entry { max-width: 78ch; }
+    .pub-title {
+      font: 400 18px/1.45 var(--serif);
       color: var(--ink-strong);
       margin: 0 0 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
-    .tech-card h4::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
+    .pub-authors {
+      font-size: 15px;
+      color: var(--ink);
+      margin: 0 0 4px;
     }
-    .tech-card.warm h4::before { background: var(--warm); }
-    .tech-card p { margin: 0; font-size: 14px; line-height: 1.65; color: #404f4b; }
+    .pub-venue {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0;
+    }
 
-    .diagram-box, figure.paper-fig {
-      margin: 22px 0;
-      padding: 18px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+    /* Selected Research */
+    .research-item {
+      border-top: 1px solid var(--line);
     }
-    .diagram-box svg { display: block; width: 100%; height: auto; }
-    figure.paper-fig img {
+    .research-item:first-of-type { border-top: 0; }
+    .research-item > summary {
+      list-style: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 24px;
+      gap: 16px;
+      align-items: start;
+      padding: 18px 0;
+      color: var(--ink-strong);
+    }
+    .research-item > summary:hover { opacity: 1; }
+    .research-item > summary:hover h3 { color: var(--accent); }
+    .research-item > summary::-webkit-details-marker { display: none; }
+    .research-item > summary::after {
+      content: '+';
+      font: 300 22px/1.2 var(--sans);
+      color: var(--subtle);
+      text-align: right;
+    }
+    .research-item[open] > summary::after { content: '−'; color: var(--accent); }
+    .research-summary-desc {
+      margin: 4px 0 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .research-stack {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--subtle);
+      line-height: 1.5;
+    }
+    .research-body {
+      padding: 4px 0 26px;
+      max-width: 76ch;
+      font-size: 15px;
+      line-height: 1.78;
+      color: #262930;
+    }
+    .research-body h4 {
+      font: 600 14.5px/1.4 var(--sans);
+      color: var(--ink-strong);
+      margin: 18px 0 6px;
+    }
+    .research-body p { margin: 0 0 12px; }
+    .research-body ul { margin: 6px 0 14px; padding-left: 20px; }
+    .research-body li { margin-bottom: 6px; }
+    .research-result {
+      margin: 16px 0 0;
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+      font-size: 14.5px;
+      color: var(--ink-strong);
+    }
+
+    figure.research-fig {
+      margin: 18px 0;
+      padding: 12px 0 4px;
+    }
+    figure.research-fig img {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      cursor: zoom-in;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: #fff;
+    }
+    figure.research-fig svg {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 460px;
-      object-fit: contain;
-      background: #fff;
-      border-radius: var(--radius-sm);
       border: 1px solid var(--line);
-      cursor: zoom-in;
+      border-radius: 3px;
+      background: #fff;
     }
     figcaption {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 13px;
       line-height: 1.55;
       color: var(--muted);
     }
+
     pre {
-      margin: 20px 0;
-      padding: 16px 20px;
+      margin: 16px 0;
+      padding: 14px 16px;
       background: var(--code-bg);
       color: var(--code-ink);
-      border: 1px solid #d8e1dd;
-      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      border-radius: 4px;
       overflow-x: auto;
-      font: 13px/1.75 var(--mono);
+      max-width: 100%;
+      font: 12.8px/1.68 var(--mono);
     }
-    pre code {
-      background: none;
-      border: 0;
-      padding: 0;
-      color: inherit;
-      font: inherit;
+    pre code { background: none; padding: 0; font: inherit; }
+
+    /* Systems Projects (lighter weight) */
+    .sys-list { display: grid; gap: 18px; }
+    .sys-item h3 { font-size: 16.5px; font-family: var(--sans); font-weight: 600; color: var(--ink-strong); margin-bottom: 4px; }
+    .sys-item p { margin: 0; font-size: 14.5px; line-height: 1.65; color: #363940; max-width: 74ch; }
+    .sys-item .sys-meta { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+
+    /* Education */
+    .edu-list { display: grid; gap: 14px; }
+    .edu-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 20px;
+      align-items: baseline;
     }
-    .result-bar {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-top: 20px;
-      padding: 14px 18px;
-      background: var(--accent-soft);
-      border: 1px solid #d1def6;
-      border-radius: var(--radius-md);
+    .edu-date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .edu-school { font-size: 16px; font-weight: 600; color: var(--ink-strong); margin: 0; }
+    .edu-degree { font-size: 14.5px; color: var(--muted); margin: 2px 0 0; }
+
+    /* Honors & Awards */
+    .awards-list { list-style: none; margin: 0; padding: 0; }
+    .awards-list li {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr);
+      gap: 16px;
+      padding: 6px 0;
       font-size: 14.5px;
-      color: #1e2d4f;
+      color: #2b2e35;
     }
-    .result-bar b, .result-bar strong { color: var(--ink-strong); }
-
-    /* Systems Cards (3-column Google-style grid) */
-    .systems-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .sys-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-    }
-    .sys-card:hover { transform: translateY(-2px); border-color: var(--line-strong); background: var(--surface-hover); }
-    .sys-metric {
-      font: 13px/1 var(--sans);
-      font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 10px;
-      display: inline-block;
-    }
-    .sys-card h3 { font-size: 19px; margin-bottom: 10px; }
-    .sys-card p { font-size: 14px; line-height: 1.62; color: #43524e; margin: 0 0 14px; }
-    .sys-foot { font: 13px/1.4 var(--sans); color: var(--subtle); }
-    .sys-foot a { font-weight: 500; }
-
-    /* Publication */
-    .pub-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 28px 30px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 24px;
-      align-items: center;
-    }
-    .pub-venue {
-      font: 13.5px/1.4 var(--sans);
-      font-weight: 500;
-      color: var(--warm);
-      margin-bottom: 8px;
-    }
-    .pub-card h3 { font-size: 24px; max-width: 46ch; }
-    .pub-authors { font-size: 14.5px; color: var(--muted); margin: 8px 0 10px; }
-    .pub-desc { font-size: 14.5px; margin: 0; color: #3c4b47; }
-    .pub-actions { display: flex; flex-direction: column; gap: 8px; min-width: 144px; }
-
-    /* Education & Honors */
-    .edu-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 22px 24px;
-    }
-    .edu-card small {
-      display: block;
-      font: 13px/1.4 var(--sans);
-      color: var(--warm);
-      margin-bottom: 6px;
+    .awards-list .yr {
+      font-size: 14px;
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
-    .edu-card h3 { font-size: 21px; margin-bottom: 4px; }
-    .edu-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
-    .awards {
-      list-style: none;
-      margin: 0;
-      padding: 4px 24px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-    }
-    .awards li {
-      display: grid;
-      grid-template-columns: 96px minmax(0, 1fr);
-      gap: 16px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14.5px;
-      color: #364541;
-    }
-    .awards li:last-child { border-bottom: 0; }
-    .awards .yr { font: 13.5px/1.6 var(--sans); font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
 
-    /* Life Teaser on Home */
-    .life-teaser {
+    /* Home Life Teaser (single featured photo) */
+    .life-preview {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 1.35fr;
+      grid-template-columns: minmax(0, 1fr) 320px;
       gap: 32px;
       align-items: center;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 28px;
     }
-    .life-collage {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 10px;
-      height: 290px;
-    }
-    .life-collage a {
-      display: block;
-      overflow: hidden;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
-    }
-    .life-collage a.main-shot { grid-row: 1 / -1; }
-    .life-collage img {
+    .life-preview p { margin: 0 0 12px; font-size: 15px; line-height: 1.72; color: #2b2e35; }
+    .life-preview a.preview-img { display: block; overflow: hidden; border-radius: 3px; border: 1px solid var(--line); }
+    .life-preview img {
       display: block;
       width: 100%;
-      height: 100%;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      object-position: center 46%;
+      transition: transform 0.4s ease;
     }
-    .life-collage a:hover {
-      transform: translateY(-3px) rotate(-0.6deg);
-      box-shadow: 0 12px 26px rgba(17, 18, 20, 0.08);
-    }
-    .life-collage a:nth-child(2):hover { transform: translateY(-3px) rotate(1deg); }
-    .life-collage a:nth-child(3):hover { transform: translateY(-3px) rotate(-1deg); }
-    .life-collage a:hover img { transform: scale(1.05); }
-    .hobby-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 20px; }
-    .hobby-pills span {
-      font: 13px/1 var(--sans);
-      color: var(--ink-strong);
-      background: var(--bg);
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      padding: 7px 14px;
-    }
+    .life-preview a.preview-img:hover img { transform: scale(1.03); }
 
     /* Writing Page */
-    .page { padding-top: 52px; }
-    .page-intro { max-width: 66ch; color: var(--muted); font-size: 16.5px; margin: 14px 0 34px; }
-    .note-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: var(--bg);
-      margin-bottom: 18px;
-      overflow: hidden;
-    }
-    /* Writing Page + Author Mode + Comments */
-    .writing-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-    .author-btn {
-      font: 13px/1 var(--sans);
-      font-weight: 500;
-      color: var(--ink-strong);
-      border: 1px solid var(--line-strong);
-      background: var(--card);
-      border-radius: 999px;
-      padding: 8px 14px;
-      white-space: nowrap;
-    }
-    .author-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .author-panel {
-      margin: 18px 0 32px;
-      padding: 22px 24px;
-      background: var(--card);
-      border: 1px solid #b7c8ea;
-      border-radius: var(--radius-lg);
-    }
-    .author-panel[hidden] { display: none; }
-    .author-panel h3 { font-size: 19px; margin-bottom: 6px; }
-    .author-panel .hint { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
-    .author-panel input, .author-panel textarea, .comment-form input, .comment-form textarea {
-      width: 100%;
-      font: 14px/1.6 var(--sans);
-      color: var(--ink-strong);
-      background: var(--bg);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-    .author-panel textarea, .comment-form textarea { resize: vertical; }
-    .author-panel-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .comments-box {
-      margin-top: 28px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-    .comments-box h4 {
-      font: 600 14.5px/1.4 var(--sans);
-      color: var(--ink-strong);
-      margin: 0 0 12px;
-    }
-    .comment-list { list-style: none; padding: 0; margin: 0 0 16px; }
-    .comment-item {
-      padding: 12px 14px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      margin-bottom: 8px;
-      font-size: 14px;
-    }
-    .comment-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: var(--subtle);
-      margin-bottom: 4px;
-    }
-    .comment-meta strong { color: var(--ink-strong); font-weight: 600; }
-    .comment-form {
-      display: grid;
-      grid-template-columns: 180px minmax(0, 1fr);
-      gap: 10px;
-    }
-    .comment-form textarea { grid-column: 1 / -1; min-height: 76px; margin-bottom: 0; }
-    .comment-form .submit-row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .comment-note { font-size: 12.5px; color: var(--subtle); }
-    .note-card[open] { border-color: #b7c8ea; }
-    .note-card > summary {
+    .page { padding: 40px 0 24px; }
+    .page-head { margin-bottom: 24px; }
+    .page-head p { margin: 8px 0 0; font-size: 15px; color: var(--muted); max-width: 64ch; }
+    .writing-list { border-top: 1px solid var(--line); }
+    .article-item { border-bottom: 1px solid var(--line); }
+    .article-item > summary {
       list-style: none;
       display: grid;
-      grid-template-columns: 120px minmax(0, 1fr) 32px;
-      gap: 18px;
-      align-items: center;
-      padding: 26px 28px;
+      grid-template-columns: minmax(0, 1fr) 24px;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 0;
+      color: var(--ink-strong);
     }
-    .note-card[open] > summary { background: var(--surface); border-bottom: 1px solid var(--line); }
-    .note-card > summary::-webkit-details-marker { display: none; }
-    .note-meta {
-      font: 13px/1.4 var(--sans);
-      font-weight: 500;
-      color: var(--warm);
+    .article-item > summary:hover { opacity: 1; }
+    .article-item > summary:hover h3 { color: var(--accent); }
+    .article-item > summary::-webkit-details-marker { display: none; }
+    .article-item > summary::after {
+      content: '+';
+      font: 300 22px/1.2 var(--sans);
+      color: var(--subtle);
+      text-align: right;
     }
-    .note-card h3 { font-size: 24px; margin-bottom: 5px; }
-    .note-card summary p { margin: 0; font-size: 14.5px; color: var(--muted); }
-    .note-body {
-      max-width: 78ch;
-      padding: 28px;
+    .article-item[open] > summary::after { content: '−'; color: var(--accent); }
+    .article-item h3 { font-size: 21px; margin-bottom: 5px; }
+    .article-item summary p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .article-body {
+      max-width: 740px;
+      padding: 4px 0 32px;
       font-size: 15.5px;
       line-height: 1.82;
-      color: #2c3835;
+      color: #262930;
     }
-    .note-body h4 {
+    .article-body h4 {
       font: 600 15.5px/1.4 var(--sans);
       color: var(--ink-strong);
-      margin: 24px 0 8px;
+      margin: 22px 0 8px;
     }
-    .note-body ul, .note-body ol { padding-left: 20px; margin: 10px 0 16px; }
-    .note-body li { margin-bottom: 8px; }
+    .article-body ul, .article-body ol { padding-left: 20px; margin: 10px 0 16px; }
+    .article-body li { margin-bottom: 8px; }
+    .table-wrap { overflow-x: auto; margin: 18px 0; }
     .note-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 18px 0;
-      font-size: 13.8px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
+      font-size: 14px;
+      min-width: 480px;
     }
     .note-table th, .note-table td {
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--line);
       text-align: left;
       vertical-align: top;
     }
     .note-table th {
-      font: 12.5px/1.4 var(--sans);
       font-weight: 600;
       color: var(--ink-strong);
-      background: var(--surface);
+      border-top: 1px solid var(--line);
     }
 
-    /* Photos Page */
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 36px; }
-    .filter-bar button {
-      font: 13.5px/1.2 var(--sans);
-      color: var(--muted);
-      padding: 8px 15px;
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      background: var(--bg);
-    }
-    .filter-bar button:hover { border-color: var(--accent); color: var(--ink-strong); }
-    .filter-bar button.active { background: var(--ink-strong); border-color: var(--ink-strong); color: #fff; }
-    .gallery-group { margin-top: 48px; }
-    .gallery-group:first-of-type { margin-top: 8px; }
-    .gallery-group[hidden] { display: none; }
-    .gallery-group-head {
+    /* Life / Photos Page (respects original aspect ratios!) */
+    .filter-bar {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 20px 0 30px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
-    .gallery-group h2 { font-size: 26px; }
-    .gallery-group .group-note { margin: 0; font-size: 14px; color: var(--muted); }
-    .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
-    .photos button {
+    .filter-bar button {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 2px 0;
+      border-bottom: 1.5px solid transparent;
+    }
+    .filter-bar button:hover { color: var(--ink-strong); opacity: 1; }
+    .filter-bar button.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+    .gallery-group { margin: 36px 0 48px; }
+    .gallery-group[hidden] { display: none; }
+    .gallery-group h2 { font-size: 23px; margin-bottom: 18px; }
+    .masonry {
+      column-count: 2;
+      column-gap: 24px;
+    }
+    .photo-card {
+      break-inside: avoid;
+      display: block;
+      width: 100%;
       text-align: left;
-      display: flex;
-      flex-direction: column;
+      margin: 0 0 28px;
     }
-    .photos .img-frame {
+    .photo-card .img-frame {
       display: block;
-      width: 100%;
       overflow: hidden;
-      border-radius: var(--radius-md);
-      background: var(--surface);
+      border-radius: 2px;
       border: 1px solid var(--line);
-      margin-bottom: 10px;
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      background: #fafafa;
     }
-    .photos img {
+    .photo-card img {
       display: block;
       width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      background: var(--surface);
+      height: auto;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
-    .photos img.top { object-position: 50% 22%; }
-    .photos img.contain-soft { object-fit: contain; background: var(--surface); }
-    .photos button.featured { grid-column: 1 / -1; }
-    .photos button.featured img { aspect-ratio: 2.2; object-position: center 48%; }
-    .photos button:hover .img-frame {
-      border-color: #b7c8ea;
-      box-shadow: 0 10px 24px rgba(17, 18, 20, 0.06);
-    }
-    .photos button:hover img { transform: scale(1.035); }
-    .photos .title {
-      font: 500 15.5px/1.35 var(--sans);
+    .photo-card:hover img { transform: scale(1.03); opacity: 0.95; }
+    .photo-card .title {
+      display: block;
+      margin-top: 8px;
+      font-size: 14.5px;
+      font-weight: 500;
       color: var(--ink-strong);
-      transition: color 0.18s ease, transform 0.22s ease;
+      transition: color 0.18s ease, transform 0.2s ease;
     }
-    .photos button:hover .title { color: var(--accent); transform: translateX(2px); }
-    .photos .note { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .photo-card:hover .title { color: var(--accent); transform: translateX(2px); }
+    .photo-card .note {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
 
     /* Lightbox */
     dialog {
       max-width: 92vw;
       max-height: 92vh;
-      padding: 18px;
-      background: var(--bg);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-md);
-      box-shadow: 0 28px 64px rgba(10, 26, 22, 0.25);
+      padding: 16px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.2);
     }
-    dialog::backdrop { background: rgba(14, 26, 22, 0.78); backdrop-filter: blur(4px); }
+    dialog::backdrop { background: rgba(17, 18, 20, 0.8); }
     dialog img {
       display: block;
-      max-height: 75vh;
+      max-height: 76vh;
       width: auto;
       max-width: 100%;
       margin: 0 auto;
       object-fit: contain;
-      border-radius: var(--radius-sm);
     }
     dialog .bar {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
-    dialog .lb-title { display: block; font: 600 15.5px/1.35 var(--sans); color: var(--ink-strong); }
-    dialog .lb-note { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); }
+    dialog .lb-title { display: block; font-size: 15px; font-weight: 600; color: var(--ink-strong); }
+    dialog .lb-note { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); }
     dialog .lb-actions { display: flex; gap: 8px; flex-shrink: 0; }
     dialog .lb-actions button {
-      font: 13px/1 var(--mono);
+      font-size: 13.5px;
       color: var(--ink-strong);
-      padding: 8px 12px;
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      background: var(--surface);
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
     }
-    dialog .lb-actions button:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    dialog .lb-actions button:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
 
     /* Footer */
     footer {
-      margin-top: 84px;
-      padding: 28px 0 40px;
       border-top: 1px solid var(--line);
+      margin-top: 40px;
+      padding: 24px 0 36px;
       font-size: 13.5px;
       color: var(--subtle);
     }
-    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .footer-links { display: flex; gap: 20px; }
     .footer-links a { color: var(--muted); }
-    .footer-links a:hover { color: var(--accent); }
+    .footer-links a:hover { color: var(--accent); opacity: 1; }
 
+    main { scroll-margin-top: 64px; }
     main[hidden] { display: none; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    /* Subtle Editorial Motion */
+    /* Refined Editorial Motion */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-    .hero-copy > * {
-      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .hero-copy > *:nth-child(2) { animation-delay: 0.05s; }
-    .hero-copy > *:nth-child(3) { animation-delay: 0.1s; }
-    .hero-copy > *:nth-child(4) { animation-delay: 0.14s; }
-    .hero-copy > *:nth-child(5) { animation-delay: 0.18s; }
-    .hero-photo { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
-    .kpi-card { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .kpi-card:nth-child(1) { animation-delay: 0.16s; }
-    .kpi-card:nth-child(2) { animation-delay: 0.22s; }
-    .kpi-card:nth-child(3) { animation-delay: 0.28s; }
-    .kpi-card:nth-child(4) { animation-delay: 0.34s; }
-    .proj[open] .proj-body {
-      animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .note-card[open] .note-body {
-      animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .hero-photo img {
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-    }
-    .hero-photo:hover img {
-      transform: translateY(-4px) scale(1.015);
-      box-shadow: 0 18px 40px rgba(39, 76, 155, 0.08);
-    }
-    .hobby-pills span {
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
-    }
-    .hobby-pills span:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      background: var(--accent-soft);
     }
     @keyframes dashFlow {
       to { stroke-dashoffset: -18; }
     }
-    .flow-line {
-      animation: dashFlow 1.1s linear infinite;
+    .hero-copy > * {
+      animation: fadeUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .btn {
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-    .btn:hover { transform: translateY(-1.5px); }
-    .gallery-group.pop {
-      animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .hero-copy > *:nth-child(2) { animation-delay: 0.06s; }
+    .hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
+    .hero-photo { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.in { opacity: 1; transform: translateY(0); }
-    .proj:hover { transform: translateY(-1px); }
-    .proj[open]:hover { transform: none; }
-    .edu-card { transition: transform 0.2s ease, border-color 0.2s ease; }
-    .edu-card:hover { transform: translateY(-2px); border-color: #b7c8ea; }
+    .research-item[open] .research-body,
+    .article-item[open] .article-body {
+      animation: fadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .research-item > summary h3,
+    .article-item > summary h3 {
+      transition: color 0.18s ease, transform 0.2s ease;
+    }
+    .research-item > summary:hover h3,
+    .article-item > summary:hover h3 {
+      transform: translateX(3px);
+    }
+    .flow-line { animation: dashFlow 1.15s linear infinite; }
+    .gallery-group.pop { animation: fadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal { opacity: 1; transform: none; }
     }
 
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .systems-grid { grid-template-columns: 1fr; }
-      .pub-card { grid-template-columns: 1fr; }
-      .pub-actions { flex-direction: row; }
-      .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: minmax(0, 1fr) 112px; gap: 22px; padding: 28px 0 24px; }
+      .edu-row, .awards-list li { grid-template-columns: 1fr; gap: 2px; }
+      .life-preview { grid-template-columns: 1fr; gap: 18px; }
+      .masonry { column-count: 1; }
     }
-    @media (max-width: 740px) {
-      .hero { grid-template-columns: 1fr; padding: 36px 0 28px; }
-      .hero-photo { max-width: 220px; }
-      .tech-grid, .edu-grid, .life-teaser { grid-template-columns: 1fr; }
-      .proj > summary { grid-template-columns: minmax(0, 1fr) 30px; padding: 20px; }
-      .proj-index, .proj-badge { display: none; }
-      .proj-body { padding: 20px; }
-      .note-card > summary { grid-template-columns: minmax(0, 1fr) 30px; padding: 20px; }
-      .note-meta { grid-column: 1 / -1; }
-      .note-body { padding: 20px; }
-      .photos { grid-template-columns: 1fr; }
-      .photos button.featured img { aspect-ratio: 4 / 3; }
-      .gallery-group-head { flex-direction: column; gap: 4px; }
-      .awards li { grid-template-columns: 1fr; gap: 4px; }
+    @media (max-width: 560px) {
+      .container { padding: 0 18px; }
+      nav { gap: 11px; font-size: 13px; height: 54px; }
+      .brand { gap: 6px; }
+      .lang-btn { padding-left: 10px; font-size: 12.5px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; padding: 24px 0 22px; }
+      .hero-photo { max-width: 132px; order: -1; }
+      .brand-text { display: none; }
+      .filter-bar { gap: 12px; }
       dialog .bar { flex-direction: column; }
-      nav { gap: 14px; font-size: 13px; }
-      .brand span.brand-text { display: none; }
     }
   </style>
 </head>
 <body>
 
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <!-- Sticky Frosted Top Bar -->
+  <!-- Top Navigation -->
   <div class="topbar">
     <div class="container">
       <nav>
         <a class="brand" href="#home" aria-label="Yixue Yang Home">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
               <path d="M3.5 3.5L8 8.5L12.5 3.5" stroke="#111214" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M8 8.5V13" stroke="#111214" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="11.6" cy="11.6" r="1.6" fill="#274c9b"/>
+              <circle cx="11.8" cy="11.8" r="1.6" fill="#274c9b"/>
             </svg>
           </span>
           <span class="brand-text">Yixue Yang</span>
@@ -1001,725 +642,556 @@
 
   <div class="container">
 
-    <!-- ==================== HOME / RESEARCH ==================== -->
+    <!-- ==================== HOME ==================== -->
     <main id="home">
+      <!-- 1. About Me -->
       <header class="hero">
         <div class="hero-copy">
           <h1><span data-lang="en">Yixue Yang</span><span data-lang="zh">杨怡雪</span></h1>
-          <p class="lead" data-lang="en">I’m a master’s student (’28) in the School of Artificial Intelligence at <strong>Beijing Normal University</strong>. I work on <strong>AI infrastructure and high-performance computing</strong> — balancing Mixture-of-Experts workloads across Ascend NPUs and accelerating sparse linear solvers with mixed precision on GPUs.</p>
-          <p class="lead" data-lang="zh">我是<strong>北京师范大学人工智能学院</strong> 2028 届硕士，研究方向是 <strong>AI 基础设施与高性能计算</strong>——在昇腾 NPU 上做 MoE 负载均衡、算子融合与通信重叠，也在 GPU 上探索混合精度稀疏线性求解器。</p>
-          <p class="sub" data-lang="en">Outside the lab: badminton, hiking, solo travel, and photography.</p>
-          <p class="sub" data-lang="zh">科研之外：打羽毛球、徒步、独自旅行，随身带相机。</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:yyxmaeve@gmail.com">yyxmaeve@gmail.com ↗</a>
-            <a class="btn" href="https://github.com/maeveyyx" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a class="btn" download="Yixue_Yang_CV.pdf" href="portfolio_assets/Yixue_Yang_CV.pdf"><span data-lang="en">Download CV ↓</span><span data-lang="zh">下载简历 ↓</span></a>
+          <p data-lang="en">I am a master’s student (expected 2028) in the School of Artificial Intelligence at <strong>Beijing Normal University</strong>, focusing on AI infrastructure and high-performance computing. My current work investigates Mixture-of-Experts load balancing, operator fusion, and communication overlap on NPUs, as well as mixed-precision sparse linear solvers on GPUs.</p>
+          <p data-lang="zh">我是<strong>北京师范大学人工智能学院</strong> 2028 届硕士，研究方向是 AI 基础设施与高性能计算，目前聚焦于如何在 NPU 上做 MoE 负载均衡、算子融合与通信重叠，也在 GPU 上探索混合精度稀疏线性求解器。</p>
+          <div class="hero-links">
+            <a class="icon-link" href="mailto:yyxmaeve@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <span>yyxmaeve@gmail.com</span>
+            </a>
+            <a class="icon-link" href="https://github.com/maeveyyx" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+              <span>GitHub</span>
+            </a>
           </div>
         </div>
         <div class="hero-photo">
-          <figure>
-            <img src="portfolio_assets/portrait.jpg" alt="Yixue Yang (Maeve)">
-          </figure>
+          <img src="portfolio_assets/portrait.jpg" alt="Yixue Yang">
         </div>
       </header>
 
-      <!-- KPI Highlights -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <strong>2.43×</strong>
-          <span><span data-lang="en">MegaMoE single-layer speedup</span><span data-lang="zh">MegaMoE 单层加速</span></span>
-          <small>8× Ascend 950 · EP8 · BF16</small>
+      <!-- 2. Publication -->
+      <section id="publication">
+        <div class="section-head">
+          <h2><span data-lang="en">Publication</span><span data-lang="zh">发表论文</span></h2>
         </div>
-        <div class="kpi-card">
-          <strong>46 / 46</strong>
-          <span><span data-lang="en">SPTuner systems solved</span><span data-lang="zh">SPTuner 全部求解</span></span>
-          <small>−86.58% time vs. Optuna</small>
+        <div class="pub-entry">
+          <p class="pub-title">SPTuner: Systematic AutoTuning of Sparse Solver Stacks for Time-to-Solution</p>
+          <p class="pub-authors"><strong>Yixue Yang</strong>, Bingjie Liu, Jianhua Gao, Yizhuo Wang, Weixing Ji</p>
+          <p class="pub-venue"><em>CCF Transactions on High Performance Computing (THPC)</em>, Accepted, 2026.</p>
         </div>
-        <div class="kpi-card">
-          <strong>60 / 60</strong>
-          <span><span data-lang="en">Pyramid-SpMV accuracy pass</span><span data-lang="zh">Pyramid-SpMV 全达标</span></span>
-          <small>1.366× A100 · 0 overflows</small>
-        </div>
-        <div class="kpi-card">
-          <strong>4.14 / 5</strong>
-          <span><span data-lang="en">Undergraduate GPA</span><span data-lang="zh">本科绩点</span></span>
-          <small>Qinghai Univ. · CS ’25</small>
-        </div>
-      </div>
+      </section>
 
-      <!-- Primary Research -->
-      <section id="projects" style="margin-top:0;">
+      <!-- 3. Selected Research (all collapsed by default) -->
+      <section id="projects">
         <div class="section-head">
           <h2><span data-lang="en">Selected Research</span><span data-lang="zh">代表性研究</span></h2>
-          <small><span data-lang="en">Click any card to expand</span><span data-lang="zh">点击展开详情</span></small>
         </div>
 
-        <!-- 01: MegaMoE (open by default) -->
-        <details class="proj" id="moe" open>
+        <!-- MegaMoE -->
+        <details class="research-item" id="moe">
           <summary>
-            <div class="proj-index">01</div>
-            <div class="proj-title">
+            <div>
               <h3>MegaMoE</h3>
-              <p><span data-lang="en">Dynamic EP load balancing, Triton fusion &amp; chunked HCCL overlap on Ascend 950</span><span data-lang="zh">昇腾 950 上的动态专家负载均衡、Triton 融合与 HCCL 分块重叠</span></p>
+              <p class="research-summary-desc"><span data-lang="en">Co-designed expert load balancing, Triton operator fusion, and chunked HCCL overlap for MoE layers on Ascend 950.</span><span data-lang="zh">在昇腾 950 上协同设计 MoE 动态专家负载均衡、Triton 算子融合与 HCCL 分块通信重叠。</span></p>
+              <p class="research-stack">Ascend 950 · Triton · HCCL · Dynamic EP · Operator Fusion</p>
             </div>
-            <span class="proj-badge warm">2.43× · EP8 BF16</span>
-            <span class="proj-toggle" aria-hidden="true"></span>
           </summary>
-          <div class="proj-body">
-            <div class="tag-row">
-              <span class="tag">Ascend 950</span>
-              <span class="tag">Triton (Ascend)</span>
-              <span class="tag">HCCL All-to-All</span>
-              <span class="tag">Dynamic EP</span>
-              <span class="tag">BF16 / FP8</span>
-            </div>
-            <p data-lang="en">Sparse Mixture-of-Experts layers rarely bottleneck on average FLOPs. On multi-NPU clusters, three effects compound: <strong>hot-expert skew</strong> (the busiest rank sets the pace), <strong>fragmented kernel launches</strong> along token permutation and MLP layers (repeated GM/HBM round-trips), and <strong>exposed All-to-All latency</strong> during Dispatch and Combine. MegaMoE co-designs scheduling, kernels, and collective communication together.</p>
-            <p data-lang="zh">稀疏 MoE 层的真实耗时很少取决于平均算力。在多卡集群上，三个瓶颈往往同时出现：<strong>热点专家负载倾斜</strong>（最忙那张卡决定整层同步节奏）、<strong>Permute 与 MLP 路径的算子碎裂</strong>（频繁 launch 与反复读写 GM/HBM），以及 Dispatch / Combine 阶段<strong>完全暴露的 All-to-All 通信</strong>。MegaMoE 从调度、算子、通信三层做联合设计。</p>
+          <div class="research-body">
+            <h4><span data-lang="en">Motivation</span><span data-lang="zh">研究动机</span></h4>
+            <p data-lang="en">In large-scale Mixture-of-Experts (MoE) layers, latency rarely tracks average FLOPs. Three bottlenecks compound across a cluster: skewed routing leaves the whole step waiting on the busiest NPU, fragmented kernels around permutation and grouped GEMMs keep hitting HBM, and All-to-All transfers during Dispatch and Combine stay exposed on the critical path.</p>
+            <p data-lang="zh">在大规模 MoE 层里，单步耗时往往取决于最慢的那张卡而不是平均算力。三个问题常常叠加在一起：路由倾斜拖慢整层同步；Permute 和 Grouped GEMM 周围的算子切得太碎，反复读写 HBM；Dispatch 和 Combine 阶段的 All-to-All 通信直接露在关键路径上。</p>
 
-            <div class="spec-strip">
-              <div><small><span data-lang="en">Configuration</span><span data-lang="zh">模型配置</span></small><span>384 routed + 1 shared · Top-6</span></div>
-              <div><small><span data-lang="en">Dimensions</span><span data-lang="zh">隐藏层维度</span></small><span>H = 7168 · Inter = 2048</span></div>
-              <div><small><span data-lang="en">Cluster</span><span data-lang="zh">集群环境</span></small><span>8× Ascend 950 (EP8, BF16)</span></div>
-              <div><small><span data-lang="en">Speedup</span><span data-lang="zh">单层加速</span></small><span>2.43× vs. unfused baseline</span></div>
-            </div>
+            <h4><span data-lang="en">Method &amp; Implementation</span><span data-lang="zh">核心方法与实现</span></h4>
+            <ul data-lang="en">
+              <li><strong>Dynamic Expert Load Balancing (EP):</strong> Online routing histograms identify hot experts after gating. Following a MoonEP-style mechanism, temporary replicas are placed on less loaded NPUs with prefetched weights to balance token load; during backward propagation, replica gradients are reduced back to the owning device without modifying routing semantics.</li>
+              <li><strong>Triton Operator Fusion:</strong> Adjacent kernels along <em>Permute → Grouped GEMM (Gate/Up + Activation + Down) → Unpermute</em> are fused using the Triton Ascend backend, with optional BF16/FP8 quantization and dequantization. Intermediate tensors stay in on-chip UB and L1 with Cube/Vector pipelining to reduce GM traffic and kernel launch overhead.</li>
+              <li><strong>Fine-Grained HCCL Overlap:</strong> Dispatch, Combine, and local Expert GEMM are partitioned into pipelined chunks so communication for the next chunk overlaps computation on the current chunk, paired with packet alignment and coalescing/splitting strategies to preserve interconnect utilization.</li>
+            </ul>
+            <ul data-lang="zh">
+              <li><strong>动态专家负载均衡（EP 维度）：</strong>在 Gate 路由后在线统计各专家的 token 分布，参考 MoonEP 机制在低负载 NPU 上为热点专家部署冗余副本并预取权重；反向传播时将副本梯度归约回原设备，不改变原有路由语义。</li>
+              <li><strong>Triton 算子融合与片上复用：</strong>基于 Triton（Ascend 后端）融合 <em>Permute → Grouped GEMM (Gate/Up + 激活 + Down) → Unpermute</em> 连续阶段，支持可选 BF16/FP8 量化与反量化。中间张量驻留 UB/L1，配合 Cube/Vector 流水减少 GM（HBM）访存与启动开销。</li>
+              <li><strong>细粒度 HCCL 通信重叠：</strong>将 Dispatch、Combine 与本地 Expert GEMM 按块切分并流水推进，使下一块通信与当前块计算重叠，同时配合包对齐与合并/切分策略提高互联带宽利用率。</li>
+            </ul>
 
-            <figure class="diagram-box">
+            <figure class="research-fig">
               <svg viewBox="0 0 880 232" role="img" aria-label="MegaMoE execution pipeline diagram">
                 <defs>
                   <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b7a75"/>
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6f7580"/>
                   </marker>
                 </defs>
-
-                <!-- Lane headers -->
-                <text x="16" y="25" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#4f5f5a">
+                <text x="16" y="25" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#4f545c">
                   <tspan data-lang="en">1. Scheduling &amp; HCCL Communication (EP)</tspan>
                   <tspan data-lang="zh">1. 专家调度与 HCCL 跨卡通信（EP 维度）</tspan>
                 </text>
-                <line x1="16" y1="34" x2="864" y2="34" stroke="#e4e8e6"/>
-
-                <text x="16" y="131" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#4f5f5a">
+                <line x1="16" y1="34" x2="864" y2="34" stroke="#e6e7ea"/>
+                <text x="16" y="131" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#4f545c">
                   <tspan data-lang="en">2. On-Chip Fused Compute (UB / L1)</tspan>
                   <tspan data-lang="zh">2. 片上融合计算（UB / L1）</tspan>
                 </text>
-                <line x1="16" y1="140" x2="864" y2="140" stroke="#e4e8e6"/>
+                <line x1="16" y1="140" x2="864" y2="140" stroke="#e6e7ea"/>
 
-                <!-- Lane 1: 5 clean steps -->
-                <rect x="16" y="48" width="146" height="54" rx="10" fill="#eef3fb" stroke="#c5d6f2"/>
-                <text x="89" y="71" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#1d356b">
-                  <tspan data-lang="en">Hot-Expert Detect</tspan><tspan data-lang="zh">热点专家检测</tspan>
-                </text>
-                <text x="89" y="90" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#3a5896">
-                  <tspan data-lang="en">Online token counts</tspan><tspan data-lang="zh">路由后统计负载</tspan>
-                </text>
+                <rect x="16" y="48" width="146" height="54" rx="6" fill="#eef3fb" stroke="#c5d6f2"/>
+                <text x="89" y="71" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#1d356b"><tspan data-lang="en">Hot-Expert Detect</tspan><tspan data-lang="zh">热点专家检测</tspan></text>
+                <text x="89" y="90" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#3a5896"><tspan data-lang="en">Online token counts</tspan><tspan data-lang="zh">路由后统计负载</tspan></text>
 
-                <rect x="184" y="48" width="160" height="54" rx="10" fill="#eef3fb" stroke="#c5d6f2"/>
-                <text x="264" y="71" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#1d356b">
-                  <tspan data-lang="en">Dynamic Replicas</tspan><tspan data-lang="zh">动态副本部署</tspan>
-                </text>
-                <text x="264" y="90" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#3a5896">
-                  <tspan data-lang="en">Prefetch expert weights</tspan><tspan data-lang="zh">预取权重 · 语义不变</tspan>
-                </text>
+                <rect x="184" y="48" width="160" height="54" rx="6" fill="#eef3fb" stroke="#c5d6f2"/>
+                <text x="264" y="71" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#1d356b"><tspan data-lang="en">Dynamic Replicas</tspan><tspan data-lang="zh">动态副本部署</tspan></text>
+                <text x="264" y="90" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#3a5896"><tspan data-lang="en">Prefetch expert weights</tspan><tspan data-lang="zh">预取权重 · 语义不变</tspan></text>
 
-                <rect x="366" y="48" width="150" height="54" rx="10" fill="#f3f4f6" stroke="#d0d4dc"/>
+                <rect x="366" y="48" width="150" height="54" rx="6" fill="#f5f6f8" stroke="#d5d8df"/>
                 <text x="441" y="71" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#18191b">HCCL Dispatch</text>
-                <text x="441" y="90" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#525760">
-                  <tspan data-lang="en">Chunked async send</tspan><tspan data-lang="zh">按块异步分发</tspan>
-                </text>
+                <text x="441" y="90" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#5a5f67"><tspan data-lang="en">Chunked async send</tspan><tspan data-lang="zh">按块异步分发</tspan></text>
 
-                <rect x="538" y="48" width="150" height="54" rx="10" fill="#f3f4f6" stroke="#d0d4dc"/>
+                <rect x="538" y="48" width="150" height="54" rx="6" fill="#f5f6f8" stroke="#d5d8df"/>
                 <text x="613" y="71" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#18191b">HCCL Combine</text>
-                <text x="613" y="90" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#525760">
-                  <tspan data-lang="en">Aligned packet split</tspan><tspan data-lang="zh">包对齐按块回传</tspan>
-                </text>
+                <text x="613" y="90" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#5a5f67"><tspan data-lang="en">Aligned packet split</tspan><tspan data-lang="zh">包对齐按块回传</tspan></text>
 
-                <rect x="710" y="48" width="154" height="54" rx="10" fill="#fafaf8" stroke="#d6d8dd"/>
-                <text x="787" y="71" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#18191b">
-                  <tspan data-lang="en">Grad Reduce</tspan><tspan data-lang="zh">梯度归约</tspan>
-                </text>
-                <text x="787" y="90" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#5c6068">
-                  <tspan data-lang="en">Back to owning NPU</tspan><tspan data-lang="zh">归约回原设备</tspan>
-                </text>
+                <rect x="710" y="48" width="154" height="54" rx="6" fill="#ffffff" stroke="#d5d8df"/>
+                <text x="787" y="71" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#18191b"><tspan data-lang="en">Grad Reduce</tspan><tspan data-lang="zh">梯度归约</tspan></text>
+                <text x="787" y="90" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#5a5f67"><tspan data-lang="en">Back to owning NPU</tspan><tspan data-lang="zh">归约回原设备</tspan></text>
 
-                <!-- Lane 2: Fused compute + overlap note -->
-                <text x="16" y="177" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5" font-weight="600" fill="#4f545c">
-                  <tspan data-lang="en">Pipelined Overlap:</tspan><tspan data-lang="zh">流水线重叠：</tspan>
-                </text>
+                <text x="16" y="177" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5" font-weight="600" fill="#4f545c"><tspan data-lang="en">Pipelined Overlap:</tspan><tspan data-lang="zh">流水线重叠：</tspan></text>
                 <text x="16" y="198" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#274c9b">dispatch(i+1) ‖ compute(i) ‖ combine(i−1)</text>
 
-                <rect x="366" y="154" width="322" height="62" rx="10" fill="#18191b"/>
-                <text x="527" y="179" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="600" fill="#ffffff">
-                  <tspan data-lang="en">Fused Triton Expert Pipeline</tspan><tspan data-lang="zh">Triton 融合专家流水线</tspan>
-                </text>
+                <rect x="366" y="154" width="322" height="62" rx="6" fill="#1e2024"/>
+                <text x="527" y="179" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5" font-weight="600" fill="#ffffff"><tspan data-lang="en">Fused Triton Expert Pipeline</tspan><tspan data-lang="zh">Triton 融合专家流水线</tspan></text>
                 <text x="527" y="200" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" fill="#d5d9e2">Permute → Grouped GEMM (Gate / Up + Act + Down)</text>
 
-                <rect x="710" y="154" width="154" height="62" rx="10" fill="#ffffff" stroke="#d0d4dc"/>
+                <rect x="710" y="154" width="154" height="62" rx="6" fill="#ffffff" stroke="#d5d8df"/>
                 <text x="787" y="180" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#111214">Unpermute</text>
-                <text x="787" y="200" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#5c6068">
-                  <tspan data-lang="en">Cube / Vector overlap</tspan><tspan data-lang="zh">Cube / Vector 流水</tspan>
-                </text>
+                <text x="787" y="200" text-anchor="middle" font-family="-apple-system, PingFang SC, sans-serif" font-size="11.5" fill="#5a5f67"><tspan data-lang="en">Cube / Vector overlap</tspan><tspan data-lang="zh">Cube / Vector 流水</tspan></text>
 
-                <!-- Horizontal arrows -->
-                <line x1="162" y1="75" x2="182" y2="75" stroke="#6f7580" stroke-width="1.4" marker-end="url(#arr)"/>
-                <line x1="344" y1="75" x2="364" y2="75" stroke="#6f7580" stroke-width="1.4" marker-end="url(#arr)"/>
-                <line x1="516" y1="75" x2="536" y2="75" stroke="#6f7580" stroke-width="1.4" marker-end="url(#arr)"/>
-                <line x1="688" y1="75" x2="708" y2="75" stroke="#6f7580" stroke-width="1.4" marker-end="url(#arr)"/>
-                <line x1="688" y1="185" x2="708" y2="185" stroke="#6f7580" stroke-width="1.4" marker-end="url(#arr)"/>
-
-                <!-- Vertical overlap arrows -->
-                <path class="flow-line" d="M 441 102 L 441 152" stroke="#274c9b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
-                <path class="flow-line" d="M 613 152 L 613 104" stroke="#18191b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+                <line x1="162" y1="75" x2="182" y2="75" stroke="#6f7580" stroke-width="1.3" marker-end="url(#arr)"/>
+                <line x1="344" y1="75" x2="364" y2="75" stroke="#6f7580" stroke-width="1.3" marker-end="url(#arr)"/>
+                <line x1="516" y1="75" x2="536" y2="75" stroke="#6f7580" stroke-width="1.3" marker-end="url(#arr)"/>
+                <line x1="688" y1="75" x2="708" y2="75" stroke="#6f7580" stroke-width="1.3" marker-end="url(#arr)"/>
+                <line x1="688" y1="185" x2="708" y2="185" stroke="#6f7580" stroke-width="1.3" marker-end="url(#arr)"/>
+                <path class="flow-line" d="M 441 102 L 441 152" stroke="#274c9b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+                <path class="flow-line" d="M 613 152 L 613 104" stroke="#18191b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
               </svg>
-              <figcaption>
-                <span data-lang="en"><strong>How MegaMoE overlaps work on Ascend 950:</strong> hot experts get replicated and prefetched on the EP dimension; incoming chunks from HCCL Dispatch feed straight into the fused Triton Grouped GEMM inside UB/L1 while the previous chunk is sent back via HCCL Combine.</span>
-                <span data-lang="zh"><strong>MegaMoE 在昇腾 950 上的并行方式：</strong>先在 EP 维度检测热点专家并预取副本权重；随后按块推进——上一块算完走 HCCL Combine 回传的同时，当前块在 UB/L1 里做 Triton 融合矩阵计算，下一块已在通过 HCCL Dispatch 提前搬运。</span>
-              </figcaption>
+              <figcaption><span data-lang="en">Execution pipeline of MegaMoE on Ascend 950: dynamic hot-expert replication precedes chunked HCCL transfers overlapped with fused UB/L1 Triton kernels.</span><span data-lang="zh">昇腾 950 上 MegaMoE 的执行流水线：在 EP 维度部署热点副本并预取权重后，分块 HCCL 通信与驻留 UB/L1 的 Triton 融合算子并行推进。</span></figcaption>
             </figure>
 
-            <div class="tech-grid">
-              <div class="tech-card warm">
-                <h4><span data-lang="en">Dynamic EP Load Balancing</span><span data-lang="zh">动态冗余专家负载均衡（EP）</span></h4>
-                <p data-lang="en">Adopting a MoonEP-style mechanism, hot experts detected online post-routing get temporary replicas placed on lighter NPUs with prefetched weights. During backward, gradients reduce back to the owning device without altering routing semantics.</p>
-                <p data-lang="zh">参考 MoonEP 思路，路由后在线统计 token 分布，在低负载 NPU 上为热点专家部署冗余副本并预取权重；反向传播时梯度归约回原设备，保持训练与路由语义不变。</p>
-              </div>
-              <div class="tech-card">
-                <h4><span data-lang="en">Triton Operator Fusion</span><span data-lang="zh">Triton 算子融合与片上复用</span></h4>
-                <p data-lang="en">Fuses consecutive kernels along <em>Permute → Grouped GEMM (Gate/Up + Act + Down) → Unpermute</em> (optional BF16/FP8 quant/dequant). Keeping intermediates in UB/L1 with Cube/Vector pipelining cuts GM traffic and launch overhead.</p>
-                <p data-lang="zh">用 Triton（Ascend 后端）融合 <em>Permute → Grouped GEMM (Gate/Up + 激活 + Down) → Unpermute</em> 连续阶段（可选 BF16/FP8 量化/反量化），中间结果留片上 UB/L1，配合 Cube/Vector 流水。</p>
-              </div>
-              <div class="tech-card">
-                <h4><span data-lang="en">Chunked HCCL Overlap</span><span data-lang="zh">细粒度 HCCL 通信重叠</span></h4>
-                <p data-lang="en">Breaks monolithic All-to-All barriers into pipelined chunks hidden behind local Expert GEMMs. Packet alignment and coalescing/splitting keep interconnect bandwidth saturated without fragmenting GEMM tiles.</p>
-                <p data-lang="zh">将大块 All-to-All 拆分为流水化小块隐藏在本地 Expert GEMM 后，结合包对齐与合并/切分策略，避免小矩阵块拉低 Cube 利用率的同时吃满互联带宽。</p>
-              </div>
-              <div class="tech-card warm">
-                <h4><span data-lang="en">What Actually Mattered on Traces</span><span data-lang="zh">Trace 调优里的真实经验</span></h4>
-                <p data-lang="en">Chunk count isn’t monotonic: slicing too finely inflates launch overhead and starves Cube tiles. Checking the busiest rank’s gaps between GEMMs revealed far more than cluster-average utilization.</p>
-                <p data-lang="zh">分块数并非越多越好：切得太细会放大启动开销并打碎 Cube tile。相比集群平均利用率，直接看最慢 rank 上相邻 GEMM 之间的空隙更能定位真瓶颈。</p>
-              </div>
-            </div>
-
-            <pre><code># Conceptual per-layer schedule on rank r (EP8)
-counts = router_histogram(topk_ids)                # online skew detection
-replicas = plan_replicas(counts, capacity_budget)  # MoonEP-style placement
+            <pre><code># Per-layer schedule on rank r (EP8)
+counts = router_histogram(topk_ids)
+replicas = plan_replicas(counts, capacity_budget)
 prefetch_weights_async(replicas, stream=copy_s)
 
 for c in range(num_chunks):
-    hccl_dispatch_async(tokens[c], stream=comm_s)  # overlaps compute(c-1)
+    hccl_dispatch_async(tokens[c], stream=comm_s)
     if c > 0:
-        fused_moe_triton_ub(buf[c-1], experts)     # Permute + Gate/Up + Act + Down
+        fused_moe_triton_ub(buf[c-1], experts)
         hccl_combine_async(out[c-1], stream=comm_s)
 fused_moe_triton_ub(buf[-1], experts)
 hccl_combine_async(out[-1], stream=comm_s)
-reduce_replica_grads_if_training(replicas)         # preserve exact semantics</code></pre>
+reduce_replica_grads_if_training(replicas)</code></pre>
 
-            <div class="result-bar">
-              <span><strong>2.43×</strong> — <span data-lang="en">single-layer MoE speedup on 8× Ascend 950 (EP8, BF16, DeepSeek-V4 shape: 384 routed + 1 shared, Top-6, 7168/2048) over the native unfused baseline.</span><span data-lang="zh">8× 昇腾 950（EP8、BF16、DeepSeek-V4 配置：384 路由 + 1 共享、Top-6、7168/2048）单层 MoE 相对原生未融合基线的实测加速比。</span></span>
-            </div>
+            <p class="research-result"><span data-lang="en"><strong>Result:</strong> Achieved a <strong>2.43× single-layer MoE speedup</strong> over the native unfused baseline on 8× Ascend 950 (EP8, BF16) using the DeepSeek-V4 MoE layer configuration (384 routed + 1 shared expert, Top-6, hidden 7168, intermediate 2048).</span><span data-lang="zh"><strong>实验结果：</strong>在 8× 昇腾 950（EP8、BF16）和 DeepSeek-V4 MoE 层配置（384 路由 + 1 共享专家，Top-6，hidden 7168，intermediate 2048）下，单层 MoE 相对原生未融合基线实现 <strong>2.43×</strong> 加速。</span></p>
           </div>
         </details>
 
-        <!-- 02: SPTuner -->
-        <details class="proj" id="spt">
+        <!-- SPTuner -->
+        <details class="research-item" id="spt">
           <summary>
-            <div class="proj-index">02</div>
-            <div class="proj-title">
+            <div>
               <h3>SPTuner</h3>
-              <p><span data-lang="en">Structure-aware AutoTuning of PETSc solver &amp; preconditioner stacks</span><span data-lang="zh">基于矩阵结构与残差趋势的 PETSc 求解器栈自动调优</span></p>
+              <p class="research-summary-desc"><span data-lang="en">Systematic AutoTuning of PETSc solver and preconditioner stacks for time-to-solution.</span><span data-lang="zh">面向求解总时间的 PETSc 稀疏求解器与预条件器自动调优框架。</span></p>
+              <p class="research-stack">PETSc · KSP/PC · Static Pruning · Runtime Prediction</p>
             </div>
-            <span class="proj-badge">46/46 · −86.58%</span>
-            <span class="proj-toggle" aria-hidden="true"></span>
           </summary>
-          <div class="proj-body">
-            <div class="tag-row">
-              <span class="tag">CCF THPC (Accepted)</span>
-              <span class="tag">PETSc</span>
-              <span class="tag">KSP / PC</span>
-              <span class="tag">Residual Modeling</span>
-              <span class="tag">AutoTuning</span>
-            </div>
-            <p data-lang="en">Black-box tuning fails on sparse solver stacks because a single divergent configuration can exhaust the entire time budget before promising candidates ever run. SPTuner narrows the PETSc space using matrix structure, then ranks survivors with short trial solves.</p>
-            <p data-lang="zh">黑盒搜索在稀疏求解器栈上往往失效：单个停滞或发散的配置就会烧光调优预算。SPTuner 先用矩阵结构收缩 PETSc 搜索空间，再通过短时试运行预测残差趋势并动态调度。</p>
-            <div class="tech-grid">
-              <div class="tech-card">
-                <h4><span data-lang="en">Structure-Driven Pruning</span><span data-lang="zh">基于矩阵结构的静态剪枝</span></h4>
-                <p data-lang="en">Symmetry, diagonal dominance, and bandwidth eliminate invalid or dominated combinations of Krylov method (KSP), preconditioner (PC), and left/right preconditioning side before iteration 1.</p>
-                <p data-lang="zh">在迭代开始前，利用对称性、对角占优程度与带宽剔除不合法或劣势的 KSP、PC 与左右预处理方向组合。</p>
-              </div>
-              <div class="tech-card warm">
-                <h4><span data-lang="en">Pause-and-Resume Trial Scheduler</span><span data-lang="zh">短时试运行与可恢复暂停调度</span></h4>
-                <p data-lang="en">Fits a line to the log residual over early iterations to estimate convergence slope. Slow configs are paused — never permanently dropped — and resume if updated rankings shift.</p>
-                <p data-lang="zh">对前期对数残差拟合直线斜率以估计收敛速度；暂时落后的配置暂停而非丢弃，后续预测排名变动时仍可恢复。</p>
-              </div>
-            </div>
-            <figure class="paper-fig">
-              <img src="portfolio_assets/figures/sptuner_fig1.png" alt="SPTuner method overview" onclick="openFigure(this)">
-              <figcaption><span data-lang="en">Structure-driven pruning feeding short trial runs and pause-and-resume scheduling across PETSc stacks. Click to zoom.</span><span data-lang="zh">结合结构剪枝、短时试运行与可恢复暂停调度的完整调优流程。点击放大。</span></figcaption>
+          <div class="research-body">
+            <h4><span data-lang="en">Motivation</span><span data-lang="zh">研究动机</span></h4>
+            <p data-lang="en">Choosing the right Krylov solver, preconditioner, and preconditioning side depends heavily on matrix structure. Black-box tuners often spend their whole time budget on a few slow or divergent configs before even trying better candidates.</p>
+            <p data-lang="zh">不同的稀疏矩阵适合完全不同的 Krylov 求解器、预条件器和预处理方向。通用黑盒调优器往往还没试到好配置，就把时间预算耗在了几个跑不动甚至发散的组合上。</p>
+
+            <h4><span data-lang="en">Method &amp; Implementation</span><span data-lang="zh">核心方法与实现</span></h4>
+            <ul data-lang="en">
+              <li><strong>Structure-Driven Static Pruning:</strong> Matrix features including symmetry, diagonal dominance, and bandwidth prune invalid or dominated combinations of PETSc KSP solvers, PC preconditioners, and preconditioning sides prior to trial execution.</li>
+              <li><strong>Short Trial Runs &amp; Runtime Prediction:</strong> Remaining configurations undergo short trial solves. A linear fit to the early log-residual trajectory estimates convergence rate, allowing the tuner to pause slow candidates early and resume them if subsequent observations alter the ranking.</li>
+            </ul>
+            <ul data-lang="zh">
+              <li><strong>基于矩阵结构的静态剪枝：</strong>在试运行前提取矩阵对称性、对角占优程度和带宽等特征，剔除不合法或明显劣势的 PETSc KSP 求解器、PC 预条件器与预处理方向组合。</li>
+              <li><strong>短时试运行与运行时预测：</strong>对候选配置执行短时试运行，通过对前期对数残差轨迹做线性拟合估计收敛速度，提前暂停缓慢配置，并在后续观测改变排序时支持恢复评估。</li>
+            </ul>
+
+            <figure class="research-fig">
+              <img loading="lazy" src="portfolio_assets/figures/sptuner_fig1.png" alt="SPTuner overview" onclick="openFigure(this)">
+              <figcaption><span data-lang="en">Overview of SPTuner combining structure-driven pruning with short trial runs and pause-and-resume scheduling.</span><span data-lang="zh">SPTuner 整体流程：结合结构剪枝、短时试运行与可恢复暂停调度。</span></figcaption>
             </figure>
-            <div class="result-bar">
-              <span><span data-lang="en">Solved <strong>46 / 46</strong> systems (Optuna: 37 / 46) while cutting total tuning time by <strong>86.58%</strong>.</span><span data-lang="zh">成功求解 <strong>46 / 46</strong> 个系统（Optuna 为 37 / 46），调优总耗时减少 <strong>86.58%</strong>。</span></span>
-            </div>
+
+            <p class="research-result"><span data-lang="en"><strong>Result:</strong> Solved <strong>46/46</strong> linear systems (compared with 37/46 for Optuna) while reducing total tuning time by <strong>86.58%</strong> relative to Optuna.</span><span data-lang="zh"><strong>实验结果：</strong>成功求解 <strong>46/46</strong> 个线性系统（Optuna 为 37/46），相对 Optuna 调优总耗时降低 <strong>86.58%</strong>。</span></p>
           </div>
         </details>
 
-        <!-- 03: SpecGMRES -->
-        <details class="proj" id="spec">
+        <!-- SpecGMRES -->
+        <details class="research-item" id="spec">
           <summary>
-            <div class="proj-index">03</div>
-            <div class="proj-title">
+            <div>
               <h3>SpecGMRES</h3>
-              <p><span data-lang="en">Speculative multi-GPU execution over DP-selected mixed-precision GMRES paths</span><span data-lang="zh">多 GPU 并行投机验证混合精度 GMRES 路径</span></p>
+              <p class="research-summary-desc"><span data-lang="en">Speculative multi-GPU execution over dynamic-programming-selected mixed-precision GMRES schedules.</span><span data-lang="zh">基于动态规划路径筛选的多 GPU 投机混合精度 GMRES 求解方法。</span></p>
+              <p class="research-stack">Multi-GPU · Speculative Execution · Dynamic Programming · Mixed Precision</p>
             </div>
-            <span class="proj-badge">1.188× · 4-GPU</span>
-            <span class="proj-toggle" aria-hidden="true"></span>
           </summary>
-          <div class="proj-body">
-            <div class="tag-row">
-              <span class="tag">Multi-GPU</span>
-              <span class="tag">Dynamic Programming</span>
-              <span class="tag">BF16 / FP32 / FP64</span>
-              <span class="tag">True Residual Gate</span>
-            </div>
-            <p data-lang="en">Lower precision shortens each GMRES iteration, yet can inflate total iterations depending on the matrix spectrum. SpecGMRES avoids serial trial-and-error by speculatively racing top candidate precision schedules across multiple GPUs in parallel.</p>
-            <p data-lang="zh">低精度虽能缩短单次 GMRES 迭代时间，却可能让总迭代次数暴增。SpecGMRES 通过在多卡上并行投机验证候选精度路径，避免串行试错。</p>
-            <div class="tech-grid">
-              <div class="tech-card">
-                <h4><span data-lang="en">Offline DP Schedule Search</span><span data-lang="zh">离线动态规划路径筛选</span></h4>
-                <p data-lang="en">Groups GMRES restart cycles into stages and uses dynamic programming over BF16 / FP32 / FP64 to balance per-iteration cost against expected convergence steps.</p>
-                <p data-lang="zh">将 GMRES 重启动周期划为阶段，通过动态规划在 BF16 / FP32 / FP64 组合中权衡单步开销与收敛步数。</p>
-              </div>
-              <div class="tech-card warm">
-                <h4><span data-lang="en">Verified Online Speculation</span><span data-lang="zh">真实残差门控与在线早停</span></h4>
-                <p data-lang="en">Four GPUs run separate paths simultaneously. Before canceling sibling branches, any candidate solution must pass a direct residual check against the <strong>original unrounded matrix <code>A</code></strong>.</p>
-                <p data-lang="zh">4 张 GPU 并行运行各自路径；任一分支报收敛时，必须代回<strong>原始未舍入矩阵 <code>A</code></strong> 复核真实残差达标，才允许终止其他分支。</p>
-              </div>
-            </div>
-            <figure class="paper-fig">
-              <img src="portfolio_assets/figures/specgmres_fig4.png" alt="SpecGMRES method overview" onclick="openFigure(this)">
-              <figcaption><span data-lang="en">Offline DP filtering paired with 4-GPU online speculative execution and true-residual gating. Click to zoom.</span><span data-lang="zh">离线动态规划筛选与在线 4 卡并行投机执行流程。点击放大。</span></figcaption>
+          <div class="research-body">
+            <h4><span data-lang="en">Motivation</span><span data-lang="zh">研究动机</span></h4>
+            <p data-lang="en">Lower precision makes each GMRES iteration cheaper, but it can also push up the total iteration count or stall convergence altogether. Since the best precision schedule changes from matrix to matrix, trying schedules one by one wastes a lot of time.</p>
+            <p data-lang="zh">在 GMRES 里用低精度确实能让单步更快，但有时候总迭代次数也会跟着涨，甚至直接不收敛。每个矩阵适合的精度路径都不一样，一个一个串行试错非常费时间。</p>
+
+            <h4><span data-lang="en">Method &amp; Implementation</span><span data-lang="zh">核心方法与实现</span></h4>
+            <ul data-lang="en">
+              <li><strong>Offline Dynamic Programming Search:</strong> Groups of GMRES restart cycles are assigned precision choices across BF16, FP32, and FP64. Dynamic programming models both iteration cost and expected convergence behavior to filter a compact set of candidate schedules.</li>
+              <li><strong>Online Multi-GPU Speculation &amp; Verification:</strong> Four GPUs execute distinct candidate schedules in parallel. Before terminating other branches, every candidate solution is verified directly against the original unrounded matrix <code>A</code> to guard against false convergence from rounded residual checks.</li>
+            </ul>
+            <ul data-lang="zh">
+              <li><strong>离线动态规划筛选：</strong>将 GMRES 的多个重启动周期划为阶段，在 BF16、FP32 与 FP64 之间进行组合配置。利用动态规划同时建模单次迭代成本与收敛步数，筛选出少量高潜力的候选精度路径。</li>
+              <li><strong>在线多 GPU 投机执行与复核：</strong>由 4 张 GPU 并行运行不同候选路径。在终止其余分支之前，候选解必须用原始未舍入矩阵 <code>A</code> 重新计算真实残差并复核达标，避免低精度残差导致的假收敛误选。</li>
+            </ul>
+
+            <figure class="research-fig">
+              <img loading="lazy" src="portfolio_assets/figures/specgmres_fig4.png" alt="SpecGMRES overview" onclick="openFigure(this)">
+              <figcaption><span data-lang="en">Offline schedule selection via dynamic programming paired with online 4-GPU speculative execution and true-residual verification.</span><span data-lang="zh">SpecGMRES 的离线动态规划筛选与在线 4 GPU 并行投机执行流程。</span></figcaption>
             </figure>
-            <div class="result-bar">
-              <span><span data-lang="en"><strong>1.188×</strong> geomean speedup in the 15-matrix online eval; <strong>1.45× average</strong> (up to <strong>6.9×</strong>) across 600+ matrices.</span><span data-lang="zh">15 矩阵在线评测几何平均加速 <strong>1.188×</strong>；600+ 矩阵扩展实验平均加速 <strong>1.45×</strong>，最高 <strong>6.9×</strong>。</span></span>
-            </div>
+
+            <p class="research-result"><span data-lang="en"><strong>Result:</strong> In the <strong>15-matrix online evaluation</strong>, SpecGMRES achieved a <strong>1.188×</strong> geometric mean speedup. In a separate <strong>600+ matrix study</strong>, it reported a <strong>1.45× average</strong> speedup and up to <strong>6.9× maximum</strong>.</span><span data-lang="zh"><strong>实验结果：</strong>在 <strong>15 个矩阵的在线实验</strong>中取得 <strong>1.188×</strong> 几何平均加速比；在另一组 <strong>600+ 矩阵实验</strong>中，平均加速比为 <strong>1.45×</strong>，最高达到 <strong>6.9×</strong>。</span></p>
           </div>
         </details>
 
-        <!-- 04: Pyramid-SpMV -->
-        <details class="proj" id="pyramid">
+        <!-- Pyramid-SpMV -->
+        <details class="research-item" id="pyramid">
           <summary>
-            <div class="proj-index">04</div>
-            <div class="proj-title">
+            <div>
               <h3>Pyramid-SpMV</h3>
-              <p><span data-lang="en">Overflow-free FP16 SpMV via row-wise power-of-two scaling &amp; sparse correction</span><span data-lang="zh">按行二次幂缩放与残差修正的防溢出 FP16 SpMV</span></p>
+              <p class="research-summary-desc"><span data-lang="en">Row-wise exponent migration and sparse residual correction for overflow-free FP16 SpMV.</span><span data-lang="zh">结合行级指数迁移与稀疏残差修正的防溢出 FP16 SpMV 算子。</span></p>
+              <p class="research-stack">CUDA · cuSPARSE · Exponent Migration · Residual Correction</p>
             </div>
-            <span class="proj-badge">1.366× · A100</span>
-            <span class="proj-toggle" aria-hidden="true"></span>
           </summary>
-          <div class="proj-body">
-            <div class="tag-row">
-              <span class="tag">CUDA / cuSPARSE</span>
-              <span class="tag">FP16 + FP32 Accum</span>
-              <span class="tag">Power-of-Two Scale</span>
-              <span class="tag">A100 / V100</span>
-            </div>
-            <p data-lang="en">Direct FP16 conversion produced <code>Inf</code> errors on <strong>10 of 60</strong> SuiteSparse matrices because real scientific values easily exceed FP16’s range (~65,504). Pyramid-SpMV keeps FP16 storage bandwidth without sacrificing numerical safety.</p>
-            <p data-lang="zh">直接将 60 个 SuiteSparse 矩阵转为 FP16 时，有 <strong>10 个</strong>出现了 <code>Inf</code> 溢出误差（FP16 上限仅约 65,504）。Pyramid-SpMV 在保住 FP16 带宽收益的同时确保数值安全。</p>
-            <div class="tech-grid">
-              <div class="tech-card">
-                <h4><span data-lang="en">Bit-Exact Row Scaling</span><span data-lang="zh">按行二次幂缩放与 FP32 累加</span></h4>
-                <p data-lang="en">Each row uses a power-of-two scale (pure exponent shift, zero extra mantissa rounding loss). Values live in FP16, products accumulate in FP32, and the row output scales back cleanly.</p>
-                <p data-lang="zh">按行幅值选取二次幂缩放因子（仅移指数位、无额外尾数损失），数据存 FP16、乘积用 FP32 累加，最后对输出恢复尺度。</p>
-              </div>
-              <div class="tech-card warm">
-                <h4><span data-lang="en">Sparse Correction &amp; Fallback</span><span data-lang="zh">稀疏残差修正与回退</span></h4>
-                <p data-lang="en">When a row’s estimated error exceeds threshold, a lightweight sparse correction pass restores precision; rows with extreme intra-row range fall back to FP32 cleanly.</p>
-                <p data-lang="zh">当行误差估计超阈值时补算轻量稀疏残差；跨度极端的异常行直接安全回退至 FP32。</p>
-              </div>
-            </div>
-            <figure class="paper-fig">
-              <img src="portfolio_assets/figures/pyramid_spmv.png" alt="Pyramid-SpMV row scaling and precision selection" onclick="openFigure(this)">
-              <figcaption><span data-lang="en"><strong>Pyramid-SpMV.</strong> 81,920 overflows FP16, scales by ½ to 40,960, accumulates in FP32, and doubles the output back. Click to zoom.</span><span data-lang="zh"><strong>Pyramid-SpMV。</strong>81,920 除以 2 落入 FP16 范围（40,960），FP32 累加后输出乘回 2。点击放大。</span></figcaption>
+          <div class="research-body">
+            <h4><span data-lang="en">Motivation</span><span data-lang="zh">研究动机</span></h4>
+            <p data-lang="en">Storing sparse matrix values in FP16 cuts memory traffic in half, but direct conversion overflows easily on real scientific matrices (10 of the 60 SuiteSparse matrices we tested produced infinite errors).</p>
+            <p data-lang="zh">把稀疏矩阵数值存成 FP16 能省下不少访存带宽，但真实科学计算矩阵动不动就超出 FP16 的表示范围——直接强转的话，我们测的 60 个 SuiteSparse 矩阵里有 10 个直接溢出了无穷大。</p>
+
+            <h4><span data-lang="en">Method &amp; Implementation</span><span data-lang="zh">核心方法与实现</span></h4>
+            <ul data-lang="en">
+              <li><strong>Row-Wise Power-of-Two Scaling (Exponent Migration):</strong> Each row selects a power-of-two scale based on its nonzero range, shifting exponents without introducing extra mantissa rounding loss. Scaled values are stored in FP16, products accumulate in FP32, and the row output is rescaled back afterward.</li>
+              <li><strong>Residual Correction &amp; Selective FP32 Fallback:</strong> When estimated row error exceeds the tolerance, a sparse correction pass restores accuracy on critical entries; rows whose internal dynamic range remains too wide fall back to FP32.</li>
+            </ul>
+            <ul data-lang="zh">
+              <li><strong>按行二次幂缩放（指数迁移）：</strong>依据每行非零元的幅值范围选取二次幂缩放因子，仅迁移指数位而不引入额外尾数舍入误差。缩放后以 FP16 存储，乘积采用 FP32 累加，并在计算结束后对行输出恢复尺度。</li>
+              <li><strong>稀疏残差修正与选择性 FP32 回退：</strong>当某行误差估计超过阈值时，执行稀疏残差修正以恢复关键条目精度；对于行内数值跨度过大的异常行，则直接回退至 FP32。</li>
+            </ul>
+
+            <figure class="research-fig">
+              <img loading="lazy" src="portfolio_assets/figures/pyramid_spmv.png" alt="Pyramid-SpMV row scaling and precision selection" onclick="openFigure(this)">
+              <figcaption><span data-lang="en">Row scaling and precision selection example: 81,920 scales by ½ to 40,960 within FP16 range, accumulates in FP32, and doubles the output back.</span><span data-lang="zh">行级缩放与精度选择示例：81,920 经 ×½ 缩放为 40,960 落入 FP16 范围，经 FP32 累加后将行输出乘回 2。</span></figcaption>
             </figure>
-            <div class="result-bar">
-              <span><span data-lang="en"><strong>60 / 60</strong> matrices passed the default error target (0 overflows). Speedup vs. FP32 cuSPARSE: <strong>1.366× A100</strong>, <strong>1.351× V100</strong>.</span><span data-lang="zh"><strong>60 / 60</strong> 矩阵全部满足误差阈值（0 溢出）。相对 cuSPARSE FP32：<strong>A100 1.366×</strong>，<strong>V100 1.351×</strong>。</span></span>
-            </div>
+
+            <p class="research-result"><span data-lang="en"><strong>Result:</strong> All <strong>60/60</strong> SuiteSparse matrices met the default error target without overflow. Geometric mean speedups over FP32 cuSPARSE were <strong>1.366× on A100</strong> and <strong>1.351× on V100</strong>.</span><span data-lang="zh"><strong>实验结果：</strong><strong>60/60</strong> 个 SuiteSparse 矩阵均满足默认误差阈值且无溢出。相对 FP32 cuSPARSE，几何平均加速比为 <strong>A100 1.366×</strong>、<strong>V100 1.351×</strong>。</span></p>
           </div>
         </details>
       </section>
 
-      <!-- Systems & Engineering Projects -->
+      <!-- 4. Systems Projects (lighter visual weight, only 2 items) -->
       <section id="systems">
         <div class="section-head">
           <h2><span data-lang="en">Systems Projects</span><span data-lang="zh">系统实践</span></h2>
         </div>
-        <div class="systems-grid">
-          <div class="sys-card">
-            <div>
-              <span class="sys-metric">7.1× – 9.4× · PR Accepted</span>
-              <h3><span data-lang="en">Ascend 910B Sparse Linear Algebra</span><span data-lang="zh">昇腾 910B 稀疏线性代数优化</span></h3>
-              <p data-lang="en">UB-tiled SpMV kernel integrated into GMRES and scaled across multiple NPUs, delivering 7.1×–9.4× speedups over original implementations.</p>
-              <p data-lang="zh">基于片上 UB 分块的 SpMV 算子，接入 GMRES 并扩展至多卡，相对原始实现加速 7.1×–9.4×。</p>
-            </div>
-            <div class="sys-foot"><a href="https://gitcode.com/cann/cann-learning-hub" target="_blank" rel="noopener noreferrer">CANN Learning Hub PR ↗</a></div>
+        <div class="sys-list">
+          <div class="sys-item">
+            <h3><span data-lang="en">Sparse Linear Algebra on Ascend 910B</span><span data-lang="zh">昇腾 910B 上的稀疏线性代数优化</span></h3>
+            <p data-lang="en">Implemented Unified Buffer (UB) tiling for sparse matrix–vector multiplication (SpMV), integrated the kernel into GMRES, and extended execution across multiple NPUs, achieving 7.1×–9.4× speedups over the original implementations on tested workloads.</p>
+            <p data-lang="zh">根据片上 Unified Buffer（UB）容量对稀疏矩阵向量乘法（SpMV）进行分块优化，将算子接入 GMRES 并扩展至多卡求解，在测试负载上相对原始实现取得 7.1×–9.4× 加速。</p>
+            <p class="sys-meta"><span data-lang="en">Related pull request accepted by <a href="https://gitcode.com/cann/cann-learning-hub" target="_blank" rel="noopener noreferrer">CANN Learning Hub ↗</a></span><span data-lang="zh">相关 PR 已合入 <a href="https://gitcode.com/cann/cann-learning-hub" target="_blank" rel="noopener noreferrer">CANN Learning Hub ↗</a></span></p>
           </div>
-          <div class="sys-card">
-            <div>
-              <span class="sys-metric">92 APIs · 1,800+ Tests</span>
-              <h3><span data-lang="en">Ascend Thrust Port</span><span data-lang="zh">Ascend Thrust 并行原语迁移</span></h3>
-              <p data-lang="en">Ported CUDA Thrust interfaces and <code>par_nosync.on(stream)</code> policies with automated verification (334 overloads) and the <code>ascbench</code> profiler for Ascend 950.</p>
-              <p data-lang="zh">迁移 CUDA Thrust 核心接口与异步流策略，完成 334 重载自动验证及面向昇腾 950 的 <code>ascbench</code> 剖析工具。</p>
-            </div>
-            <div class="sys-foot">sort · sort_by_key · Ascend 950</div>
-          </div>
-          <div class="sys-card">
-            <div>
-              <span class="sys-metric">~2.17× · National Key R&amp;D</span>
-              <h3><span data-lang="en">Regional Modeling on Sunway</span><span data-lang="zh">新神威高分辨率区域模式</span></h3>
-              <p data-lang="en">Ported key kernels to Sunway many-core processors using arithmetic-to-byte ratios to guide selective mixed precision while meeting accuracy requirements.</p>
-              <p data-lang="zh">将区域模式关键核函数迁移至新神威众核，按算术强度引导混合精度，在满足精度下实现约 2.17× 加速。</p>
-            </div>
-            <div class="sys-foot"><span data-lang="en">Since Dec 2023</span><span data-lang="zh">2023 年 12 月起</span></div>
+          <div class="sys-item">
+            <h3><span data-lang="en">High-Resolution Regional Modeling on Sunway</span><span data-lang="zh">新神威上的高分辨率区域模式优化</span></h3>
+            <p data-lang="en">Ported core computational kernels of a high-resolution regional model to Sunway many-core processors. Used arithmetic-to-byte ratios to guide selective mixed precision while preserving sensitive paths in higher precision, achieving approximately 2.17× speedup within accuracy requirements.</p>
+            <p data-lang="zh">将高分辨率区域模式的关键计算核函数迁移至新神威众核处理器，结合运算量与数据搬移量比值选择可降精度区域，敏感路径保持高精度，在满足精度要求下实现约 2.17× 加速。</p>
+            <p class="sys-meta"><span data-lang="en">National Key R&amp;D Program of China · Since December 2023</span><span data-lang="zh">国家重点研发计划子课题 · 2023 年 12 月起</span></p>
           </div>
         </div>
       </section>
 
-      <!-- Publication -->
-      <section id="publication">
+      <!-- 5. Education -->
+      <section id="education">
         <div class="section-head">
-          <h2><span data-lang="en">Publication</span><span data-lang="zh">论文</span></h2>
+          <h2><span data-lang="en">Education</span><span data-lang="zh">教育背景</span></h2>
         </div>
-        <div class="pub-card">
-          <div>
-            <div class="pub-venue">CCF Transactions on High Performance Computing · <span data-lang="en">Accepted December 2026</span><span data-lang="zh">2026 年 12 月录用</span></div>
-            <h3>SPTuner: Systematic AutoTuning of Sparse Solver Stacks for Time-to-Solution</h3>
-            <p class="pub-authors"><strong>Yixue Yang</strong>, Bingjie Liu, Jianhua Gao, Yizhuo Wang, Weixing Ji</p>
-            <p class="pub-desc" data-lang="en">Matrix-structure pruning and pause-and-resume trial scheduling solve 46/46 systems while cutting PETSc tuning time by 86.58% vs. Optuna.</p>
-            <p class="pub-desc" data-lang="zh">结合矩阵结构剪枝与可恢复暂停试运行调度，在 PETSc 求解器栈上实现 46/46 全求解并减少 86.58% 调优耗时。</p>
+        <div class="edu-list">
+          <div class="edu-row">
+            <span class="edu-date">2025 – 2028</span>
+            <div>
+              <p class="edu-school"><span data-lang="en">Beijing Normal University</span><span data-lang="zh">北京师范大学</span></p>
+              <p class="edu-degree"><span data-lang="en">M.S. in Intelligent Science and Technology, School of Artificial Intelligence (expected)</span><span data-lang="zh">人工智能学院，智能科学与技术，硕士在读（预计 2028 年毕业）</span></p>
+            </div>
           </div>
-          <div class="pub-actions">
-            <a class="btn" href="#spt" onclick="document.getElementById('spt').open=true;"><span data-lang="en">Read Summary</span><span data-lang="zh">查看详解</span></a>
+          <div class="edu-row">
+            <span class="edu-date">2021 – 2025</span>
+            <div>
+              <p class="edu-school"><span data-lang="en">Qinghai University</span><span data-lang="zh">青海大学</span></p>
+              <p class="edu-degree"><span data-lang="en">B.S. in Computer Science and Technology · GPA 4.14/5</span><span data-lang="zh">计算机科学与技术，学士 · GPA 4.14/5</span></p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Education & Honors -->
-      <section id="background">
+      <!-- 6. Honors & Awards -->
+      <section id="honors">
         <div class="section-head">
-          <h2><span data-lang="en">Education &amp; Honors</span><span data-lang="zh">教育背景与荣誉</span></h2>
+          <h2><span data-lang="en">Honors &amp; Awards</span><span data-lang="zh">获奖经历</span></h2>
         </div>
-        <div class="edu-grid">
-          <div class="edu-card">
-            <small>2025 – 2028 (<span data-lang="en">expected</span><span data-lang="zh">预计</span>)</small>
-            <h3><span data-lang="en">Beijing Normal University</span><span data-lang="zh">北京师范大学</span></h3>
-            <p><span data-lang="en">M.S. in Intelligent Science and Technology · School of AI</span><span data-lang="zh">人工智能学院 · 智能科学与技术 硕士在读</span></p>
-          </div>
-          <div class="edu-card">
-            <small>2021 – 2025 · GPA 4.14 / 5</small>
-            <h3><span data-lang="en">Qinghai University</span><span data-lang="zh">青海大学</span></h3>
-            <p><span data-lang="en">B.S. in Computer Science and Technology · Outstanding Graduate</span><span data-lang="zh">计算机科学与技术 学士 · 优秀毕业生 / 优秀毕业论文</span></p>
-          </div>
-        </div>
-        <ul class="awards">
-          <li><span class="yr">2025</span><span><span data-lang="en">China Collegiate Computing Systems Competition (Intelligent Computing / XianDao Cup) — <strong>National Third Prize</strong></span><span data-lang="zh">全国大学生计算机系统能力大赛智能计算创新设计赛（先导杯）— <strong>全国三等奖</strong></span></span></li>
+        <ul class="awards-list">
+          <li><span class="yr">2025</span><span><span data-lang="en">China Collegiate Computing Systems Competition (Intelligent Computing Innovation / XianDao Cup) — National Third Prize</span><span data-lang="zh">全国大学生计算机系统能力大赛智能计算创新设计赛（先导杯）— 全国三等奖</span></span></li>
           <li><span class="yr">2024</span><span><span data-lang="en">ASC Student Supercomputer Challenge — <strong>Global First Prize</strong></span><span data-lang="zh">ASC 世界大学生超级计算机竞赛 — <strong>全球一等奖</strong></span></span></li>
-          <li><span class="yr">2024</span><span><span data-lang="en">MCC Ocean Computing Challenge — <strong>National Second Prize</strong></span><span data-lang="zh">MCC 海洋计算挑战赛 — <strong>全国二等奖</strong></span></span></li>
-          <li><span class="yr">2024</span><span><span data-lang="en">4th Linear Solver Algorithm &amp; Performance Optimization Competition — <strong>National Third Prize</strong></span><span data-lang="zh">第四届线性解法器算法与性能优化竞赛 — <strong>全国三等奖</strong></span></span></li>
-          <li><span class="yr">2024</span><span><span data-lang="en">14th Challenge Cup Entrepreneurship Competition — <strong>Silver Award</strong></span><span data-lang="zh">第十四届“挑战杯”大学生创业计划竞赛 — <strong>银奖</strong></span></span></li>
+          <li><span class="yr">2024</span><span><span data-lang="en">MCC Ocean Computing Challenge — National Second Prize</span><span data-lang="zh">MCC 海洋计算挑战赛 — 全国二等奖</span></span></li>
+          <li><span class="yr">2024</span><span><span data-lang="en">4th Linear Solver Algorithm and Performance Optimization Competition — National Third Prize</span><span data-lang="zh">第四届线性解法器算法与性能优化竞赛 — 全国三等奖</span></span></li>
+          <li><span class="yr">2024</span><span><span data-lang="en">14th Challenge Cup Entrepreneurship Competition — Silver Award</span><span data-lang="zh">第十四届“挑战杯”大学生创业计划竞赛 — 银奖</span></span></li>
           <li><span class="yr">2023</span><span><span data-lang="en">ICPC China Silk Road National Invitational Programming Contest — <strong>Gold Medal</strong></span><span data-lang="zh">ICPC 中国丝绸之路全国邀请赛 — <strong>金奖</strong></span></span></li>
-          <li><span class="yr">2023</span><span><span data-lang="en">Chinese Collegiate Computing Competition (Computer Design) — <strong>National Third Prize</strong></span><span data-lang="zh">中国大学生计算机设计大赛 — <strong>全国三等奖</strong></span></span></li>
-          <li><span class="yr">2022–2025</span><span><span data-lang="en">Outstanding Student (×3) · Scholarship (×2) · 7th Scholarship Honoring Modern Chinese Scientists</span><span data-lang="zh">三好学生（3 次） · 优秀学生奖学金（2 次） · 第七届感恩中国近现代科学家奖学金</span></span></li>
+          <li><span class="yr">2023</span><span><span data-lang="en">Chinese Collegiate Computing Competition (Computer Design) — National Third Prize</span><span data-lang="zh">中国大学生计算机设计大赛 — 全国三等奖</span></span></li>
+          <li><span class="yr">2022–2025</span><span><span data-lang="en">Outstanding Student (three times) · Outstanding Student Scholarship (twice)</span><span data-lang="zh">三好学生（3 次）· 优秀学生奖学金（2 次）</span></span></li>
+          <li><span class="yr">2022–2025</span><span><span data-lang="en">Outstanding Undergraduate Thesis · Outstanding Graduate</span><span data-lang="zh">优秀毕业论文 · 优秀毕业生</span></span></li>
+          <li><span class="yr">2022–2025</span><span><span data-lang="en">7th Scholarship Honoring Modern Chinese Scientists</span><span data-lang="zh">第七届感恩中国近现代科学家奖学金</span></span></li>
         </ul>
       </section>
 
-      <!-- Beyond Research Teaser -->
-      <section>
+      <!-- 7. Life Preview (single featured photo) -->
+      <section id="life-preview">
         <div class="section-head">
           <h2><span data-lang="en">Life</span><span data-lang="zh">科研之外</span></h2>
-          <small><a href="#photos"><span data-lang="en">View gallery →</span><span data-lang="zh">查看相册 →</span></a></small>
         </div>
-        <div class="life-teaser">
+        <div class="life-preview">
           <div>
-            <p data-lang="en" style="margin-top:0;">I’m on the badminton court every week, love hiking whenever I get a weekend, and travel solo with a camera.</p>
-            <p data-lang="zh" style="margin-top:0;">每周都会去打羽毛球，有空就喜欢徒步和一个人背着相机出门晃荡。</p>
-            <div class="hobby-pills">
-              <span><span data-lang="en">Badminton</span><span data-lang="zh">羽毛球</span></span>
-              <span><span data-lang="en">Hiking</span><span data-lang="zh">徒步</span></span>
-              <span><span data-lang="en">Solo Travel</span><span data-lang="zh">独自旅行</span></span>
-              <span><span data-lang="en">Photography</span><span data-lang="zh">摄影</span></span>
-            </div>
-            <a class="btn" href="#photos"><span data-lang="en">Open Photo Journal →</span><span data-lang="zh">打开照片日记 →</span></a>
+            <p data-lang="en">I love badminton, enjoy hiking and solo travel with a camera when I have time, appreciate good food, and try to stay curious.</p>
+            <p data-lang="zh">热爱打羽毛球，有空就喜欢徒步和一个人背着相机出门晃荡，热爱美食，保持好奇心。</p>
+            <a href="#photos"><span data-lang="en">View photography →</span><span data-lang="zh">进入完整相册 →</span></a>
           </div>
-          <div class="life-collage">
-            <a class="main-shot" href="#photos" aria-label="Mt. Fuji across a calm winter lake"><img src="portfolio_assets/travel/japan/IMG_5160.jpg" alt="Mt. Fuji across a calm winter lake" style="object-position:center 46%;"></a>
-            <a href="#photos" aria-label="New Year cards drawn for strangers in Jeju"><img src="portfolio_assets/travel/jeju/IMG_1156.jpg" alt="Hand-drawn 2026 New Year cards in Jeju" style="object-position:center 40%;"></a>
-            <a href="#photos" aria-label="Harbor pup on a red boat deck"><img src="portfolio_assets/travel/hk-macau/DSC_0183.jpg" alt="Fluffy golden dog on a red harbor boat" style="object-position:center 48%;"></a>
-          </div>
+          <a class="preview-img" href="#photos" aria-label="View photography gallery">
+            <img loading="lazy" src="portfolio_assets/travel/japan/IMG_5160.jpg" alt="Mt. Fuji across a calm winter lake">
+          </a>
         </div>
       </section>
     </main>
 
-    <!-- ==================== WRITING PAGE ==================== -->
+    <!-- ==================== WRITING ==================== -->
     <main id="blog" class="page" hidden>
-      <div class="writing-head">
-        <h1><span data-lang="en">Writing</span><span data-lang="zh">笔记</span></h1>
-        <button type="button" class="author-btn" onclick="openAuthorPanel()"><span data-lang="en">✎ Author</span><span data-lang="zh">✎ 写笔记</span></button>
-      </div>
-      <p class="page-intro" data-lang="en">Notes from tuning MoE layers on Ascend 950 and debugging mixed-precision sparse solvers — focused on what actually happens on hardware traces rather than toy models.</p>
-      <p class="page-intro" data-lang="zh">记录我在昇腾 950 上调 MoE 层、在 GPU 上踩混合精度稀疏求解器坑时的真实判断——少一点理想公式，多一点硬件 trace 上的取舍。</p>
-
-      <!-- Author-only local composer -->
-      <div class="author-panel" id="author-panel" hidden>
-        <h3><span data-lang="en">New Note (Author Mode)</span><span data-lang="zh">新增笔记（作者模式）</span></h3>
-        <p class="hint"><span data-lang="en">Only you should keep the passphrase. For real multi-user publishing on GitHub Pages, pair this site with GitHub Discussions / Giscus. Drafts saved here stay in your browser and can be exported to HTML.</span><span data-lang="zh">当前是纯静态网页：口令仅用于前端本地入口（默认 <code>maeve</code>，可自行在代码里修改）。保存后会写入本地浏览器并立即显示，也可以一键导出新版 HTML；正式上线推荐接入 GitHub Discussions（Giscus）实现真正的权限与全网评论。</span></p>
-        <input id="note-topic" type="text" placeholder="分类 / Topic (e.g. Ascend MoE)">
-        <input id="note-title" type="text" placeholder="标题 / Title">
-        <input id="note-summary" type="text" placeholder="一句话简介 / Short summary">
-        <textarea id="note-content" rows="6" placeholder="正文（支持换行分段）/ Content"></textarea>
-        <div class="author-panel-actions">
-          <button type="button" class="btn btn-primary" onclick="publishLocalNote()"><span data-lang="en">Publish Locally</span><span data-lang="zh">发布到本地</span></button>
-          <button type="button" class="btn" onclick="exportHtml()"><span data-lang="en">Export HTML</span><span data-lang="zh">导出新版 HTML</span></button>
-          <button type="button" class="btn" onclick="document.getElementById('author-panel').hidden=true;"><span data-lang="en">Cancel</span><span data-lang="zh">收起</span></button>
-        </div>
+      <div class="page-head">
+        <h1><span data-lang="en">Writing</span><span data-lang="zh">技术笔记</span></h1>
+        <p><span data-lang="en">Notes on AI systems, operator optimization, and mixed-precision numerical methods.</span><span data-lang="zh">关于 AI 系统、算子优化与混合精度数值计算的笔记。</span></p>
       </div>
 
-      <div id="custom-notes"></div>
-
-      <details class="note-card" open>
-        <summary>
-          <div class="note-meta">01 / ASCEND MOE</div>
-          <div>
-            <h3><span data-lang="en">Why finer All-to-All chunking eventually hurts MoE latency</span><span data-lang="zh">为什么 MoE 层的 All-to-All 分块不是越细越好</span></h3>
-            <p><span data-lang="en">Overlap boundaries, GEMM tile collapse, packet alignment, and reading the busiest rank’s trace.</span><span data-lang="zh">重叠边界、GEMM tile 利用率塌陷、包对齐，以及最慢 rank 的 trace 怎么看。</span></p>
-          </div>
-          <span class="proj-toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="note-body">
-          <div data-lang="en">
-            <p>Chunked MoE overlap sounds deceptively simple on paper: split Dispatch, Grouped GEMM, and Combine into <code>n</code> slices, run slice <code>i+1</code> on the network while slice <code>i</code> computes, and watch communication disappear behind compute. On 8× Ascend 950 (EP8, DeepSeek-V4 shape: 384 routed + 1 shared expert, Top-6), cranking <code>n</code> up quickly hits a wall where wall-clock time actually climbs back up.</p>
-            <h4>Three things that break the ideal pipeline</h4>
-            <ul>
-              <li><strong>Per-chunk launch &amp; handshake tax:</strong> Every additional slice pays host/device dispatch overhead and HCCL setup latency. Once chunk transfer shrinks near that fixed floor, slicing buys zero extra overlap — it only adds bubbles.</li>
-              <li><strong>Grouped GEMM tile collapse:</strong> Smaller chunks mean smaller per-expert <code>M</code> dimensions that under-fill Cube matrix tiles. A 15% drop in GEMM efficiency wipes out microseconds saved on the wire.</li>
-              <li><strong>Skew &amp; packet alignment amplify at the tail:</strong> If a hot expert concentrates tokens on rank <em>k</em>, equal slicing never yields equal compute time. Every other rank still stalls at the Combine barrier waiting for the slowest rank.</li>
-            </ul>
-            <h4>My trace-reading checklist</h4>
-            <ol>
-              <li>Find the <strong>longest single rank</strong> and compare its routed token count against the cluster median to separate skew from kernel inefficiency.</li>
-              <li>Zoom into the <strong>gaps between consecutive GEMMs</strong>. Wide gap + spanning HCCL bar → try more chunking or inspect stream dependencies. Tiny gap + stretched GEMM → you sliced too finely.</li>
-              <li>Check <strong>GM (HBM) round-trips first</strong>. Fusing Permute/Quant/Act/Unpermute into UB/L1 removes hard memory bottlenecks no communication schedule can hide.</li>
-            </ol>
-            <pre><code># Order of operations before sweeping chunk_size
+      <div class="writing-list">
+        <!-- Article 1 (collapsed by default, shareable via #writing/moe-chunking) -->
+        <details class="article-item" id="writing-moe-chunking" data-slug="writing/moe-chunking">
+          <summary>
+            <div>
+              <h3><span data-lang="en">Trade-offs in Chunked All-to-All Overlap for MoE Layers</span><span data-lang="zh">MoE 层 All-to-All 分块通信重叠的收益与边界</span></h3>
+              <p><span data-lang="en">How launch overhead, Grouped GEMM tile utilization, and routing skew limit fine-grained chunking on Ascend 950.</span><span data-lang="zh">从启动开销、Grouped GEMM tile 利用率和路由倾斜三个角度分析昇腾 950 上的分块重叠边界。</span></p>
+            </div>
+          </summary>
+          <div class="article-body">
+            <div data-lang="en">
+              <p>Splitting Dispatch, Grouped GEMM, and Combine into <code>n</code> chunks allows communication for chunk <code>i+1</code> to overlap with computation on chunk <code>i</code>. In practice on 8× Ascend 950 (EP8, DeepSeek-V4 shape: 384 routed + 1 shared expert, Top-6), increasing <code>n</code> does not monotonically reduce latency.</p>
+              <h4>Factors that limit fine-grained chunking</h4>
+              <ul>
+                <li><strong>Per-chunk launch and synchronization overhead:</strong> Each additional chunk introduces scheduling and HCCL setup latency. Once payload transfer time approaches this floor, further splitting adds idle bubbles instead of useful overlap.</li>
+                <li><strong>Grouped GEMM tile efficiency:</strong> Smaller chunks decrease the effective <code>M</code> dimension per expert, which under-fills matrix compute tiles on the Cube units. The resulting slowdown inside GEMM can outweigh saved communication time.</li>
+                <li><strong>Routing skew at the tail:</strong> When hot experts concentrate tokens on a single rank, equal token slicing does not yield equal compute time. Remaining ranks still stall at the Combine barrier waiting for the slowest rank.</li>
+              </ul>
+              <h4>Trace inspection order</h4>
+              <ol>
+                <li>Locate the slowest rank across the layer and compare its token count against the median to distinguish load imbalance from kernel inefficiency.</li>
+                <li>Inspect gaps between consecutive GEMMs. Wide gaps overlapped by HCCL transfers indicate room for additional chunking or stream adjustments; narrow gaps paired with slower GEMMs indicate over-splitting.</li>
+                <li>Reduce HBM round-trips first by fusing Permute, quantization, activation, and Unpermute into UB/L1 before tuning communication chunk sizes.</li>
+              </ol>
+              <pre><code># Diagnostic order before sweeping chunk_size
 1. skew_ratio = max_tokens_per_rank / median_tokens_per_rank
-   -> Fix EP skew (dynamic replica) BEFORE over-slicing comm.
-2. Align packet sizes to HCCL granularity (coalesce tiny tails).
-3. Sweep n ∈ {2, 3, 4, 6, 8}; stop the moment GEMM time grows
-   faster than initial Dispatch latency drops.</code></pre>
-            <p>Fixing skew first, removing GM round-trips via Triton fusion, and picking a moderate chunk count that respects Cube tiles is what got MegaMoE to <strong>2.43×</strong> on a single layer.</p>
-          </div>
-          <div data-lang="zh">
-            <p>分块重叠听起来很美：把 Dispatch、Grouped GEMM 和 Combine 切成 <code>n</code> 份，让第 <code>i+1</code> 块在网上传的同时算第 <code>i</code> 块，通信似乎就能消失。但在 8× 昇腾 950（EP8、DeepSeek-V4 配置：384 路由 + 1 共享、Top-6）上实测，<code>n</code> 稍微拉大一点，总耗时很快就会不降反升。</p>
-            <h4>现实流水线崩在三个地方</h4>
-            <ul>
-              <li><strong>固定启动与握手开销：</strong>每多切一块都要付一次调度启动和 HCCL 同步底噪。单块传输时间贴近底噪后，继续切分只会塞入气泡。</li>
-              <li><strong>Grouped GEMM tile 塌陷：</strong>块切太小会让单个专家分到的 <code>M</code> 维度变碎，吃不满 Cube 矩阵计算块。GEMM 效率掉 15%，通信省下的微秒全吐回去了。</li>
-              <li><strong>热点拖尾被放大：</strong>热点专家把 token 集中到某张卡上时，按 token 等分并不等于各卡计算等长，其余 7 张卡还是要在 Combine 屏障前干等最慢那张卡。</li>
-            </ul>
-            <h4>看真实 trace 的排查顺序</h4>
-            <ol>
-              <li>先找耗时<strong>最长的单个 rank</strong>，对比它和集群中位数的 token 数，先分清「倾斜」还是「算子慢」。</li>
-              <li>放大看<strong>相邻 GEMM 之间的空隙</strong>：空隙宽且 HCCL 条横在中间 → 可继续切块或查流依赖；空隙已窄但单个 GEMM 变慢 → 切过头了。</li>
-              <li>先砍 <strong>GM（HBM）往返</strong>：把 Permute / 量化 / 激活 / Unpermute 融进 UB/L1，访存瓶颈靠调度是藏不住的。</li>
-            </ol>
-            <pre><code># 调 chunk_size 之前的排查顺序
+   -> Address EP load imbalance before fine-grained slicing.
+2. Align packet sizes to HCCL transfer granularity and coalesce small tails.
+3. Evaluate moderate chunk counts n ∈ {2, 3, 4, 6, 8} and monitor GEMM duration.</code></pre>
+            </div>
+            <div data-lang="zh">
+              <p>将 Dispatch、Grouped GEMM 和 Combine 划分为 <code>n</code> 块后，第 <code>i+1</code> 块的通信可以与第 <code>i</code> 块的计算重叠。但在 8× 昇腾 950（EP8、DeepSeek-V4 配置：384 路由 + 1 共享专家，Top-6）上，增大分块数 <code>n</code> 并不会让单层耗时单调下降。</p>
+              <h4>限制细粒度分块的主要因素</h4>
+              <ul>
+                <li><strong>启动与同步开销：</strong>每增加一块都会引入额外的调度启动和 HCCL 建链/同步开销。当单块传输时间接近这一固定底噪后，继续切分只会增加气泡。</li>
+                <li><strong>Grouped GEMM 的 tile 利用率：</strong>块切小后每个专家分到的 <code>M</code> 维度变碎，难以填满 Cube 计算块，GEMM 效率下降可能抵消通信端节省的时间。</li>
+                <li><strong>热点专家导致的尾延迟：</strong>当热点专家把大量 token 路由到少数设备时，按 token 等分并不代表各卡计算时间相等，其余设备仍需在 Combine 屏障处等待最慢的 rank。</li>
+              </ul>
+              <h4>时间线排查顺序</h4>
+              <ol>
+                <li>先定位这一层耗时最长的 rank，对比其 token 数与集群中位数，区分负载倾斜与算子本身偏慢。</li>
+                <li>检查相邻 GEMM 之间的空隙：若空隙较宽且被 HCCL 传输覆盖，可继续尝试分块或检查流依赖；若空隙已窄但单个 GEMM 明显变慢，说明分块过细。</li>
+                <li>优先通过算子融合减少 GM（HBM）往返流量（将 Permute、量化、激活与 Unpermute 融至 UB/L1），再调节通信分块粒度。</li>
+              </ol>
+              <pre><code># 调整 chunk_size 前的排查顺序
 1. skew_ratio = max_tokens_per_rank / median_tokens_per_rank
-   -> 倾斜严重时先做动态副本均衡，再谈细粒度切块。
-2. 对齐 HCCL 包粒度，合并尾部零碎小包。
-3. 只扫少量候选 n ∈ {2, 3, 4, 6, 8}；一旦 GEMM 变慢速度
-   超过 Dispatch 首块等待下降速度，立刻停下。</code></pre>
-            <p>先压平最慢 rank、再融掉片外读写、最后选不破坏 Cube tile 的适中分块数——这三步合起来才拿到了 MegaMoE 单层 <strong>2.43×</strong> 的实测加速。</p>
+   -> 若负载倾斜明显，先做动态副本均衡。
+2. 对齐 HCCL 包粒度，合并尾部小包。
+3. 仅评估适中候选 n ∈ {2, 3, 4, 6, 8}，同步监测单个 GEMM 耗时。</code></pre>
+            </div>
           </div>
-          <div class="comments-box" data-thread="moe-chunking"></div>
-        </div>
-      </details>
+        </details>
 
-      <details class="note-card">
-        <summary>
-          <div class="note-meta">02 / MIXED PRECISION</div>
-          <div>
-            <h3><span data-lang="en">The quiet failure mode in mixed-precision GMRES: trusting the wrong residual</span><span data-lang="zh">混合精度迭代求解里最危险的不是慢，而是「假收敛」</span></h3>
-            <p><span data-lang="en">Input rounding vs. Krylov orthogonality drift, and the true-residual gate in SpecGMRES &amp; Pyramid-SpMV.</span><span data-lang="zh">输入舍入与正交性漂移的区别，以及我们在 SpecGMRES 与 Pyramid-SpMV 里的防线。</span></p>
-          </div>
-          <span class="proj-toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="note-body">
-          <div data-lang="en">
-            <p>Slow convergence shows up loudly in the iteration log. What quietly ruins mixed-precision runs is <strong>false convergence</strong>: the solver exits early with a tiny reported residual, while the actual error against the original system <code>Ax = b</code> is still orders of magnitude too large.</p>
-            <table class="note-table">
-              <thead><tr><th>Failure mode</th><th>Root cause</th><th>Guardrail</th></tr></thead>
-              <tbody>
-                <tr>
-                  <td><strong>Input / operator rounding</strong></td>
-                  <td>FP16 loses perturbations smaller than <code>2⁻¹¹</code> near 1 and overflows past ~65,504 to <code>Inf</code>. Even an FP64 residual check reports <code>0</code> if it reuses the rounded matrix.</td>
-                  <td>Row-wise power-of-two scaling (<code>Pyramid-SpMV</code>) + final check on unrounded <code>A</code>.</td>
-                </tr>
-                <tr>
-                  <td><strong>Krylov orthogonality drift</strong></td>
-                  <td>Low-precision inner products in Arnoldi break basis orthogonality, letting Hessenberg residual estimates diverge from true <code>‖b − Ax‖</code>.</td>
-                  <td>Direct FP64 residual checks at restart boundaries + precision promotion in <code>SpecGMRES</code>.</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>In <code>SpecGMRES</code>, four GPUs race different BF16/FP32/FP64 schedules simultaneously. If early termination trusted a branch’s internal residual, the cheapest (least accurate) branch would consistently finish first and kill accurate siblings. So we enforce one strict rule: <strong>no branch declares victory on its own operator</strong>.</p>
-            <pre><code># Safe termination gate in speculative mixed-precision GMRES
-def check_candidate(x_cand, A_orig, b_orig, tol):
-    # NEVER reuse low-precision A_fp16 / A_bf16 here
+        <!-- Article 2 (collapsed by default, shareable via #writing/gmres-false-convergence) -->
+        <details class="article-item" id="writing-gmres-false-convergence" data-slug="writing/gmres-false-convergence">
+          <summary>
+            <div>
+              <h3><span data-lang="en">False Convergence in Mixed-Precision GMRES</span><span data-lang="zh">混合精度 GMRES 中的假收敛问题</span></h3>
+              <p><span data-lang="en">Distinguishing input rounding from Arnoldi orthogonality drift, and why speculative solvers must verify residuals on the original operator.</span><span data-lang="zh">区分输入舍入误差与 Arnoldi 正交性漂移，以及投机求解器为何必须用原始矩阵复核残差。</span></p>
+            </div>
+          </summary>
+          <div class="article-body">
+            <div data-lang="en">
+              <p>In mixed-precision iterative solvers, false convergence occurs when the solver reports a small internal residual and terminates early while the true residual of the original system <code>Ax = b</code> remains far above tolerance.</p>
+              <div class="table-wrap">
+                <table class="note-table">
+                  <thead><tr><th>Failure mode</th><th>Cause</th><th>Mitigation</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Input rounding / overflow</strong></td>
+                      <td>In FP16, perturbations smaller than <code>2⁻¹¹</code> near 1 round away, and magnitudes beyond ~65,504 overflow to <code>Inf</code>. Reusing the rounded operator during residual checks yields a zero residual even in FP64.</td>
+                      <td>Row-wise power-of-two scaling (<code>Pyramid-SpMV</code>) and verification against unrounded <code>A</code>.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Orthogonality drift</strong></td>
+                      <td>Low-precision inner products in Arnoldi degrade basis orthogonality, causing the Hessenberg recurrence estimate to diverge from <code>‖b − Ax‖</code>.</td>
+                      <td>Direct FP64 residual evaluation at restart boundaries and precision promotion in <code>SpecGMRES</code>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>When running multiple precision schedules speculatively across GPUs, trusting internal residuals causes the least accurate branch to terminate first and cancel accurate sibling branches. Every candidate solution should therefore be checked against the original unrounded operator before stopping the remaining workers.</p>
+              <pre><code>def check_candidate(x_cand, A_orig, b_orig, tol):
+    # Always evaluate with the original unrounded matrix A_orig
     r_true = b_orig - spmv_fp64(A_orig, x_cand)
     return norm2(r_true) / norm2(b_orig) &lt;= tol</code></pre>
-          </div>
-          <div data-lang="zh">
-            <p>收敛慢其实还好，日志一眼就能看见。做混合精度线性求解最容易白跑几天的，是<strong>假收敛</strong>：求解器自信满满地报出一个极小残差提前退出，代回原方程 <code>Ax = b</code> 一算，误差还差好几个数量级。</p>
-            <table class="note-table">
-              <thead><tr><th>失效类型</th><th>根因</th><th>工程防线</th></tr></thead>
-              <tbody>
-                <tr>
-                  <td><strong>输入/算子舍入</strong></td>
-                  <td>FP16 在 1 附近会抹掉小于 <code>2⁻¹¹</code> 的扰动，超过 ~65,504 则直接溢出成 <code>Inf</code>；只要复核残差复用的是舍入后的矩阵，FP64 算出来也是 <code>0</code>。</td>
-                  <td>按行二次幂缩放（<code>Pyramid-SpMV</code>）+ 用未舍入原矩阵 <code>A</code> 最终复核。</td>
-                </tr>
-                <tr>
-                  <td><strong>Krylov 正交性漂移</strong></td>
-                  <td>Arnoldi 里的低精度内积会破坏基向量正交性，使 Hessenberg 递推残差与真实残差 <code>‖b − Ax‖</code> 逐步脱钩。</td>
-                  <td>重启动时切回 FP64 直接重算真实残差 + <code>SpecGMRES</code> 路径升精度。</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>在 <code>SpecGMRES</code> 里，4 张 GPU 并行跑不同 BF16/FP32/FP64 路径。如果早停信各自内部残差，最便宜（也最不准）的分支往往会抢先报收敛并杀掉原本能真收敛的兄弟分支。所以我们的铁律是：<strong>任何分支都不能在自己的低精度算子上宣布胜利</strong>。</p>
-            <pre><code># 投机混合精度 GMRES 的安全早停门控
-def check_candidate(x_cand, A_orig, b_orig, tol):
-    # 严禁复用低精度存储的 A_fp16 / A_bf16
+            </div>
+            <div data-lang="zh">
+              <p>在混合精度迭代求解中，假收敛指求解器基于内部残差提前判定达标并退出，但将候选解代回原始方程 <code>Ax = b</code> 后，真实残差仍远高于阈值。</p>
+              <div class="table-wrap">
+                <table class="note-table">
+                  <thead><tr><th>失效类型</th><th>成因</th><th>应对策略</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>输入舍入与溢出</strong></td>
+                      <td>FP16 在 1 附近会丢失小于 <code>2⁻¹¹</code> 的扰动，绝对值超过约 65,504 会溢出为 <code>Inf</code>；若复核残差时仍复用舍入后的矩阵，即使采用 FP64 也会得到零残差。</td>
+                      <td>按行二次幂缩放（<code>Pyramid-SpMV</code>），并用原始未舍入矩阵 <code>A</code> 做最终复核。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>正交性漂移</strong></td>
+                      <td>Arnoldi 过程中的低精度内积会削弱基向量正交性，使 Hessenberg 递推残差估计与真实残差 <code>‖b − Ax‖</code> 逐步偏离。</td>
+                      <td>在重启动边界切回 FP64 直接计算真实残差，并在 <code>SpecGMRES</code> 中适时提升精度。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>在多 GPU 并行投机执行不同精度路径时，若只依据分支内部残差早停，精度最低、计算最快的分支可能抢先终止并取消其余能真实收敛的分支。因此在停止其他工作分支前，必须基于原始未舍入矩阵计算真实残差。</p>
+              <pre><code>def check_candidate(x_cand, A_orig, b_orig, tol):
+    # 始终使用原始未舍入矩阵 A_orig 计算真实残差
     r_true = b_orig - spmv_fp64(A_orig, x_cand)
     return norm2(r_true) / norm2(b_orig) &lt;= tol</code></pre>
+            </div>
           </div>
-          <div class="comments-box" data-thread="gmres-false-convergence"></div>
-        </div>
-      </details>
+        </details>
+      </div>
     </main>
 
-    <!-- ==================== LIFE / PHOTOS PAGE (ALL 51) ==================== -->
+    <!-- ==================== LIFE (Maeve, all 51 photos, original aspect ratios) ==================== -->
     <main id="photos" class="page" hidden>
-      <div class="section-head" style="display:block;">
-        <h1><span data-lang="en">Life</span><span data-lang="zh">生活</span></h1>
+      <div class="page-head">
+        <h1>Maeve</h1>
+        <p><span data-lang="en">I love badminton, hiking, and solo travel with a camera.</span><span data-lang="zh">热爱羽毛球，也喜欢徒步和一个人背着相机出门晃荡。</span></p>
       </div>
-      <p class="page-intro" data-lang="en">I play badminton every week, love hiking, and usually travel solo with a camera. Click any photo to view it full size, or use ← / → keys.</p>
-      <p class="page-intro" data-lang="zh">每周都离不开羽毛球，也喜欢徒步、一个人背着相机出门晃荡。点开看原图，支持键盘 ← / → 切换。</p>
 
       <div class="filter-bar" role="tablist" aria-label="Filter photo gallery">
-        <button type="button" class="active" onclick="filterGallery('all', this)"><span data-lang="en">All (51)</span><span data-lang="zh">全部 (51)</span></button>
-        <button type="button" onclick="filterGallery('japan', this)"><span data-lang="en">Japan (7)</span><span data-lang="zh">日本 (7)</span></button>
-        <button type="button" onclick="filterGallery('jeju', this)"><span data-lang="en">Jeju (11)</span><span data-lang="zh">济州岛 (11)</span></button>
-        <button type="button" onclick="filterGallery('hk-macau', this)"><span data-lang="en">HK &amp; Macau (15)</span><span data-lang="zh">香港 &amp; 澳门 (15)</span></button>
-        <button type="button" onclick="filterGallery('thailand', this)"><span data-lang="en">Thailand (7)</span><span data-lang="zh">泰国 (7)</span></button>
-        <button type="button" onclick="filterGallery('photography', this)"><span data-lang="en">Photography (11)</span><span data-lang="zh">摄影 (11)</span></button>
+        <button type="button" class="active" onclick="filterGallery('all', this)"><span data-lang="en">All</span><span data-lang="zh">全部</span></button>
+        <button type="button" onclick="filterGallery('japan', this)"><span data-lang="en">Japan</span><span data-lang="zh">日本</span></button>
+        <button type="button" onclick="filterGallery('jeju', this)"><span data-lang="en">Jeju</span><span data-lang="zh">济州岛</span></button>
+        <button type="button" onclick="filterGallery('hk-macau', this)"><span data-lang="en">HK &amp; Macau</span><span data-lang="zh">香港 &amp; 澳门</span></button>
+        <button type="button" onclick="filterGallery('thailand', this)"><span data-lang="en">Thailand</span><span data-lang="zh">泰国</span></button>
+        <button type="button" onclick="filterGallery('photography', this)"><span data-lang="en">Photography</span><span data-lang="zh">摄影</span></button>
       </div>
 
       <!-- Japan (7) -->
-      <section class="gallery-group" data-group="japan">
-        <div class="gallery-group-head">
-          <h2><span data-lang="en">Japan</span><span data-lang="zh">日本</span></h2>
-          <p class="group-note"><span data-lang="en">Winter coast, Mt. Fuji, Nara deer.</span><span data-lang="zh">冬日海边、富士山、奈良小鹿。</span></p>
-        </div>
-        <div class="photos">
-          <button type="button" class="featured" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_5160.jpg" alt="Mt. Fuji across a calm winter lake" style="object-position:center 46%;"><span class="title"><span data-lang="en">Mt. Fuji across the lake</span><span data-lang="zh">湖畔看富士山</span></span><small class="note"><span data-lang="en">Cold clear afternoon with zero haze over the water.</span><span data-lang="zh">冷空气很透，湖对面整座富士山都看得很清楚。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/dji_export_20250223_photo_0002.jpg" alt="Wide panoramic view of Mt. Fuji over the lake"><span class="title"><span data-lang="en">Cloud belt over Fuji</span><span data-lang="zh">云带与雪顶</span></span><small class="note"><span data-lang="en">Pocket camera wide shot before heading back.</span><span data-lang="zh">走之前用口袋相机补的一张全景。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4968.jpg" alt="Golden afternoon light over the sea from a balcony"><span class="title"><span data-lang="en">Late sun from the balcony</span><span data-lang="zh">阳台落日</span></span><small class="note"><span data-lang="en">Just standing in the wind watching the water turn bright.</span><span data-lang="zh">站在阳台上吹了很久的海风。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/japan/IMG_4922.jpg" alt="Standing by the winter shoreline under clear blue sky"><span class="title"><span data-lang="en">Winter beach</span><span data-lang="zh">冬日海岸</span></span><small class="note"><span data-lang="en">Barely anyone on the sand, just blue sky and waves.</span><span data-lang="zh">没什么人的沙滩，天蓝得很干净。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4973.jpg" alt="Rocky cove framed between coastal cliffs at dusk"><span class="title"><span data-lang="en">Cove at dusk</span><span data-lang="zh">崖间海湾</span></span><small class="note"><span data-lang="en">Light fading between the cliffs.</span><span data-lang="zh">天快暗下来的时候刚好拐到这个口子。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4230.jpg" alt="Meeting deer under pine trees in Nara" style="object-position:50% 62%;"><span class="title"><span data-lang="en">Nara afternoon</span><span data-lang="zh">奈良午后</span></span><small class="note"><span data-lang="en">A very calm deer under the pines.</span><span data-lang="zh">遇到一只特别安静、不抢饼干的小鹿。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/japan/IMG_4222.jpg" alt="Close encounter with a small owl at a café"><span class="title"><span data-lang="en">Small owl</span><span data-lang="zh">小猫头鹰</span></span><small class="note"><span data-lang="en">Stared straight at the lens without blinking.</span><span data-lang="zh">眼睛圆溜溜的，一直在看镜头。</span></small></button>
+      <section class="gallery-group" data-group="japan" style="border-top:0;padding-top:0;">
+        <h2><span data-lang="en">Japan</span><span data-lang="zh">日本</span></h2>
+        <div class="masonry">
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_5160.jpg" alt="Mt. Fuji across a calm winter lake"><span class="title"><span data-lang="en">Mt. Fuji across the lake</span><span data-lang="zh">湖畔看富士山</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/dji_export_20250223_photo_0002.jpg" alt="Wide panoramic view of Mt. Fuji over the lake"><span class="title"><span data-lang="en">Cloud belt over Fuji</span><span data-lang="zh">云带与雪顶</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4968.jpg" alt="Golden afternoon light over the sea from a balcony"><span class="title"><span data-lang="en">Late sun from the balcony</span><span data-lang="zh">阳台落日</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4922.jpg" alt="Standing by the winter shoreline under clear blue sky"><span class="title"><span data-lang="en">Winter beach</span><span data-lang="zh">冬日海岸</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4973.jpg" alt="Rocky cove framed between coastal cliffs at dusk"><span class="title"><span data-lang="en">Cove at dusk</span><span data-lang="zh">崖间海湾</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4230.jpg" alt="Meeting deer under pine trees in Nara"><span class="title"><span data-lang="en">Nara afternoon</span><span data-lang="zh">奈良午后</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/japan/IMG_4222.jpg" alt="Close encounter with a small owl"><span class="title"><span data-lang="en">Small owl</span><span data-lang="zh">小猫头鹰</span></span></button>
         </div>
       </section>
 
-      <!-- Jeju Island (11) -->
+      <!-- Jeju (11) -->
       <section class="gallery-group" data-group="jeju">
-        <div class="gallery-group-head">
-          <h2><span data-lang="en">Jeju Island</span><span data-lang="zh">济州岛</span></h2>
-          <p class="group-note"><span data-lang="en">New Year trip, sea wind, Olle trails &amp; hand-drawn cards.</span><span data-lang="zh">新年旅行、海风、偶来小路与手绘贺卡。</span></p>
-        </div>
-        <div class="photos">
-          <button type="button" class="featured" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0936.jpg" alt="Sitting on a seawall overlooking blue water and an island in Jeju" style="object-position:center 48%;"><span class="title"><span data-lang="en">By the seawall</span><span data-lang="zh">海堤坐了一会儿</span></span><small class="note"><span data-lang="en">One of my favorite quiet afternoons on the island.</span><span data-lang="zh">那趟旅行里最喜欢的一段安静发呆时间。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="contain-soft" src="portfolio_assets/travel/jeju/IMG_1156.jpg" alt="Hand-drawn 2026 New Year greeting cards for strangers in Jeju"><span class="title"><span data-lang="en">New Year cards for strangers</span><span data-lang="zh">送给陌生人的新年贺卡</span></span><small class="note"><span data-lang="en">Hand-drawn 2026 Year of the Horse cards in English, Chinese, and Korean to hand out on my New Year trip to Jeju.</span><span data-lang="zh">新年附近去济州岛时，亲手用中英韩三语画的 2026 马年贺卡，送给路上遇到的陌生人。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/ZYX_0514.jpg" alt="Standing on volcanic rocks along the Jeju coastline"><span class="title"><span data-lang="en">Black rock shore</span><span data-lang="zh">火山岩岸</span></span><small class="note"><span data-lang="en">Wind was strong enough to mess up hair instantly.</span><span data-lang="zh">海风特别大，站稳都费劲。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/IMG_1374.jpg" alt="Snow-dusted Hallasan rising behind the Jeju coast"><span class="title"><span data-lang="en">Hallasan behind the harbor</span><span data-lang="zh">远处的汉拿山</span></span><small class="note"><span data-lang="en">Caught a rare clear view of the snow line on top.</span><span data-lang="zh">那天能见度很好，山顶还有一层薄雪。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/IMG_1507.jpg" alt="Portrait among yellow coastal blooms with the sea behind"><span class="title"><span data-lang="en">Yellow flowers by the sea</span><span data-lang="zh">海边的黄花</span></span><small class="note"><span data-lang="en">Stopped by the roadside because the colors were too good.</span><span data-lang="zh">路过觉得配色很好看就停下来拍了。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/ZYX_0342.jpg" alt="Turning back with a smile along a sunny Jeju seaside square"><span class="title"><span data-lang="en">Seaside square</span><span data-lang="zh">海岸广场</span></span><small class="note"><span data-lang="en">Mid-walk turn-around snap.</span><span data-lang="zh">边走边回头的抓拍。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ffd1e986fc43dd3ce8785209ed356abb.jpg" alt="Feeding a seagull mid-flight by the harbor" style="object-position:center 35%;"><span class="title"><span data-lang="en">Harbor seagull</span><span data-lang="zh">港口喂海鸥</span></span><small class="note"><span data-lang="en">Timed the shutter right as it swooped in.</span><span data-lang="zh">刚好卡到海鸥张翅掠过的那一秒。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0955.jpg" alt="Seabirds perched on volcanic rocks in the tide"><span class="title"><span data-lang="en">Birds on the tide rocks</span><span data-lang="zh">礁石上的海鸟</span></span><small class="note"><span data-lang="en">Three seabirds sharing the same little outpost.</span><span data-lang="zh">几只海鸟占着同一块黑礁石晒太阳。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/ZYX_1014.jpg" alt="Checking in at the Seogwipo Olle Trail station"><span class="title"><span data-lang="en">Seogwipo Olle stamp stop</span><span data-lang="zh">西归浦偶来小路</span></span><small class="note"><span data-lang="en">Collected a trail stamp along the southern route.</span><span data-lang="zh">徒步偶来小路集章打卡点。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_0883.jpg" alt="Wooden puppet and painted wind chimes by a seaside lane"><span class="title"><span data-lang="en">Street corner chimes</span><span data-lang="zh">路边风铃和木偶</span></span><small class="note"><span data-lang="en">Spotted outside a tiny shop near the coast.</span><span data-lang="zh">海边小店门口挂着的一排手绘风铃。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/jeju/IMG_0875.jpg" alt="Arriving at Jeju Airport on a rainy evening"><span class="title"><span data-lang="en">Rainy arrival</span><span data-lang="zh">落地济州机场</span></span><small class="note"><span data-lang="en">Wet pavement right after stepping out of the terminal.</span><span data-lang="zh">刚落地出来还下着小雨。</span></small></button>
+        <h2><span data-lang="en">Jeju Island</span><span data-lang="zh">济州岛</span></h2>
+        <div class="masonry">
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0936.jpg" alt="Sitting on a seawall overlooking blue water and an island in Jeju"><span class="title"><span data-lang="en">By the seawall</span><span data-lang="zh">海堤</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_1156.jpg" alt="Hand-drawn 2026 New Year greeting cards for strangers in Jeju"><span class="title"><span data-lang="en">New Year cards for strangers</span><span data-lang="zh">送给陌生人的新年贺卡</span></span><span class="note"><span data-lang="en">Hand-drawn 2026 Year of the Horse cards made for strangers in Jeju.</span><span data-lang="zh">新年附近在济州岛画给陌生人的 2026 马年贺卡。</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0514.jpg" alt="Volcanic rocks along the Jeju coastline"><span class="title"><span data-lang="en">Black rock shore</span><span data-lang="zh">火山岩岸</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_1374.jpg" alt="Snow-dusted Hallasan rising behind the Jeju coast"><span class="title"><span data-lang="en">Hallasan behind the harbor</span><span data-lang="zh">远处的汉拿山</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_1507.jpg" alt="Yellow coastal blooms with the sea behind"><span class="title"><span data-lang="en">Yellow flowers by the sea</span><span data-lang="zh">海边的黄花</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0342.jpg" alt="Sunny Jeju seaside square"><span class="title"><span data-lang="en">Seaside square</span><span data-lang="zh">海岸广场</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ffd1e986fc43dd3ce8785209ed356abb.jpg" alt="Feeding a seagull mid-flight by the harbor"><span class="title"><span data-lang="en">Harbor seagull</span><span data-lang="zh">港口海鸥</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_0955.jpg" alt="Seabirds perched on volcanic rocks in the tide"><span class="title"><span data-lang="en">Birds on tide rocks</span><span data-lang="zh">礁石海鸟</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/ZYX_1014.jpg" alt="Seogwipo Olle Trail station"><span class="title"><span data-lang="en">Seogwipo Olle Trail</span><span data-lang="zh">西归浦偶来小路</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_0883.jpg" alt="Wooden puppet and painted wind chimes"><span class="title"><span data-lang="en">Street corner chimes</span><span data-lang="zh">路边风铃和木偶</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/jeju/IMG_0875.jpg" alt="Jeju Airport on a rainy evening"><span class="title"><span data-lang="en">Rainy arrival</span><span data-lang="zh">雨夜抵达</span></span></button>
         </div>
       </section>
 
       <!-- Hong Kong & Macau (15) -->
       <section class="gallery-group" data-group="hk-macau">
-        <div class="gallery-group-head">
-          <h2><span data-lang="en">Hong Kong &amp; Macau</span><span data-lang="zh">香港 &amp; 澳门</span></h2>
-          <p class="group-note"><span data-lang="en">Hillside hikes, rain at night, harbor dogs, and journal notes.</span><span data-lang="zh">山径徒步、雨夜街头、码头小狗和手账留言。</span></p>
-        </div>
-        <div class="photos">
-          <button type="button" class="featured" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0257.jpg" alt="Warm glow of a late-night street stall in Hong Kong" style="object-position:center 55%;"><span class="title"><span data-lang="en">Late-night stall</span><span data-lang="zh">深夜小摊</span></span><small class="note"><span data-lang="en">Best kind of warm light after walking all evening.</span><span data-lang="zh">逛到很晚遇到这种亮堂堂的小摊最治愈。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0183.jpg" alt="Fluffy golden dog on the red deck of a harbor boat"><span class="title"><span data-lang="en">Harbor pup</span><span data-lang="zh">码头小狗</span></span><small class="note"><span data-lang="en">Standing guard on a bright red boat deck.</span><span data-lang="zh">站在红黄相间的船舷边笑得很开心。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0287.jpg" alt="Tangled tree roots beside a reservoir"><span class="title"><span data-lang="en">Reservoir tree roots</span><span data-lang="zh">水库边的树根</span></span><small class="note"><span data-lang="en">Halfway through a trail around the water.</span><span data-lang="zh">环水库徒步半路遇到的老树根。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2648.jpg" alt="Rain-slicked Hong Kong street with red taxis at night"><span class="title"><span data-lang="en">Red taxis after rain</span><span data-lang="zh">雨夜红色的士</span></span><small class="note"><span data-lang="en">Wet asphalt makes every streetlamp double.</span><span data-lang="zh">雨后的路面把所有灯都拉长了。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0409.jpg" alt="Macau tower and Victorian facade under overcast sky"><span class="title"><span data-lang="en">Macau skyline mix</span><span data-lang="zh">澳门街景</span></span><small class="note"><span data-lang="en">Overcast light suits these facades surprisingly well.</span><span data-lang="zh">阴天里的铁塔和欧式立面。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2726.jpg" alt="Monumental twin classical sculptures"><span class="title"><span data-lang="en">Twin sculptures</span><span data-lang="zh">双人雕塑</span></span><small class="note"><span data-lang="en">Gives a sense of scale with the person standing inside.</span><span data-lang="zh">旁边站了个人才显得这雕塑有多大。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2680.jpg" alt="Standing beside ornate gilded carvings inside a grand interior"><span class="title"><span data-lang="en">Ornate hall</span><span data-lang="zh">浮雕大厅</span></span><small class="note"><span data-lang="en">Intricate wood and stone carvings everywhere.</span><span data-lang="zh">到处都是很细密的古典浮雕。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2688.jpg" alt="Courtyard with British-style guards in Macau"><span class="title"><span data-lang="en">Courtyard photo</span><span data-lang="zh">庭院合影</span></span><small class="note"><span data-lang="en">Quick tourist shot with the guards.</span><span data-lang="zh">难得拍张标准游客照。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2702.jpg" alt="Looking up beneath a painted dome ceiling in Macau"><span class="title"><span data-lang="en">Under the dome</span><span data-lang="zh">穹顶之下</span></span><small class="note"><span data-lang="en">Looking up right before walking out.</span><span data-lang="zh">出门前抬头顺手拍了一张。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2569.jpg" alt="Macaque sitting on a railing along the hiking trail"><span class="title"><span data-lang="en">Railing macaque</span><span data-lang="zh">栏杆上的猕猴</span></span><small class="note"><span data-lang="en">Completely unbothered by hikers walking past.</span><span data-lang="zh">淡定看着所有路人从它面前走过。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2534.jpg" alt="Macaque snacking along the hillside trail"><span class="title"><span data-lang="en">Trailside snack</span><span data-lang="zh">认真吃东西</span></span><small class="note"><span data-lang="en">Too focused on its snack to look up.</span><span data-lang="zh">头都不抬，吃得特别专心。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2574.jpg" alt="Self-portrait on a green hiking trail"><span class="title"><span data-lang="en">Hiking trail</span><span data-lang="zh">徒步路上</span></span><small class="note"><span data-lang="en">Hat, pack, and a very humid climb.</span><span data-lang="zh">又闷又绿但走起来很爽的山路。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/DSC_0235.jpg" alt="Walking along a sunny green hillside trail"><span class="title"><span data-lang="en">Breezy climb</span><span data-lang="zh">山道吹风</span></span><small class="note"><span data-lang="en">Nice break halfway up the ridge.</span><span data-lang="zh">爬到半山腰吹了会儿风。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/DSC_0064.jpg" alt="Mirror photo geared up with backpack and camera"><span class="title"><span data-lang="en">Before heading out</span><span data-lang="zh">出发前</span></span><small class="note"><span data-lang="en">Standard solo-travel mirror check.</span><span data-lang="zh">背上包拿上相机，准备出门。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/hk-macau/IMG_2650.jpg" alt="Handwritten note from a fellow traveler in a journal"><span class="title"><span data-lang="en">Note in my journal</span><span data-lang="zh">手账里的留言</span></span><small class="note"><span data-lang="en">A sweet page left by someone met on the road.</span><span data-lang="zh">路上认识的朋友在本子上留的话。</span></small></button>
+        <h2><span data-lang="en">Hong Kong &amp; Macau</span><span data-lang="zh">香港 &amp; 澳门</span></h2>
+        <div class="masonry">
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0257.jpg" alt="Late-night street stall in Hong Kong"><span class="title"><span data-lang="en">Late-night stall</span><span data-lang="zh">深夜小摊</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0183.jpg" alt="Golden dog on a red harbor boat deck"><span class="title"><span data-lang="en">Harbor pup</span><span data-lang="zh">码头小狗</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0287.jpg" alt="Tree roots beside a reservoir"><span class="title"><span data-lang="en">Reservoir roots</span><span data-lang="zh">水库边的树根</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2648.jpg" alt="Rain-slicked Hong Kong street with red taxis"><span class="title"><span data-lang="en">Red taxis after rain</span><span data-lang="zh">雨夜红色的士</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0409.jpg" alt="Macau tower and facade under overcast sky"><span class="title"><span data-lang="en">Macau facades</span><span data-lang="zh">澳门街景</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2726.jpg" alt="Twin classical sculptures"><span class="title"><span data-lang="en">Twin sculptures</span><span data-lang="zh">双人雕塑</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2680.jpg" alt="Ornate gilded carvings inside a hall"><span class="title"><span data-lang="en">Ornate hall</span><span data-lang="zh">浮雕大厅</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2688.jpg" alt="Courtyard with British-style guards in Macau"><span class="title"><span data-lang="en">Courtyard photo</span><span data-lang="zh">庭院合影</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2702.jpg" alt="Painted dome ceiling in Macau"><span class="title"><span data-lang="en">Under the dome</span><span data-lang="zh">穹顶之下</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2569.jpg" alt="Macaque sitting on a railing"><span class="title"><span data-lang="en">Railing macaque</span><span data-lang="zh">栏杆上的猕猴</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2534.jpg" alt="Macaque snacking along the trail"><span class="title"><span data-lang="en">Trailside snack</span><span data-lang="zh">山道猕猴</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2574.jpg" alt="Green hiking trail self-portrait"><span class="title"><span data-lang="en">Hiking trail</span><span data-lang="zh">徒步路上</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0235.jpg" alt="Sunny green hillside trail"><span class="title"><span data-lang="en">Hillside trail</span><span data-lang="zh">山道吹风</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/DSC_0064.jpg" alt="Mirror check with backpack and camera"><span class="title"><span data-lang="en">Before heading out</span><span data-lang="zh">出发前</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/hk-macau/IMG_2650.jpg" alt="Handwritten note from a fellow traveler"><span class="title"><span data-lang="en">Note in my journal</span><span data-lang="zh">手账里的留言</span></span></button>
         </div>
       </section>
 
       <!-- Thailand (7) -->
       <section class="gallery-group" data-group="thailand">
-        <div class="gallery-group-head">
-          <h2><span data-lang="en">Thailand</span><span data-lang="zh">泰国</span></h2>
-          <p class="group-note"><span data-lang="en">Bangkok markets, tuk-tuks, river boats, and good food.</span><span data-lang="zh">曼谷夜市、嘟嘟车、水路小船和好吃的。</span></p>
-        </div>
-        <div class="photos">
-          <button type="button" class="featured" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0012.jpg" alt="Tuk-tuks lined up under neon lights in Bangkok Chinatown" style="object-position:center 55%;"><span class="title"><span data-lang="en">Yaowarat Rd. at dusk</span><span data-lang="zh">耀华力路黄昏</span></span><small class="note"><span data-lang="en">Tuk-tuks and neon signs waking up together.</span><span data-lang="zh">天刚擦黑，嘟嘟车和招牌一起亮起来了。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250624_photo_0001.jpg" alt="Market kitchen glowing with warm lantern light"><span class="title"><span data-lang="en">Market kitchen</span><span data-lang="zh">夜市厨房</span></span><small class="note"><span data-lang="en">Loud, smoky, and smelled incredible.</span><span data-lang="zh">烟火气很重，路过就被香味勾住了。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/IMG_7668.jpg" alt="Colorful Chinatown manhole cover in Bangkok"><span class="title"><span data-lang="en">Chinatown manhole art</span><span data-lang="zh">唐人街彩绘井盖</span></span><small class="note"><span data-lang="en">Looked down on Yaowarat Rd. and spotted this.</span><span data-lang="zh">低头刚好看到，画得特别精致。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0029.jpg" alt="Grilled river prawns and pad thai on a wooden table"><span class="title"><span data-lang="en">Post-walk dinner</span><span data-lang="zh">暴走后的晚餐</span></span><small class="note"><span data-lang="en">Grilled prawns, pad thai, and cold tea.</span><span data-lang="zh">烤大虾、炒河粉配冰饮，很满足。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0024.jpg" alt="Fresh watermelon along a Bangkok canal"><span class="title"><span data-lang="en">Canal-side watermelon</span><span data-lang="zh">桥边吃瓜</span></span><small class="note"><span data-lang="en">Essential survival snack in Bangkok heat.</span><span data-lang="zh">曼谷热得不行，一袋冰西瓜续命。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="top" src="portfolio_assets/travel/thailand/dji_export_20250624_photo_0014.jpg" alt="Woven sun hat on a lively Bangkok street"><span class="title"><span data-lang="en">Under the skytrain</span><span data-lang="zh">天轨下面</span></span><small class="note"><span data-lang="en">Central Bangkok mid-afternoon.</span><span data-lang="zh">下午逛到市中心天轨底下拍的。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" class="contain-soft" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0032.jpg" alt="Three-frame collage from a boat ride along Bangkok canals"><span class="title"><span data-lang="en">Boat ride collage</span><span data-lang="zh">坐船三格</span></span><small class="note"><span data-lang="en">Riding a local boat under Bangkok’s bridges.</span><span data-lang="zh">在曼谷河道上坐本地小船的记录。</span></small></button>
+        <h2><span data-lang="en">Thailand</span><span data-lang="zh">泰国</span></h2>
+        <div class="masonry">
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0012.jpg" alt="Tuk-tuks under neon lights in Bangkok Chinatown"><span class="title"><span data-lang="en">Yaowarat Rd. at dusk</span><span data-lang="zh">耀华力路黄昏</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250624_photo_0001.jpg" alt="Warm lantern-lit market kitchen"><span class="title"><span data-lang="en">Market kitchen</span><span data-lang="zh">夜市厨房</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/IMG_7668.jpg" alt="Chinatown manhole art in Bangkok"><span class="title"><span data-lang="en">Chinatown manhole art</span><span data-lang="zh">唐人街彩绘井盖</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0029.jpg" alt="Grilled prawns and pad thai"><span class="title"><span data-lang="en">Dinner</span><span data-lang="zh">泰式晚餐</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0024.jpg" alt="Watermelon along a Bangkok canal"><span class="title"><span data-lang="en">Canal-side watermelon</span><span data-lang="zh">桥边西瓜</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250624_photo_0014.jpg" alt="Under the skytrain in Bangkok"><span class="title"><span data-lang="en">Under the skytrain</span><span data-lang="zh">天轨下</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/travel/thailand/dji_export_20250626_photo_0032.jpg" alt="Boat ride collage along Bangkok canals"><span class="title"><span data-lang="en">Boat ride</span><span data-lang="zh">坐船三格</span></span></button>
         </div>
       </section>
 
       <!-- Photography (11) -->
       <section class="gallery-group" data-group="photography">
-        <div class="gallery-group-head">
-          <h2><span data-lang="en">Photography</span><span data-lang="zh">摄影</span></h2>
-          <p class="group-note"><span data-lang="en">Campus cats, birds, macro bugs &amp; quiet water.</span><span data-lang="zh">猫、水鸟、小虫子和光影。</span></p>
-        </div>
-        <div class="photos">
-          <button type="button" class="featured" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0538.jpg" alt="Solitary white goose against dark still water" style="object-position:center 48%;"><span class="title"><span data-lang="en">White goose on dark water</span><span data-lang="zh">暗水白鹅</span></span><small class="note"><span data-lang="en">Exposed for the feathers so the lake fell straight to black.</span><span data-lang="zh">压了点曝光，水面直接暗下去，只剩羽毛在亮。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0647.jpg" alt="Four white geese gliding across dark water"><span class="title"><span data-lang="en">Single file</span><span data-lang="zh">排成一排</span></span><small class="note"><span data-lang="en">Four of them cruising across the pond.</span><span data-lang="zh">四只鹅排着队从池塘中间划过去。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0713.jpg" alt="Duck wading in emerald sunlit ripples"><span class="title"><span data-lang="en">Green ripples</span><span data-lang="zh">绿水野鸭</span></span><small class="note"><span data-lang="en">Willow reflection turned the whole surface bright green.</span><span data-lang="zh">岸边柳树的倒影把整片水都染绿了。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0598.jpg" alt="Calico cat pausing in dappled shade"><span class="title"><span data-lang="en">Dappled shade</span><span data-lang="zh">树荫三花</span></span><small class="note"><span data-lang="en">Stopped for one second before bolting.</span><span data-lang="zh">就回头停了一秒，马上又跑了。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0596.jpg" alt="Two cats walking across cobblestones"><span class="title"><span data-lang="en">Two regulars</span><span data-lang="zh">两只路霸</span></span><small class="note"><span data-lang="en">Patrolling the curb together.</span><span data-lang="zh">每天都在这条路边巡逻。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0471.jpg" alt="Red dragonfly perched on a sunlit stone sphere"><span class="title"><span data-lang="en">Red dragonfly</span><span data-lang="zh">红蜻蜓</span></span><small class="note"><span data-lang="en">Sat completely still on the warm stone ball.</span><span data-lang="zh">在石球顶上停得一动不动。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0437.jpg" alt="Sparrow perched on a handlebar with an insect in its beak"><span class="title"><span data-lang="en">Breakfast catch</span><span data-lang="zh">叼着早饭</span></span><small class="note"><span data-lang="en">Borrowed a scooter handlebar as a pit stop.</span><span data-lang="zh">借停在路边的电动车把歇了一脚。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0066.jpg" alt="Single green sprout emerging from dry soil"><span class="title"><span data-lang="en">One sprout</span><span data-lang="zh">一颗嫩芽</span></span><small class="note"><span data-lang="en">Morning light hitting dry soil just right.</span><span data-lang="zh">早上斜光照在土块上刚好把它打亮。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0126.jpg" alt="Small insect resting on white garden blossoms"><span class="title"><span data-lang="en">Tiny bug in white petals</span><span data-lang="zh">花里的小虫</span></span><small class="note"><span data-lang="en">Almost missed it until reviewing the zoom.</span><span data-lang="zh">拍的时候没太注意，放大看才发现躲在里面。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0095.jpg" alt="Yellow flower glowing against dark foliage"><span class="title"><span data-lang="en">Yellow blossom</span><span data-lang="zh">小黄花</span></span><small class="note"><span data-lang="en">Brightest spot in the corner of the yard.</span><span data-lang="zh">院子角落里最亮的一点颜色。</span></small></button>
-          <button type="button" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0474.jpg" alt="Single red rose framed by green pine branches"><span class="title"><span data-lang="en">Red rose &amp; pines</span><span data-lang="zh">松枝后的红玫瑰</span></span><small class="note"><span data-lang="en">Liked the red against dark pine needles.</span><span data-lang="zh">很喜欢红花配深绿松针的色调。</span></small></button>
+        <h2><span data-lang="en">Photography</span><span data-lang="zh">摄影</span></h2>
+        <div class="masonry">
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0538.jpg" alt="White goose against dark water"><span class="title"><span data-lang="en">White goose on dark water</span><span data-lang="zh">暗水白鹅</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0647.jpg" alt="Four white geese gliding across dark water"><span class="title"><span data-lang="en">Single file</span><span data-lang="zh">排成一排</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0713.jpg" alt="Duck wading in green sunlit ripples"><span class="title"><span data-lang="en">Green ripples</span><span data-lang="zh">绿水野鸭</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0598.jpg" alt="Calico cat in dappled shade"><span class="title"><span data-lang="en">Dappled shade</span><span data-lang="zh">树荫三花</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0596.jpg" alt="Two cats walking along the curb"><span class="title"><span data-lang="en">Two regulars</span><span data-lang="zh">两只小猫</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0471.jpg" alt="Red dragonfly on a stone sphere"><span class="title"><span data-lang="en">Red dragonfly</span><span data-lang="zh">红蜻蜓</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0437.jpg" alt="Sparrow perched on a handlebar"><span class="title"><span data-lang="en">Breakfast catch</span><span data-lang="zh">麻雀</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0066.jpg" alt="Single green sprout emerging from soil"><span class="title"><span data-lang="en">One sprout</span><span data-lang="zh">一颗嫩芽</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0126.jpg" alt="Insect resting on white blossoms"><span class="title"><span data-lang="en">Tiny bug in white petals</span><span data-lang="zh">花里的小虫</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0095.jpg" alt="Yellow blossom in garden shade"><span class="title"><span data-lang="en">Yellow blossom</span><span data-lang="zh">小黄花</span></span></button>
+          <button type="button" class="photo-card" onclick="openDialog(this)"><img loading="lazy" src="portfolio_assets/photography/DSC_0474.jpg" alt="Red rose framed by pine branches"><span class="title"><span data-lang="en">Red rose &amp; pines</span><span data-lang="zh">松枝红玫瑰</span></span></button>
         </div>
       </section>
     </main>
@@ -1727,17 +1199,17 @@ def check_candidate(x_cand, A_orig, b_orig, tol):
     <!-- Footer -->
     <footer>
       <div class="footer-inner">
-        <span>© 2026 Yixue Yang (Maeve)</span>
+        <span>© 2026 <span data-lang="en">Yixue Yang</span><span data-lang="zh">杨怡雪</span></span>
         <div class="footer-links">
           <a href="https://github.com/maeveyyx" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="mailto:yyxmaeve@gmail.com">yyxmaeve@gmail.com</a>
-          <a download="Yixue_Yang_CV.pdf" href="portfolio_assets/Yixue_Yang_CV.pdf">CV (PDF)</a>
+          <a download="Yixue_Yang_CV.pdf" href="portfolio_assets/Yixue_Yang_CV.pdf">CV</a>
         </div>
       </div>
     </footer>
   </div>
 
-  <!-- Lightbox Dialog -->
+  <!-- Lightbox -->
   <dialog id="lightbox" onclick="if (event.target === this) this.close()">
     <img id="lb-img" alt="">
     <div class="bar">
@@ -1748,7 +1220,7 @@ def check_candidate(x_cand, A_orig, b_orig, tol):
       <div class="lb-actions" id="lb-actions">
         <button type="button" onclick="stepDialog(-1)" aria-label="Previous photo">←</button>
         <button type="button" onclick="stepDialog(1)" aria-label="Next photo">→</button>
-        <button type="button" onclick="document.getElementById('lightbox').close()"><span data-lang="en">Close ×</span><span data-lang="zh">关闭 ×</span></button>
+        <button type="button" onclick="document.getElementById('lightbox').close()"><span data-lang="en">Close</span><span data-lang="zh">关闭</span></button>
       </div>
     </div>
   </dialog>
@@ -1759,21 +1231,47 @@ def check_candidate(x_cand, A_orig, b_orig, tol):
 
     function showPage() {
       const hash = location.hash || '#home';
-      const homeAnchors = ['#projects', '#systems', '#publication', '#background', '#moe', '#spt', '#spec', '#pyramid'];
-      const target = homeAnchors.includes(hash) ? '#home' : hash;
+      const isWritingArticle = hash.startsWith('#writing/');
+      const homeAnchors = ['#publication', '#projects', '#systems', '#education', '#honors', '#life-preview', '#moe', '#spt', '#spec', '#pyramid'];
+      let target = '#home';
+      if (hash === '#blog' || isWritingArticle) target = '#blog';
+      else if (hash === '#photos') target = '#photos';
+      else if (hash === '#home' || homeAnchors.includes(hash)) target = '#home';
+
       document.querySelectorAll('main').forEach(el => {
         el.hidden = ('#' + el.id) !== target;
       });
       document.querySelectorAll('nav a.nav-link').forEach(link => {
         link.classList.toggle('active', link.getAttribute('href') === target);
       });
-      if (hash !== target) {
+
+      if (isWritingArticle) {
+        const slug = hash.slice(1);
+        const art = document.querySelector(`.article-item[data-slug="${slug}"]`);
+        if (art) {
+          art.open = true;
+          art.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else if (homeAnchors.includes(hash)) {
         const el = document.querySelector(hash);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        if (el) {
+          if (el.tagName === 'DETAILS') el.open = true;
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
       } else {
-        window.scrollTo({ top: 0 });
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => window.scrollTo(0, 0));
       }
     }
+
+    // Update URL hash cleanly when toggling an article in Writing
+    document.querySelectorAll('.article-item').forEach(item => {
+      item.addEventListener('toggle', () => {
+        if (item.open && !document.getElementById('blog').hidden) {
+          history.replaceState(null, '', '#' + item.dataset.slug);
+        }
+      });
+    });
 
     function applyLanguage(lang) {
       const safe = lang === 'zh' ? 'zh' : 'en';
@@ -1782,10 +1280,9 @@ def check_candidate(x_cand, A_orig, b_orig, tol):
       const btn = document.getElementById('lang-toggle');
       if (btn) btn.textContent = safe === 'zh' ? 'EN' : '中文';
       document.title = safe === 'zh'
-        ? '杨怡雪 (Maeve) — AI 基础设施与高性能计算'
-        : 'Yixue Yang (Maeve) — AI Infrastructure & HPC';
+        ? '杨怡雪 — AI 基础设施与高性能计算'
+        : 'Yixue Yang — AI Infrastructure & HPC';
       try { localStorage.setItem('maeve_lang', safe); } catch (_) {}
-      if (typeof renderAllComments === 'function') renderAllComments();
       const dlg = document.getElementById('lightbox');
       if (dlg.open && lightboxMode === 'gallery' && currentPhotoIndex >= 0) {
         const list = getVisiblePhotos();
@@ -1799,7 +1296,7 @@ def check_candidate(x_cand, A_orig, b_orig, tol):
     }
 
     function getVisiblePhotos() {
-      return Array.from(document.querySelectorAll('.gallery-group:not([hidden]) .photos button'));
+      return Array.from(document.querySelectorAll('.gallery-group:not([hidden]) .photo-card'));
     }
 
     function filterGallery(group, activeBtn) {
@@ -1870,149 +1367,24 @@ def check_candidate(x_cand, A_orig, b_orig, tol):
 
     let savedLang = 'en';
     try { savedLang = localStorage.getItem('maeve_lang') || 'en'; } catch (_) {}
-
-    const AUTHOR_PASS = 'maeve';
-    let authorUnlocked = false;
-
-    function openAuthorPanel() {
-      const panel = document.getElementById('author-panel');
-      if (!panel.hidden) { panel.hidden = true; return; }
-      if (!authorUnlocked) {
-        const lang = document.documentElement.getAttribute('data-ui') || 'en';
-        const input = prompt(lang === 'zh' ? '请输入作者口令（本地模式默认 maeve）：' : 'Enter author passphrase (default local demo: maeve):');
-        if (input === null) return;
-        if (input.trim() !== AUTHOR_PASS) {
-          alert(lang === 'zh' ? '口令不正确' : 'Incorrect passphrase');
-          return;
-        }
-        authorUnlocked = true;
-      }
-      panel.hidden = false;
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    }
-
-    function getStoredNotes() {
-      try { return JSON.parse(localStorage.getItem('maeve_notes') || '[]'); } catch (_) { return []; }
-    }
-
-    function renderCustomNotes() {
-      const host = document.getElementById('custom-notes');
-      if (!host) return;
-      const notes = getStoredNotes();
-      host.innerHTML = notes.map(n => `
-        <details class="note-card" open>
-          <summary>
-            <div class="note-meta">${escapeHtml(n.topic || 'Note')}</div>
-            <div>
-              <h3>${escapeHtml(n.title)}</h3>
-              <p>${escapeHtml(n.summary || '')}</p>
-            </div>
-            <span class="proj-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="note-body">
-            ${n.body.split(/\n+/).map(p => `<p>${escapeHtml(p)}</p>`).join('')}
-            <div class="comments-box" data-thread="custom-${escapeHtml(n.id)}"></div>
-          </div>
-        </details>
-      `).join('');
-      renderAllComments();
-    }
-
-    function publishLocalNote() {
-      const title = document.getElementById('note-title').value.trim();
-      const body = document.getElementById('note-content').value.trim();
-      if (!title || !body) return;
-      const notes = getStoredNotes();
-      notes.unshift({
-        id: Date.now().toString(36),
-        topic: document.getElementById('note-topic').value.trim() || 'Note',
-        title,
-        summary: document.getElementById('note-summary').value.trim(),
-        body
-      });
-      try { localStorage.setItem('maeve_notes', JSON.stringify(notes)); } catch (_) {}
-      document.getElementById('note-topic').value = '';
-      document.getElementById('note-title').value = '';
-      document.getElementById('note-summary').value = '';
-      document.getElementById('note-content').value = '';
-      document.getElementById('author-panel').hidden = true;
-      renderCustomNotes();
-    }
-
-    function exportHtml() {
-      const clone = document.documentElement.cloneNode(true);
-      const panel = clone.querySelector('#author-panel');
-      if (panel) panel.hidden = true;
-      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Yixue_Yang_Research.html';
-      a.click();
-    }
-
-    function getComments(thread) {
-      try { return JSON.parse(localStorage.getItem('maeve_cmt_' + thread) || '[]'); } catch (_) { return []; }
-    }
-
-    function renderAllComments() {
-      const lang = document.documentElement.getAttribute('data-ui') || 'en';
-      document.querySelectorAll('.comments-box').forEach(box => {
-        const thread = box.dataset.thread;
-        const list = getComments(thread);
-        box.innerHTML = `
-          <h4>${lang === 'zh' ? '评论' : 'Comments'} (${list.length})</h4>
-          <ul class="comment-list">
-            ${list.map(c => `
-              <li class="comment-item">
-                <div class="comment-meta"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(c.time)}</span></div>
-                <div>${escapeHtml(c.text)}</div>
-              </li>
-            `).join('')}
-          </ul>
-          <form class="comment-form" onsubmit="submitComment(event, '${thread}')">
-            <input name="name" type="text" placeholder="${lang === 'zh' ? '你的昵称' : 'Your name'}" required>
-            <input name="empty" type="text" tabindex="-1" style="display:none" aria-hidden="true">
-            <textarea name="text" placeholder="${lang === 'zh' ? '写下你的想法或问题…' : 'Leave a comment or question…'}" required></textarea>
-            <div class="submit-row">
-              <span class="comment-note">${lang === 'zh' ? '当前为本地预览评论；部署到 GitHub Pages 后可接入 Giscus 全网同步。' : 'Local preview comments; connect Giscus after deploying to GitHub Pages for live threads.'}</span>
-              <button type="submit" class="btn">${lang === 'zh' ? '发布评论' : 'Post comment'}</button>
-            </div>
-          </form>
-        `;
-      });
-    }
-
-    function submitComment(e, thread) {
-      e.preventDefault();
-      const form = e.target;
-      const name = form.name.value.trim();
-      const text = form.text.value.trim();
-      if (!name || !text) return;
-      const list = getComments(thread);
-      list.push({ name, text, time: new Date().toLocaleDateString() });
-      try { localStorage.setItem('maeve_cmt_' + thread, JSON.stringify(list)); } catch (_) {}
-      renderAllComments();
-    }
-
     applyLanguage(savedLang);
-    renderCustomNotes();
     showPage();
+    if (!location.hash || location.hash === '#home' || location.hash === '#blog' || location.hash === '#photos') {
+      setTimeout(() => window.scrollTo(0, 0), 10);
+    }
 
-    // Wrap each gallery image in a smooth zoom frame
-    document.querySelectorAll('.photos button > img').forEach(img => {
+    // Wrap Life gallery photos inside smooth zoom frames
+    document.querySelectorAll('.photo-card > img').forEach(img => {
       const frame = document.createElement('span');
       frame.className = 'img-frame';
       img.parentNode.insertBefore(frame, img);
       frame.appendChild(img);
     });
 
-    // Subtle scroll-in reveal for home sections
+    // Subtle scroll-in reveal for homepage sections
     if ('IntersectionObserver' in window) {
-      const revTargets = document.querySelectorAll('#home section');
-      revTargets.forEach(s => s.classList.add('reveal'));
+      const sections = document.querySelectorAll('#home section');
+      sections.forEach(s => s.classList.add('reveal'));
       const io = new IntersectionObserver(entries => {
         entries.forEach(ent => {
           if (ent.isIntersecting) {
@@ -2020,11 +1392,11 @@ def check_candidate(x_cand, A_orig, b_orig, tol):
             io.unobserve(ent.target);
           }
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-      revTargets.forEach(s => io.observe(s));
+      }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+      sections.forEach(s => io.observe(s));
     }
 
-    // Reading scroll progress bar
+    // Top reading progress hairline
     const progBar = document.getElementById('scroll-progress');
     window.addEventListener('scroll', () => {
       if (!progBar) return;
@@ -2032,28 +1404,6 @@ def check_candidate(x_cand, A_orig, b_orig, tol):
       const max = doc.scrollHeight - doc.clientHeight;
       progBar.style.width = max > 0 ? Math.min(100, (doc.scrollTop / max) * 100) + '%' : '0%';
     }, { passive: true });
-
-    // Smooth KPI count-up on load
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('.kpi-card strong').forEach(el => {
-        const raw = el.textContent.trim();
-        const m = raw.match(/^([\d.]+)(.*)$/);
-        if (!m) return;
-        const target = parseFloat(m[1]);
-        const suffix = m[2];
-        const decimals = (m[1].split('.')[1] || '').length;
-        const dur = 680;
-        const start = performance.now();
-        function tick(now) {
-          const t = Math.min(1, (now - start) / dur);
-          const eased = 1 - Math.pow(1 - t, 3);
-          el.textContent = (target * eased).toFixed(decimals) + suffix;
-          if (t < 1) requestAnimationFrame(tick);
-          else el.textContent = raw;
-        }
-        requestAnimationFrame(tick);
-      });
-    }
   </script>
 </body>
 </html>
