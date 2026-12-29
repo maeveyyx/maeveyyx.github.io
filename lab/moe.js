@@ -248,9 +248,11 @@
         <div class="lab-field"><label>Chunks <strong id="m-chk-v">1</strong></label><input id="m-chk" type="range" min="1" max="16" step="1" value="1"></div>
         <div class="lab-field"><label>Precision</label><select id="m-prec"><option>FP32</option><option selected>BF16</option><option>FP16</option></select></div>
         <div class="lab-field"><label>Seed</label><input id="m-seed" type="number" min="1" max="9999" value="7"></div>
-        <label class="lab-toggle"><input id="m-rep" type="checkbox"> <span id="ml-rep"></span></label>
-        <label class="lab-toggle"><input id="m-ovl" type="checkbox"> <span id="ml-ovl"></span></label>
-        <label class="lab-toggle"><input id="m-fus" type="checkbox"> <span id="ml-fus"></span></label>
+        <div class="lab-toggles-row">
+          <label class="lab-toggle"><input id="m-rep" type="checkbox"> <span id="ml-rep"></span></label>
+          <label class="lab-toggle"><input id="m-ovl" type="checkbox"> <span id="ml-ovl"></span></label>
+          <label class="lab-toggle"><input id="m-fus" type="checkbox"> <span id="ml-fus"></span></label>
+        </div>
       </div>
       <div class="lab-actions">
         <button type="button" class="lab-btn primary" id="m-run"></button>
@@ -349,9 +351,9 @@
 
     function render() {
       const zh = window.InfraScope.isZh();
-      host.querySelector("#moe-notice").textContent = zh
-        ? "浏览器分析模拟结果，非真实硬件测量数据（Simulated results. Not measured on physical hardware.）。"
-        : "Simulated results. Not measured on physical hardware. All optimizations use dependency-based modeling.";
+      host.querySelector("#m-notice, #moe-notice").textContent = zh
+        ? "注：以下均为浏览器端解析模拟结果，非真实硬件实测数据。"
+        : "Note: analytical browser simulation, not measured on physical hardware.";
       host.querySelector("#ml-rep").textContent = zh ? "动态专家复制" : "Dynamic Replication";
       host.querySelector("#ml-ovl").textContent = zh ? "通信计算重叠" : "Comm Overlap";
       host.querySelector("#ml-fus").textContent = zh ? "算子融合" : "Operator Fusion";
@@ -379,26 +381,24 @@
       host.querySelector("#m-stage").textContent = `${stepIdx + 1}/${STAGES.length} · ${zh ? st.zh : st.en}`;
 
       host.querySelector("#m-metrics").innerHTML = `
-        <div class="lab-metric"><small>${zh ? "模拟总耗时" : "Simulated Latency"}</small><strong>${res.maxEnd.toFixed(0)} μs</strong>${showBaseline ? `<span>${zh ? "基线" : "Baseline"}: ${base.maxEnd.toFixed(0)} μs</span>` : ""}</div>
-        <div class="lab-metric"><small>${zh ? "模拟加速比" : "Speedup vs. Baseline"}</small><strong>${speedup.toFixed(2)}×</strong><span>${zh ? "非固定系数" : "modeled"}</span></div>
-        <div class="lab-metric"><small>${zh ? "负载不均衡度" : "Load Imbalance"}</small><strong>${res.imbalance.toFixed(2)}</strong><span>max / avg</span></div>
-        <div class="lab-metric"><small>${zh ? "最慢设备 / 总空闲" : "Slowest / Total Idle"}</small><strong>D${res.slowest.d}</strong><span>${res.totalIdle.toFixed(0)} μs idle</span></div>
-        <div class="lab-metric"><small>${zh ? "副本显存开销" : "Replica Memory"}</small><strong>+${res.extraMemMB.toFixed(0)} MB</strong><span>${res.replicas.size} ${zh ? "个热点副本" : "replicas"}</span></div>
+        <div class="lab-metric"><small>${zh ? "总耗时" : "Latency"}</small><strong>${res.maxEnd.toFixed(0)} μs</strong>${showBaseline ? `<span>${zh ? "基线" : "Baseline"} ${base.maxEnd.toFixed(0)} μs</span>` : ""}</div>
+        <div class="lab-metric"><small>${zh ? "相对基线" : "vs. Baseline"}</small><strong>${speedup.toFixed(2)}×</strong><span>${res.nChunks > 1 ? `${res.nChunks} chunks` : (zh ? "单块执行" : "single chunk")}</span></div>
+        <div class="lab-metric"><small>${zh ? "负载均衡度" : "Imbalance"}</small><strong>${res.imbalance.toFixed(2)}</strong><span>max / mean</span></div>
+        <div class="lab-metric"><small>${zh ? "最慢设备" : "Slowest Rank"}</small><strong>D${res.slowest.d}</strong><span>${zh ? `总空闲 ${res.totalIdle.toFixed(0)} μs` : `${res.totalIdle.toFixed(0)} μs total idle`}</span></div>
+        <div class="lab-metric"><small>${zh ? "副本显存" : "Replica Mem"}</small><strong>+${res.extraMemMB.toFixed(0)} MB</strong><span>${res.replicas.size} ${zh ? "个副本" : (res.replicas.size === 1 ? "replica" : "replicas")}</span></div>
       `;
 
-      // Cluster nodes
-      host.querySelector("#m-cluster-h").innerHTML = `${zh ? "集群设备状态" : "Cluster Devices"} <span>${zh ? "悬停查看负载 · 红色为最忙设备" : "Hover for details · coral = busiest rank"}</span>`;
+      // Cluster nodes (clean, restrained — no decorative dot spam)
+      host.querySelector("#m-cluster-h").innerHTML = `${zh ? "各卡负载" : "Per-Device Load"} <span>${res.D} ${zh ? "张卡" : "ranks"} · ${res.expertsPerDev} ${zh ? "专家/卡" : "experts/rank"}</span>`;
       const maxTok = Math.max(...res.devTokens, 1);
       host.querySelector("#m-cluster").innerHTML = res.timelines.map(t => {
         const isHot = t.d === res.slowest.d && res.imbalance > 1.25;
         const pct = Math.round((t.tok / maxTok) * 100);
-        const dots = Math.min(18, Math.max(1, Math.round(pct / 6)));
         return `
           <div class="dev-node ${isHot ? "hotspot" : ""} ${stepIdx >= 2 && stepIdx <= 4 ? "active-phase" : ""}" title="Device ${t.d}: ${t.tok} tokens, ${t.commMB.toFixed(1)} MB comm, ${t.idleUs.toFixed(0)} μs idle">
             <div class="dev-head"><span>D${t.d}</span><span>${t.tok} tok</span></div>
             <div class="dev-bar"><i style="width:${pct}%"></i></div>
-            <div class="dev-stat">${zh ? "通信" : "Comm"}: ${t.commMB.toFixed(1)} MB<br>${zh ? "空闲" : "Idle"}: ${t.idleUs.toFixed(0)} μs</div>
-            <div class="dev-tokens">${"<b></b>".repeat(dots)}</div>
+            <div class="dev-stat">${zh ? "通信" : "Comm"} ${t.commMB.toFixed(1)} MB<br>${zh ? "空闲" : "Idle"} ${t.idleUs.toFixed(0)} μs</div>
           </div>
         `;
       }).join("");
@@ -406,7 +406,7 @@
       // Nsight-style timeline
       const scaleMax = showBaseline ? Math.max(res.maxEnd, base.maxEnd) : res.maxEnd;
       const colors = { copy: "#8b6fb0", perm: "#7c8594", disp: "#3b7ca5", gemm: "#274c9b", comb: "#c25934" };
-      host.querySelector("#m-tl-h").innerHTML = `${zh ? "执行时间线（类 Nsight Systems 视图）" : "Execution Timeline (Nsight-style)"} <span>${zh ? "横轴范围" : "Axis"}: 0–${scaleMax.toFixed(0)} μs · tile eff ${(res.tileEff * 100).toFixed(0)}%</span>`;
+      host.querySelector("#m-tl-h").innerHTML = `${zh ? "执行时间线" : "Execution Timeline"} <span>0–${scaleMax.toFixed(0)} μs · tile eff ${(res.tileEff * 100).toFixed(0)}%</span>`;
       host.querySelector("#m-timeline").innerHTML = res.timelines.slice(0, Math.min(8, res.D)).map(t => {
         const segs = t.segs.map(s => {
           const left = (s.s / scaleMax) * 100;
@@ -423,33 +423,65 @@
         ${state.replica ? `<span><i style="background:${colors.copy}"></i>Weight Copy</span>` : ""}
       `;
 
-      // Expert hotspots SVG bar chart
-      host.querySelector("#m-hot-h").innerHTML = `${zh ? "Expert 热点分布" : "Expert Hotspot Distribution"} <span>${res.E} experts</span>`;
-      const emax = Math.max(...res.expertTokens, 1);
-      const bw = 100 / res.E;
-      const bars = res.expertTokens.map((c, i) => {
-        const bh = (c / emax) * 90;
-        const col = res.replicas.has(i) ? "#c25934" : "#274c9b";
-        return `<rect x="${(i * bw + bw * 0.1).toFixed(2)}" y="${(96 - bh).toFixed(2)}" width="${(bw * 0.8).toFixed(2)}" height="${bh.toFixed(2)}" fill="${col}"><title>E${i}: ${c} tokens</title></rect>`;
-      }).join("");
-      host.querySelector("#m-hotspots").innerHTML = `<svg viewBox="0 0 100 100" style="width:100%;height:140px;display:block;">${bars}</svg>`;
+      // Expert hotspots SVG bar chart — full-width responsive viewBox with axes & mean line
+      const avgExpTok = (res.T * res.K) / res.E;
+      host.querySelector("#m-hot-h").innerHTML = `${zh ? "Expert 热点分布" : "Expert Token Distribution"} <span>${res.E} experts${res.replicas.size ? (zh ? " · 橙色为已复制" : " · coral = replicated") : ""}</span>`;
+      const emax = Math.max(...res.expertTokens, avgExpTok * 1.2, 1);
+      const VW = 560, VH = 230, PL = 46, PR = 14, PT = 22, PB = 30;
+      const PW = VW - PL - PR, PH = VH - PT - PB;
+      const baseLine = PT + PH;
+      const stepX = PW / res.E;
+      const barW = Math.max(2, stepX * 0.72);
+      const meanY = baseLine - (avgExpTok / emax) * PH;
+      const maxIdx = res.expertTokens.indexOf(Math.max(...res.expertTokens));
 
-      // All-to-All communication matrix
+      const yGridTicks = [0, 0.5, 1].map(f => {
+        const val = Math.round(emax * f);
+        const y = baseLine - f * PH;
+        return `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${PL + PW}" y2="${y.toFixed(1)}" stroke="${f === 0 ? "#b9bec8" : "#eceef2"}" stroke-width="1"/>
+                <text x="${PL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#6f7580">${val}</text>`;
+      }).join("");
+
+      const labelStep = res.E <= 16 ? 1 : res.E <= 32 ? 4 : 8;
+      const bars = res.expertTokens.map((c, i) => {
+        const bh = Math.max(1.5, (c / emax) * PH);
+        const x = PL + i * stepX + (stepX - barW) / 2;
+        const y = baseLine - bh;
+        const isRep = res.replicas.has(i);
+        const isPeak = i === maxIdx;
+        const col = isRep ? "#c25934" : isPeak ? "#1f3f85" : "#4a6cb3";
+        const xLbl = (i % labelStep === 0)
+          ? `<text x="${(x + barW / 2).toFixed(1)}" y="${baseLine + 17}" text-anchor="middle" font-size="10.5" fill="#6f7580">E${i}</text>`
+          : "";
+        const peakLbl = isPeak
+          ? `<text x="${Math.min(PL + PW - 18, Math.max(PL + 18, x + barW / 2)).toFixed(1)}" y="${Math.max(PT - 6, y - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="${isRep ? "#a84423" : "#1d356b"}">${c}</text>`
+          : "";
+        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5" fill="${col}"><title>E${i}: ${c} tokens${isRep ? " (replicated)" : ""}</title></rect>${xLbl}${peakLbl}`;
+      }).join("");
+
+      const meanLine = `<line x1="${PL}" y1="${meanY.toFixed(1)}" x2="${PL + PW}" y2="${meanY.toFixed(1)}" stroke="#8a909b" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="${PL + PW - 4}" y="${Math.max(PT + 11, meanY - 5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#6f7580">avg ${avgExpTok.toFixed(0)}</text>`;
+
+      host.querySelector("#m-hotspots").innerHTML = `<svg viewBox="0 0 ${VW} ${VH}" class="moe-chart-svg" role="img" aria-label="Expert token distribution">${yGridTicks}${bars}${meanLine}</svg>`;
+
+      // All-to-All communication matrix with D0..D7 row & column headers
       const showD = Math.min(res.D, 8);
-      host.querySelector("#m-mat-h").innerHTML = `${zh ? "All-to-All 通信矩阵" : "All-to-All Traffic Matrix"} <span>${showD}×${showD}</span>`;
+      host.querySelector("#m-mat-h").innerHTML = `${zh ? "All-to-All 通信矩阵" : "All-to-All Matrix"} <span>${zh ? "行=发送 · 列=接收" : "row=src · col=dst"}</span>`;
       let mmax = 1;
       for (let i = 0; i < showD; i++) for (let j = 0; j < showD; j++) mmax = Math.max(mmax, res.commMat[i][j]);
-      let cells = "";
+      let cells = `<div class="comm-hdr"></div>`;
+      for (let j = 0; j < showD; j++) cells += `<div class="comm-hdr">D${j}</div>`;
       for (let i = 0; i < showD; i++) {
+        cells += `<div class="comm-hdr">D${i}</div>`;
         for (let j = 0; j < showD; j++) {
           const v = res.commMat[i][j];
-          const a = i === j ? 0.06 : 0.08 + (v / mmax) * 0.72;
+          const a = i === j ? 0.06 : 0.07 + (v / mmax) * 0.72;
           const bg = i === j ? `rgba(140,145,155,${a})` : `rgba(39,76,155,${a})`;
           const fg = a > 0.45 && i !== j ? "#fff" : "#222428";
           cells += `<div class="comm-cell" style="background:${bg};color:${fg}" title="D${i}→D${j}: ${v} tokens">${v}</div>`;
         }
       }
-      host.querySelector("#m-matrix").innerHTML = `<div class="comm-matrix" style="grid-template-columns:repeat(${showD}, minmax(22px,1fr));">${cells}</div>`;
+      host.querySelector("#m-matrix").innerHTML = `<div class="comm-matrix" style="grid-template-columns:28px repeat(${showD}, minmax(24px,1fr));">${cells}</div>`;
 
       // Rigor notes
       host.querySelector("#m-rigor").innerHTML = zh ? `
