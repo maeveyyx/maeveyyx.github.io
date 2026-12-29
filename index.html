@@ -1802,7 +1802,6 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       <div class="footer-inner">
         <span>© 2026 <span data-lang="en">Yixue Yang</span><span data-lang="zh">杨怡雪</span></span>
         <div class="footer-links">
-          <button type="button" class="light-footer-entry" onclick="launchLightSky()"><span data-lang="en">Leave a little light</span><span data-lang="zh">留下一盏灯</span> <span class="spark">✧</span></button>
           <a href="https://github.com/maeveyyx" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="mailto:yyxmaeve@gmail.com">yyxmaeve@gmail.com</a>
           <a download="Yixue_Yang_CV.pdf" href="portfolio_assets/Yixue_Yang_CV.pdf">CV</a>
@@ -1953,7 +1952,6 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       const dlg = document.getElementById('lightbox');
       if (typeof renderPostcardContent === 'function' && document.getElementById('postcard-dialog')?.open) renderPostcardContent();
       if (window.InfraScope && window.InfraScope.initialized) window.InfraScope.refreshLang();
-      if (window.refreshLightSkyLang) window.refreshLightSkyLang();
       if (dlg.open && lightboxMode === 'gallery' && currentPhotoIndex >= 0) {
         const list = getVisiblePhotos();
         if (list[currentPhotoIndex]) syncLightboxText(list[currentPhotoIndex]);
@@ -2427,7 +2425,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       }
     }
 
-    // Lazy loaders for InfraScope Lab & Leave a Little Light
+    // Lazy loader for InfraScope Lab
     function loadCSS(href) {
       if (document.querySelector(`link[href="${href}"]`)) return;
       const l = document.createElement('link');
@@ -2457,17 +2455,6 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       await loadScript('lab/lab.js');
       if (window.InfraScope) window.InfraScope.init();
     }
-    let lightLoaded = false;
-    async function launchLightSky() {
-      loadCSS('light/light.css');
-      if (!lightLoaded) {
-        await loadScript('light/light.js');
-        lightLoaded = true;
-      }
-      if (window.openLightSky) window.openLightSky();
-    }
-    // Load tiny light CSS early only for footer star hover glow
-    loadCSS('light/light.css');
 
     applyLanguage(savedLang);
     showPage();
