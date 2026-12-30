@@ -373,6 +373,205 @@
     .sys-item p { margin: 0; font-size: 14.5px; line-height: 1.65; color: #363940; max-width: 74ch; }
     .sys-item .sys-meta { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
 
+    /* Academic Moments & Competition Photos (warm editorial story + subtle motion) */
+    .acad-lead {
+      margin: 0 0 28px;
+      max-width: 68ch;
+      font-size: 15px;
+      line-height: 1.78;
+      color: var(--muted);
+    }
+    .acad-subhead {
+      margin: 34px 0 12px;
+      font: 500 13.5px/1.3 var(--sans);
+      letter-spacing: 0.015em;
+      color: var(--ink-strong);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .acad-subhead::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+    .acad-reveal.in .acad-subhead::after,
+    .acad-reveal.in.acad-subhead::after { transform: scaleX(1); }
+    .acad-subhead .acad-years {
+      font: 400 12.5px/1 var(--mono);
+      color: var(--subtle);
+      letter-spacing: 0.04em;
+    }
+    .acad-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    /* Mirrored diptychs matched to exact natural ratios => equal heights, zero face cropping */
+    .acad-diptych {
+      display: grid;
+      grid-template-columns: 0.75fr 1.333fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .acad-diptych-flip {
+      display: grid;
+      grid-template-columns: 1.333fr 0.75fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .acad-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 4px 0 26px;
+    }
+    .acad-fig { margin: 0; }
+    .acad-shot {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #f5f6f8;
+      overflow: hidden;
+      border-radius: 3px;
+      cursor: zoom-in;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .acad-shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .acad-shot:hover { transform: translateY(-2px); }
+    .acad-shot:hover img, .acad-shot:focus-visible img {
+      transform: scale(1.024);
+      filter: brightness(1.02);
+    }
+    .acad-shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .acad-shot.r-32 { aspect-ratio: 3 / 2; }
+    .acad-shot.r-34 { aspect-ratio: 3 / 4; }
+    .acad-shot.r-43 { aspect-ratio: 4 / 3; }
+    .acad-cap {
+      margin: 9px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .acad-cap strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-strong);
+      margin-bottom: 1px;
+    }
+    .acad-cap a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(39, 76, 155, 0.28);
+    }
+    .acad-cap a:hover { border-bottom-color: var(--accent); opacity: 1; }
+    .acad-diptych-note {
+      margin: 13px 0 0;
+      max-width: 68ch;
+      font: italic 14.5px/1.72 var(--serif);
+      color: var(--muted);
+    }
+    /* Minimal chapter jump-bar (timeline anchor) */
+    .acad-index {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      margin: -8px 0 26px;
+      font: 12.5px/1.4 var(--mono);
+      color: var(--subtle);
+    }
+    .acad-index a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .acad-index a::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #c3c9d4;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .acad-index a:hover { color: var(--accent); opacity: 1; }
+    .acad-index a:hover::before { background: var(--accent); transform: scale(1.3); }
+    .acad-index .acad-sep { color: #d5d9e1; user-select: none; }
+    /* Quiet expandable verbatim postcard note */
+    .acad-letter {
+      margin: 10px 0 0;
+      max-width: 64ch;
+    }
+    .acad-letter > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font: 13px/1.4 var(--sans);
+      color: var(--accent);
+      list-style: none;
+      cursor: pointer;
+    }
+    .acad-letter > summary::-webkit-details-marker { display: none; }
+    .acad-letter > summary::after { content: " +"; font-size: 12px; color: var(--subtle); }
+    .acad-letter[open] > summary::after { content: " −"; color: var(--accent); }
+    .acad-letter-paper {
+      margin-top: 10px;
+      padding: 16px 20px;
+      background: #fdfbf6;
+      border: 1px solid #ece7dc;
+      border-radius: 2px;
+      font: 14px/1.75 var(--serif);
+      color: #2f3137;
+    }
+    .acad-letter-paper p { margin: 0 0 8px; }
+    .acad-letter-paper p:last-child { margin-bottom: 0; font-style: italic; text-align: right; color: #5b5850; }
+    .acad-bridge-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(39, 76, 155, 0.28);
+      font-style: normal;
+      font-family: var(--sans);
+      font-size: 13px;
+      margin-left: 4px;
+    }
+    .acad-bridge-link:hover { border-bottom-color: var(--accent); opacity: 1; }
+    /* Gentle scroll-reveal motion */
+    .acad-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .acad-reveal.in { opacity: 1; transform: translateY(0); }
+    .acad-reveal .acad-shot:nth-child(1) { transition-delay: 0.04s; }
+    @media (max-width: 720px) {
+      .acad-grid-2 { grid-template-columns: 1fr; gap: 20px; }
+      .acad-grid-3 { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 560px) {
+      .acad-diptych, .acad-diptych-flip { gap: 10px; }
+      .acad-diptych-note { font-size: 13.5px; }
+      .acad-cap { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .acad-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .acad-subhead::after { transform: scaleX(1) !important; transition: none !important; }
+      .acad-shot, .acad-shot img { transition: none !important; transform: none !important; }
+    }
+
     /* Education */
     .edu-list { display: grid; gap: 14px; }
     .edu-row {
@@ -1530,10 +1729,281 @@ reduce_replica_grads_if_training(replicas)</code></pre>
         </div>
       </section>
 
-      <!-- 6. Honors & Awards -->
+      <!-- 6. Academic Moments (Chronological story: 2024 ASC -> 2025 Reunions -> 2026 On Stage) -->
+      <section id="academic-moments">
+        <div class="section-head">
+          <h2><span data-lang="en">Academic Moments</span><span data-lang="zh">学术掠影</span></h2>
+        </div>
+
+        <p class="acad-lead acad-reveal">
+          <span data-lang="en">Before papers and performance timelines, supercomputing meant late nights next to a competition rack, new friends from far away, and the quiet luck of meeting people who made this field feel welcoming. Looking back, these photographs trace how I found my way here — from standing behind a team booth at ASC to stepping up for my first conference talks.</span>
+          <span data-lang="zh">在写下第一篇论文、学会分析时间线之前，超算对我来说，是赛场机柜旁熬过的长夜，是从远方认识的朋友，也是那些让我觉得这个领域格外亲切的人和瞬间。回头看，这几张照片记录了我的超算来时路——从站在竞赛展台后，慢慢走上学术会议的讲台。</span>
+        </p>
+
+        <nav class="acad-index acad-reveal" aria-label="Academic timeline">
+          <a href="#acad-jack">2024–2025 · <span data-lang="en">ASC &amp; Prof. Dongarra</span><span data-lang="zh">ASC 与 Dongarra 教授</span></a>
+          <span class="acad-sep" aria-hidden="true">/</span>
+          <a href="#acad-thai">2024–2025 · <span data-lang="en">Shanghai → Qinghai</span><span data-lang="zh">上海 → 青海</span></a>
+          <span class="acad-sep" aria-hidden="true">/</span>
+          <a href="#acad-stage">2026 · <span data-lang="en">On Stage</span><span data-lang="zh">走上讲台</span></a>
+        </nav>
+
+        <!-- Chapter 1: 2024–2025 with Professor Jack Dongarra -->
+        <div class="acad-reveal" id="acad-jack" style="scroll-margin-top:80px;">
+          <p class="acad-subhead">
+            <span class="acad-years">2024 — 2025</span>
+            <span data-lang="en">Two Years, Two Photographs</span>
+            <span data-lang="zh">两年，两张照片</span>
+          </p>
+          <div class="acad-diptych">
+            <figure class="acad-fig">
+              <button type="button" class="acad-shot r-34"
+                data-acad-idx="0"
+                data-full="portfolio_assets/academic/asc-jack-2024.webp"
+                data-title-en="ASC 2024"
+                data-title-zh="ASC 2024"
+                data-note-en="With Professor Jack Dongarra at ASC 2024 in Shanghai."
+                data-note-zh="2024 年上海 ASC 赛场，与 Jack Dongarra 教授的合影。"
+                onclick="openAcademic(this)"
+                aria-label="Open ASC 2024 photograph with Professor Jack Dongarra">
+                <img loading="lazy"
+                  src="portfolio_assets/academic/thumbnails/asc-jack-2024.webp"
+                  srcset="portfolio_assets/academic/thumbnails/asc-jack-2024.webp 640w, portfolio_assets/academic/asc-jack-2024.webp 1200w"
+                  sizes="(max-width: 720px) 34vw, 315px"
+                  width="1200" height="1600"
+                  alt="Selfie with Professor Jack Dongarra at ASC 2024">
+              </button>
+              <figcaption class="acad-cap"><strong>2024</strong></figcaption>
+            </figure>
+
+            <figure class="acad-fig">
+              <button type="button" class="acad-shot r-43"
+                data-acad-idx="1"
+                data-full="portfolio_assets/academic/asc-jack-2025.webp"
+                data-title-en="ASC 2025"
+                data-title-zh="ASC 2025"
+                data-note-en="With Professor Jack Dongarra at ASC 2025 in Qinghai, a year later."
+                data-note-zh="一年后的青海 ASC 2025 闭幕式，再次与 Jack Dongarra 教授合影。"
+                onclick="openAcademic(this)"
+                aria-label="Open ASC 2025 photograph with Professor Jack Dongarra">
+                <img loading="lazy"
+                  src="portfolio_assets/academic/thumbnails/asc-jack-2025.webp"
+                  srcset="portfolio_assets/academic/thumbnails/asc-jack-2025.webp 860w, portfolio_assets/academic/asc-jack-2025.webp 1600w"
+                  sizes="(max-width: 720px) 60vw, 560px"
+                  width="1600" height="1200"
+                  alt="Photo with Professor Jack Dongarra at the ASC 2025 closing ceremony">
+              </button>
+              <figcaption class="acad-cap"><strong>2025</strong></figcaption>
+            </figure>
+          </div>
+          <p class="acad-diptych-note">
+            <span data-lang="en">Two photographs with Professor Jack Dongarra, taken a year apart at ASC. In between, I found myself spending more and more time thinking about sparse matrices and numerical algorithms — and realizing I wanted to stay in this world a little longer.</span>
+            <span data-lang="zh">隔着整整一年，在上海和青海两次和 Jack Dongarra 教授合影。这中间的一年，我把越来越多的时间花在稀疏矩阵和数值算法上，也慢慢确定了自己真的喜欢这条路。</span>
+          </p>
+        </div>
+
+        <!-- Chapter 2: Mirrored diptych — Shanghai 2024 & Qinghai 2025 postcard to Kasetsart University friends -->
+        <div class="acad-reveal" id="acad-thai" style="scroll-margin-top:80px;">
+          <p class="acad-subhead">
+            <span class="acad-years">2024 — 2025</span>
+            <span data-lang="en">Shanghai to Qinghai · Friends from Far Away</span>
+            <span data-lang="zh">从上海到青海 · 远道而来的朋友</span>
+          </p>
+          <div class="acad-diptych-flip">
+            <figure class="acad-fig">
+              <button type="button" class="acad-shot r-43"
+                data-acad-idx="2"
+                data-full="portfolio_assets/academic/asc-kasetsart-2024.webp"
+                data-title-en="ASC 2024 · Shanghai"
+                data-title-zh="ASC 2024 · 上海"
+                data-note-en="Qinghai University and Kasetsart University teams meeting at ASC 2024 in Shanghai."
+                data-note-zh="2024 年上海 ASC，青海大学与泰国农业大学（Kasetsart University）队友在展台前合影。"
+                onclick="openAcademic(this)"
+                aria-label="Open ASC 2024 group photo with Kasetsart University friends">
+                <img loading="lazy"
+                  src="portfolio_assets/academic/thumbnails/asc-kasetsart-2024.webp"
+                  srcset="portfolio_assets/academic/thumbnails/asc-kasetsart-2024.webp 860w, portfolio_assets/academic/asc-kasetsart-2024.webp 1600w"
+                  sizes="(max-width: 720px) 60vw, 560px"
+                  width="1600" height="1200"
+                  alt="Qinghai University and Kasetsart University teams together at ASC 2024">
+              </button>
+              <figcaption class="acad-cap"><strong>2024 · <span data-lang="en">Shanghai</span><span data-lang="zh">上海</span></strong></figcaption>
+            </figure>
+
+            <figure class="acad-fig">
+              <button type="button" class="acad-shot r-34"
+                data-acad-idx="3"
+                data-full="portfolio_assets/academic/kasetsart-card-2025.webp"
+                data-title-en="ASC 2025 · Qinghai"
+                data-title-zh="ASC 2025 · 青海"
+                data-note-en="A postcard from Japan written to my Kasetsart University friends when we met again in Qinghai."
+                data-note-zh="一年后在青海重逢，写给泰国农业大学朋友的明信片（从日本带回的吉卜力贺卡）。"
+                onclick="openAcademic(this)"
+                aria-label="Open handwritten postcard to Kasetsart University friends">
+                <img loading="lazy"
+                  src="portfolio_assets/academic/thumbnails/kasetsart-card-2025.webp"
+                  srcset="portfolio_assets/academic/thumbnails/kasetsart-card-2025.webp 640w, portfolio_assets/academic/kasetsart-card-2025.webp 1200w"
+                  sizes="(max-width: 720px) 34vw, 315px"
+                  width="1200" height="1600"
+                  alt="Handwritten postcard from Maeve to Kasetsart University friends in Qinghai">
+              </button>
+              <figcaption class="acad-cap"><strong>2025 · <span data-lang="en">Qinghai</span><span data-lang="zh">青海</span></strong></figcaption>
+            </figure>
+          </div>
+          <p class="acad-diptych-note">
+            <span data-lang="en">At ASC 2024 in Shanghai, our team met friends from Kasetsart University in Thailand. When they came to Qinghai a year later, I wrote them a postcard I had brought back from Japan. Later that summer, I really did make it to Thailand — we even tried to grab dinner over Instagram, though our schedules didn’t quite line up. <a class="acad-bridge-link" href="#photos" onclick="openThailandGallery(event)">See the Thailand photos →</a></span>
+            <span data-lang="zh">2024 年在上海赛场，我们和来自泰国农业大学（Kasetsart University）的朋友一起拍下了这张合照。没想到一年后竟在青海重逢，我把从日本带回的明信片写给了他们。后来那个夏天，我真的去了泰国，我们还在 ins 上约过饭，虽然最后没能凑上时间。 <a class="acad-bridge-link" href="#photos" onclick="openThailandGallery(event)">去看看泰国的照片 →</a></span>
+          </p>
+          <details class="acad-letter">
+            <summary><span data-lang="en">Read the postcard note</span><span data-lang="zh">展开明信片原文</span></summary>
+            <div class="acad-letter-paper">
+              <p>Dear friends from Kasetsart University:</p>
+              <p>I am glad to see you again in Qinghai! I still remember our first meeting at the ASC competition in Shanghai. It feels so cordial to meet you again. This is the greeting card I brought back from my trip to Japan. I hope it can carry my blessings. I hope I can have the opportunity to visit Thailand and see you this summer!</p>
+              <p>All the best!<br>— Maeve</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Chapter 3: On Stage (2026) -->
+        <div class="acad-reveal" id="acad-stage" style="scroll-margin-top:80px;">
+          <p class="acad-subhead">
+            <span class="acad-years">2026</span>
+            <span data-lang="en">On Stage</span>
+            <span data-lang="zh">走上讲台</span>
+          </p>
+          <div class="acad-grid-2">
+            <figure class="acad-fig">
+              <button type="button" class="acad-shot r-32"
+                data-acad-idx="4"
+                data-full="portfolio_assets/academic/chinasys-2026.webp"
+                data-title-en="ChinaSys 2026"
+                data-title-zh="ChinaSys 2026"
+                data-note-en="Presenting SpecGMRES at the 30th ACM SIGOPS China Workshop on Computer Systems."
+                data-note-zh="第 30 届中国计算机系统研讨会 · SpecGMRES 学术报告"
+                onclick="openAcademic(this)"
+                aria-label="Open ChinaSys 2026 talk photograph">
+                <img loading="lazy"
+                  src="portfolio_assets/academic/thumbnails/chinasys-2026.webp"
+                  srcset="portfolio_assets/academic/thumbnails/chinasys-2026.webp 820w, portfolio_assets/academic/chinasys-2026.webp 1600w"
+                  sizes="(max-width: 720px) 92vw, 440px"
+                  width="1600" height="1067"
+                  alt="Yixue Yang presenting SpecGMRES at ChinaSys 2026">
+              </button>
+              <figcaption class="acad-cap">
+                <strong>ChinaSys 2026</strong>
+                <span data-lang="en">Presenting <a href="#spec">SpecGMRES</a> at the 30th ChinaSys Workshop.</span>
+                <span data-lang="zh">第 30 届中国计算机系统研讨会 · <a href="#spec">SpecGMRES</a> 学术报告</span>
+              </figcaption>
+            </figure>
+
+            <figure class="acad-fig">
+              <button type="button" class="acad-shot r-32"
+                data-acad-idx="5"
+                data-full="portfolio_assets/academic/hpc-china-2026.webp"
+                data-title-en="HPC China 2026"
+                data-title-zh="HPC China 2026"
+                data-note-en="Presenting SPTuner at the 2026 CCF National Annual Conference on High Performance Computing."
+                data-note-zh="2026 全国高性能计算学术大会 · SPTuner 学术报告"
+                onclick="openAcademic(this)"
+                aria-label="Open HPC China 2026 talk photograph">
+                <img loading="lazy"
+                  src="portfolio_assets/academic/thumbnails/hpc-china-2026.webp"
+                  srcset="portfolio_assets/academic/thumbnails/hpc-china-2026.webp 820w, portfolio_assets/academic/hpc-china-2026.webp 1600w"
+                  sizes="(max-width: 720px) 92vw, 440px"
+                  width="1600" height="1067"
+                  alt="Yixue Yang presenting SPTuner at HPC China 2026 in Shenzhen">
+              </button>
+              <figcaption class="acad-cap">
+                <strong>HPC China 2026</strong>
+                <span data-lang="en">Presenting <a href="#spt">SPTuner</a> at the 2026 CCF National Annual Conference on High Performance Computing.</span>
+                <span data-lang="zh">2026 全国高性能计算学术大会 · <a href="#spt">SPTuner</a> 学术报告</span>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="acad-diptych-note">
+            <span data-lang="en">From listening quietly in the audience to standing at the podium sharing my own work. Still learning, still grateful for every step along the way.</span>
+            <span data-lang="zh">从当年坐在台下仰望，到今天能站上讲台分享自己的工作。还在一路学习，也一直感谢走过的每一步。</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 7. Honors & Awards (Scheme A: Competition photos + awards list) -->
       <section id="honors">
         <div class="section-head">
           <h2><span data-lang="en">Honors &amp; Awards</span><span data-lang="zh">获奖经历</span></h2>
+        </div>
+        <div class="acad-grid-3 acad-reveal">
+          <figure class="acad-fig">
+            <button type="button" class="acad-shot r-32"
+              data-acad-idx="6"
+              data-full="portfolio_assets/academic/asc-team-2024.webp"
+              data-title-en="ASC 2024"
+              data-title-zh="ASC 2024"
+              data-note-en="ASC Student Supercomputer Challenge — Global First Prize."
+              data-note-zh="ASC 世界大学生超级计算机竞赛 · 全球一等奖"
+              onclick="openAcademic(this)"
+              aria-label="Open ASC 2024 team photograph">
+              <img loading="lazy"
+                src="portfolio_assets/academic/thumbnails/asc-team-2024.webp"
+                srcset="portfolio_assets/academic/thumbnails/asc-team-2024.webp 640w, portfolio_assets/academic/asc-team-2024.webp 1080w"
+                sizes="(max-width: 720px) 92vw, 290px"
+                width="1080" height="720"
+                alt="ASC 2024 Student Supercomputer Challenge team photograph">
+            </button>
+            <figcaption class="acad-cap">
+              <strong>ASC 2024</strong>
+              <span data-lang="en">Global First Prize</span>
+              <span data-lang="zh">世界大学生超级计算机竞赛 · 全球一等奖</span>
+            </figcaption>
+          </figure>
+
+          <figure class="acad-fig">
+            <button type="button" class="acad-shot r-32"
+              data-acad-idx="7"
+              data-full="portfolio_assets/academic/mcc-ocean-2024.webp"
+              data-title-en="MCC Ocean 2024"
+              data-title-zh="MCC Ocean 2024"
+              data-note-en="MCC Ocean Computing Challenge — National Second Prize."
+              data-note-zh="海洋计算挑战赛 · 全国二等奖"
+              onclick="openAcademic(this)"
+              aria-label="Open MCC Ocean 2024 group photograph">
+              <img loading="lazy"
+                src="portfolio_assets/academic/thumbnails/mcc-ocean-2024.webp"
+                srcset="portfolio_assets/academic/thumbnails/mcc-ocean-2024.webp 680w, portfolio_assets/academic/mcc-ocean-2024.webp 1600w"
+                sizes="(max-width: 720px) 92vw, 290px"
+                width="1600" height="1067"
+                alt="2024 MCC Ocean Computing Challenge finals group photograph">
+            </button>
+            <figcaption class="acad-cap">
+              <strong>MCC Ocean 2024</strong>
+              <span data-lang="en">National Second Prize</span>
+              <span data-lang="zh">海洋计算挑战赛 · 全国二等奖</span>
+            </figcaption>
+          </figure>
+
+          <figure class="acad-fig">
+            <button type="button" class="acad-shot r-32"
+              data-acad-idx="8"
+              data-full="portfolio_assets/academic/solverchallenge-2024.webp"
+              data-title-en="SolverChallenge 2024"
+              data-title-zh="SolverChallenge 2024"
+              data-note-en="4th Linear Solver Algorithm and Performance Optimization Competition — National Third Prize."
+              data-note-zh="线性求解器算法与性能优化竞赛 · 全国三等奖"
+              onclick="openAcademic(this)"
+              aria-label="Open SolverChallenge 2024 award ceremony photograph">
+              <img loading="lazy"
+                src="portfolio_assets/academic/thumbnails/solverchallenge-2024.webp"
+                srcset="portfolio_assets/academic/thumbnails/solverchallenge-2024.webp 680w, portfolio_assets/academic/solverchallenge-2024.webp 1600w"
+                sizes="(max-width: 720px) 92vw, 290px"
+                width="1600" height="1068"
+                alt="SolverChallenge 2024 award ceremony">
+            </button>
+            <figcaption class="acad-cap">
+              <strong>SolverChallenge 2024</strong>
+              <span data-lang="en">National Third Prize</span>
+              <span data-lang="zh">线性求解器算法与性能优化竞赛 · 全国三等奖</span>
+            </figcaption>
+          </figure>
         </div>
         <ul class="awards-list">
           <li><span class="yr">2025</span><span><span data-lang="en">China Collegiate Computing Systems Competition (Intelligent Computing Innovation / XianDao Cup) — National Third Prize</span><span data-lang="zh">全国大学生计算机系统能力大赛智能计算创新设计赛（先导杯）— 全国三等奖</span></span></li>
@@ -1958,7 +2428,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       const hashQuery = qIdx >= 0 ? rawHash.slice(qIdx + 1) : '';
       const isWritingArticle = hashPath.startsWith('#writing/');
       const isLabRoute = hashPath === '#lab' || hashPath.startsWith('#lab/');
-      const homeAnchors = ['#publication', '#projects', '#systems', '#education', '#honors', '#life-preview', '#moe', '#spt', '#spec', '#pyramid'];
+      const homeAnchors = ['#publication', '#projects', '#systems', '#education', '#academic-moments', '#honors', '#life-preview', '#moe', '#spt', '#spec', '#pyramid'];
       let target = '#home';
       if (hashPath === '#blog' || isWritingArticle) target = '#blog';
       else if (isLabRoute) target = '#lab';
@@ -2037,6 +2507,9 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       if (dlg.open && lightboxMode === 'gallery' && currentPhotoIndex >= 0) {
         const list = getVisiblePhotos();
         if (list[currentPhotoIndex]) syncLightboxText(list[currentPhotoIndex]);
+      } else if (dlg.open && lightboxMode === 'academic' && currentPhotoIndex >= 0) {
+        const list = getAcademicPhotos();
+        if (list[currentPhotoIndex]) syncAcademicText(list[currentPhotoIndex], currentPhotoIndex, list.length);
       }
     }
 
@@ -2070,8 +2543,38 @@ reduce_replica_grads_if_training(replicas)</code></pre>
       document.getElementById('lb-note').textContent = noteEl ? noteEl.textContent : '';
     }
 
+    let lastLightboxTrigger = null;
+
+    function getAcademicPhotos() {
+      return Array.from(document.querySelectorAll('.acad-shot[data-full]'));
+    }
+
+    function syncAcademicText(btn, idx, total) {
+      const lang = document.documentElement.getAttribute('data-ui') || 'en';
+      const title = btn.getAttribute(lang === 'zh' ? 'data-title-zh' : 'data-title-en') || '';
+      const note = btn.getAttribute(lang === 'zh' ? 'data-note-zh' : 'data-note-en') || '';
+      document.getElementById('lb-title').textContent = `${title}  ·  ${idx + 1} / ${total}`;
+      document.getElementById('lb-note').textContent = note;
+    }
+
+    function openAcademic(btn) {
+      lightboxMode = 'academic';
+      lastLightboxTrigger = btn;
+      const list = getAcademicPhotos();
+      currentPhotoIndex = list.indexOf(btn);
+      const fullSrc = btn.getAttribute('data-full');
+      const img = btn.querySelector('img');
+      document.getElementById('lb-img').src = fullSrc;
+      document.getElementById('lb-img').alt = img ? img.alt : '';
+      syncAcademicText(btn, currentPhotoIndex, list.length);
+      document.querySelectorAll('#lb-actions button[aria-label]').forEach(b => b.style.display = '');
+      const dlg = document.getElementById('lightbox');
+      if (!dlg.open) dlg.showModal();
+    }
+
     function openDialog(btn) {
       lightboxMode = 'gallery';
+      lastLightboxTrigger = btn;
       const list = getVisiblePhotos();
       currentPhotoIndex = list.indexOf(btn);
       const img = btn.querySelector('img');
@@ -2085,6 +2588,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
 
     function openFigure(img) {
       lightboxMode = 'figure';
+      lastLightboxTrigger = img;
       currentPhotoIndex = -1;
       document.getElementById('lb-img').src = img.src;
       document.getElementById('lb-img').alt = img.alt;
@@ -2099,11 +2603,41 @@ reduce_replica_grads_if_training(replicas)</code></pre>
     }
 
     function stepDialog(delta) {
+      if (lightboxMode === 'academic') {
+        const list = getAcademicPhotos();
+        if (!list.length) return;
+        currentPhotoIndex = (currentPhotoIndex + delta + list.length) % list.length;
+        openAcademic(list[currentPhotoIndex]);
+        return;
+      }
       if (lightboxMode !== 'gallery') return;
       const list = getVisiblePhotos();
       if (!list.length) return;
       currentPhotoIndex = (currentPhotoIndex + delta + list.length) % list.length;
       openDialog(list[currentPhotoIndex]);
+    }
+
+    // Restore keyboard focus when lightbox closes + mobile swipe navigation
+    const lbDlg = document.getElementById('lightbox');
+    if (lbDlg) {
+      lbDlg.addEventListener('close', () => {
+        if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+          lastLightboxTrigger.focus({ preventScroll: true });
+        }
+        lastLightboxTrigger = null;
+      });
+      let touchStartX = null;
+      lbDlg.addEventListener('touchstart', e => {
+        if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      lbDlg.addEventListener('touchend', e => {
+        if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 48 && (lightboxMode === 'gallery' || lightboxMode === 'academic')) {
+          stepDialog(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
     }
 
     function syncBadmintonLinks() {
@@ -2146,7 +2680,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
 
     window.addEventListener('keydown', e => {
       const dlg = document.getElementById('lightbox');
-      if (!dlg.open || lightboxMode !== 'gallery') return;
+      if (!dlg.open || (lightboxMode !== 'gallery' && lightboxMode !== 'academic')) return;
       if (e.key === 'ArrowRight') stepDialog(1);
       else if (e.key === 'ArrowLeft') stepDialog(-1);
     });
@@ -2562,6 +3096,39 @@ reduce_replica_grads_if_training(replicas)</code></pre>
         window.InfraScope.init(pendingLabRoute.expKey, pendingLabRoute.query);
       }
     }
+
+    function openThailandGallery(e) {
+      if (e) e.preventDefault();
+      location.hash = '#photos';
+      requestAnimationFrame(() => {
+        const btn = document.querySelector('.filter-bar button[onclick*="thailand"]');
+        if (btn && typeof filterGallery === 'function') {
+          filterGallery('thailand', btn);
+        }
+        const sec = document.querySelector('.gallery-group[data-group="thailand"]');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    // Gentle scroll-reveal observer for Academic Moments
+    (function () {
+      const els = document.querySelectorAll('.acad-reveal');
+      if (!els.length) return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+      els.forEach(el => io.observe(el));
+    })();
 
     applyLanguage(savedLang);
     showPage();
