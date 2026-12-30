@@ -120,7 +120,7 @@
       `;
 
       host.querySelector("#t-obs").innerHTML = zh
-        ? `<strong>观察</strong>当前 ${mode} 下，单次 Decode 读取权重 ${paramGB.toFixed(2)} GB 与平均 KV Cache ${((2 * L * B * (S + G / 2) * kvDim * kp) / 1e9).toFixed(2)} GB；理论访存耗时 ${decodeMemMs.toFixed(2)} ms ${decodeMemMs > decodeCompMs ? "高于" : "低于"} 计算耗时 ${decodeCompMs.toFixed(2)} ms（${B === 1 ? "小 Batch 时权重读取占主导" : `Batch=${B} 分摊了权重读取开销`}）。`
+        ? `<strong>观察</strong>当前 ${mode} 下，单次 Decode 读取权重 ${paramGB.toFixed(2)} GB 与平均 KV Cache ${((2 * L * B * (S + G / 2) * kvDim * kp) / 1e9).toFixed(2)} GB，理论访存耗时 ${decodeMemMs.toFixed(2)} ms ${decodeMemMs > decodeCompMs ? "高于" : "低于"} 计算耗时 ${decodeCompMs.toFixed(2)} ms（${B === 1 ? "小 Batch 时权重读取占主导" : `Batch=${B} 分摊了权重读取开销`}）。`
         : `<strong>Observation</strong>Under ${mode}, each decode step transfers ${paramGB.toFixed(2)} GB of weights plus ${((2 * L * B * (S + G / 2) * kvDim * kp) / 1e9).toFixed(2)} GB of KV cache; estimated memory time (${decodeMemMs.toFixed(2)} ms) is ${decodeMemMs > decodeCompMs ? "above" : "below"} compute time (${decodeCompMs.toFixed(2)} ms).`;
 
       host.querySelector("#t-rigor").innerHTML = zh ? `

@@ -90,7 +90,7 @@
       en: "Wide Dynamic Range Matrix", zh: "宽动态范围矩阵",
       dynRange: 9.0,
       noteEn: "Single rows mix huge and tiny entries spanning >10⁹×; scaling rescues most rows, residual/fallback recovers the rest.",
-      noteZh: "同一行内同时出现极大与极小值（跨度 >10⁹×）；仅靠单因子缩放无法兼顾，需配合残差修正或 FP32 回退。"
+      noteZh: "同一行内同时出现极大与极小值（跨度 >10⁹×），仅靠单因子缩放无法兼顾，需配合残差修正或 FP32 回退。"
     },
     custom: {
       en: "Custom Matrix", zh: "自定义矩阵",
@@ -651,7 +651,7 @@
 
       host.querySelector("#fp-hist-h").innerHTML = `${zh ? "B · IEEE 754 binary16 表示范围分布" : "B · Floating-Point Range (IEEE 754 binary16)"} <span>Row ${selectedRow}</span>`;
       host.querySelector("#fp-hist-note").textContent = showScaled
-        ? (zh ? `灰色为原始分布，蓝色为按行二次幂缩放后分布；点击左侧矩阵任意一行可查看该行平移（当前 Row ${selectedRow}，scale=${fmtSci(rScale)}）。`
+        ? (zh ? `灰色为原始分布，蓝色为按行二次幂缩放后分布。点击左侧矩阵任意一行可查看该行平移（当前 Row ${selectedRow}，scale=${fmtSci(rScale)}）。`
               : `Gray = original |aᵢⱼ|; blue = after row-wise power-of-two scaling. Click any row on the matrix to inspect its shift (Row ${selectedRow}, scale=${fmtSci(rScale)}).`)
         : (zh ? "虚线标出 binary16 的 2⁻²⁴（最小正次正规数）、2⁻¹⁴（最小正正规数）与 65504（最大有限值）。"
               : "Dashed guides mark binary16 limits: 2⁻²⁴ (min subnormal), 2⁻¹⁴ (min normal), and 65,504 (max finite).");
@@ -709,7 +709,7 @@
 
       host.querySelector("#fp-trade-h").innerHTML = `${zh ? "C · 精度–存储权衡曲线（Accuracy–Storage Trade-off）" : "C · Accuracy–Storage Trade-off"} <span>${zh ? "拖动上方 Residual Budget 查看变化" : "Adjust Residual Budget to move marker"}</span>`;
       host.querySelector("#fp-trade-note").textContent = zh
-        ? `当前残差预算 ${cfg.budget}% 时，FP16+残差修正相对 L2 误差为 ${fmtSci(curEv.relL2)}，额外存储 +${curEv.overheadPct.toFixed(1)}%；绿色圆环为当前 tol=${cfg.tol} 下的 Guarded FP32 Fallback。`
+        ? `当前残差预算 ${cfg.budget}% 时，FP16+残差修正相对 L2 误差为 ${fmtSci(curEv.relL2)}，额外存储 +${curEv.overheadPct.toFixed(1)}%。绿色圆环为当前 tol=${cfg.tol} 下的 Guarded FP32 Fallback。`
         : `At ${cfg.budget}% residual budget, FP16 + Residual Correction reaches relative L2 error ${fmtSci(curEv.relL2)} at +${curEv.overheadPct.toFixed(1)}% overhead. Green ring shows Guarded FP32 Fallback at tol=${cfg.tol}.`;
     }
 
@@ -783,7 +783,7 @@
             : `Naive FP16 triggered ${ev.overflowCount} overflow(s) to ±Inf and ${ev.zeroedCount} underflow(s) to zero, corrupting the SpMV output to Inf.`;
         } else if (ev.zeroedCount > 0) {
           obsText = zh
-            ? `当前矩阵未发生上溢，但有 ${ev.zeroedCount} 个极小非零元被舍入为零；剩余误差主要来自小值丢失与舍入。`
+            ? `当前矩阵未发生上溢，但有 ${ev.zeroedCount} 个极小非零元被舍入为零，剩余误差主要来自小值丢失与舍入。`
             : `No overflow occurs in this matrix; ${ev.zeroedCount} small entries rounded to zero, driving the remaining ${fmtSci(ev.relL2)} relative error.`;
         } else {
           obsText = zh
@@ -806,7 +806,7 @@
           : null;
         const moreThanFp32 = ev.bytesPerNnz > 4.0;
         obsText = zh
-          ? `残差修正保留了 ${ev.residualEntries} 个关键元素${dropPct !== null && dropPct > 0 ? `，相对纯行缩放将 L2 误差降低 ${dropPct.toFixed(1)}%` : ""}；当前存储 ${ev.bytesPerNnz.toFixed(2)} B/nnz${moreThanFp32 ? "（已高于直接存 FP32 的 4.00 B/nnz）" : ""}。`
+          ? `残差修正保留了 ${ev.residualEntries} 个关键元素${dropPct !== null && dropPct > 0 ? `，相对纯行缩放将 L2 误差降低 ${dropPct.toFixed(1)}%` : ""}，当前存储 ${ev.bytesPerNnz.toFixed(2)} B/nnz${moreThanFp32 ? "（已高于直接存 FP32 的 4.00 B/nnz）" : ""}。`
           : `Residual correction preserved ${ev.residualEntries} entries${dropPct !== null && dropPct > 0 ? `, reducing relative L2 error by ${dropPct.toFixed(1)}% vs. row-wise scaling alone` : ""}; storage is ${ev.bytesPerNnz.toFixed(2)} B/nnz${moreThanFp32 ? " (now exceeds storing plain FP32 at 4.00 B/nnz)" : ""}.`;
       } else if (cfg.method === "fallback") {
         const moreThanFp32 = ev.bytesPerNnz > 4.0;

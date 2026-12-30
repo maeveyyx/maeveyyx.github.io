@@ -1504,7 +1504,7 @@
           <div class="research-body">
             <h4><span data-lang="en">Motivation</span><span data-lang="zh">研究动机</span></h4>
             <p data-lang="en">In large-scale Mixture-of-Experts (MoE) layers, latency rarely tracks average FLOPs. Three bottlenecks compound across a cluster: skewed routing leaves the whole step waiting on the busiest NPU, fragmented kernels around permutation and grouped GEMMs keep hitting HBM, and All-to-All transfers during Dispatch and Combine stay exposed on the critical path.</p>
-            <p data-lang="zh">在大规模 MoE 层里，单步耗时往往取决于最慢的那张卡而不是平均算力。三个问题常常叠加在一起：路由倾斜拖慢整层同步；Permute 和 Grouped GEMM 周围的算子切得太碎，反复读写 HBM；Dispatch 和 Combine 阶段的 All-to-All 通信直接露在关键路径上。</p>
+            <p data-lang="zh">在大规模 MoE 层里，单步耗时往往取决于最慢的那张卡而不是平均算力。三个问题常常叠加在一起：路由倾斜拖慢整层同步，Permute 和 Grouped GEMM 周围的算子切得太碎、反复读写 HBM，Dispatch 和 Combine 阶段的 All-to-All 通信直接露在关键路径上。</p>
 
             <h4><span data-lang="en">Method &amp; Implementation</span><span data-lang="zh">核心方法与实现</span></h4>
             <ul data-lang="en">
@@ -1513,7 +1513,7 @@
               <li><strong>Fine-Grained HCCL Overlap:</strong> Dispatch, Combine, and local Expert GEMM are partitioned into pipelined chunks so communication for the next chunk overlaps computation on the current chunk, paired with packet alignment and coalescing/splitting strategies to preserve interconnect utilization.</li>
             </ul>
             <ul data-lang="zh">
-              <li><strong>动态专家负载均衡（EP 维度）：</strong>在 Gate 路由后在线统计各专家的 token 分布，参考 MoonEP 机制在低负载 NPU 上为热点专家部署冗余副本并预取权重；反向传播时将副本梯度归约回原设备，不改变原有路由语义。</li>
+              <li><strong>动态专家负载均衡（EP 维度）：</strong>在 Gate 路由后在线统计各专家的 token 分布，参考 MoonEP 机制在低负载 NPU 上为热点专家部署冗余副本并预取权重。反向传播时将副本梯度归约回原设备，不改变原有路由语义。</li>
               <li><strong>Triton 算子融合与片上复用：</strong>基于 Triton（Ascend 后端）融合 <em>Permute → Grouped GEMM (Gate/Up + 激活 + Down) → Unpermute</em> 连续阶段，支持可选 BF16/FP8 量化与反量化。中间张量驻留 UB/L1，配合 Cube/Vector 流水减少 GM（HBM）访存与启动开销。</li>
               <li><strong>细粒度 HCCL 通信重叠：</strong>将 Dispatch、Combine 与本地 Expert GEMM 按块切分并流水推进，使下一块通信与当前块计算重叠，同时配合包对齐与合并/切分策略提高互联带宽利用率。</li>
             </ul>
@@ -1664,7 +1664,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               <figcaption><span data-lang="en">Offline schedule selection via dynamic programming paired with online 4-GPU speculative execution and true-residual verification.</span><span data-lang="zh">SpecGMRES 的离线动态规划筛选与在线 4 GPU 并行投机执行流程。</span></figcaption>
             </figure>
 
-            <p class="research-result"><span data-lang="en"><strong>Result:</strong> In the <strong>15-matrix online evaluation</strong>, SpecGMRES achieved a <strong>1.188×</strong> geometric mean speedup (parallel 4-GPU speculation lowers wall-clock latency while consuming extra GPU compute across branches). In a separate <strong>600+ matrix study</strong>, it reported a <strong>1.45× average</strong> speedup and up to <strong>6.9× maximum</strong>.</span><span data-lang="zh"><strong>实验结果：</strong>在 <strong>15 个矩阵的在线实验</strong>中取得 <strong>1.188×</strong> 几何平均加速比（4 GPU 并行投机缩短了墙钟等待时间，同时伴随额外并行算力消耗）；在另一组 <strong>600+ 矩阵实验</strong>中，平均加速比为 <strong>1.45×</strong>，最高达到 <strong>6.9×</strong>。</span></p>
+            <p class="research-result"><span data-lang="en"><strong>Result:</strong> In the <strong>15-matrix online evaluation</strong>, SpecGMRES achieved a <strong>1.188×</strong> geometric mean speedup (parallel 4-GPU speculation lowers wall-clock latency while consuming extra GPU compute across branches). In a separate <strong>600+ matrix study</strong>, it reported a <strong>1.45× average</strong> speedup and up to <strong>6.9× maximum</strong>.</span><span data-lang="zh"><strong>实验结果：</strong>在 <strong>15 个矩阵的在线实验</strong>中取得 <strong>1.188×</strong> 几何平均加速比（4 GPU 并行投机缩短了墙钟等待时间，同时伴随额外并行算力消耗）。在另一组 <strong>600+ 矩阵实验</strong>中，平均加速比为 <strong>1.45×</strong>，最高达到 <strong>6.9×</strong>。</span></p>
           </div>
         </details>
 
@@ -1692,7 +1692,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
             </ul>
             <ul data-lang="zh">
               <li><strong>按行二次幂缩放（指数迁移）：</strong>依据每行非零元的幅值范围选取二次幂缩放因子，仅迁移指数位而不引入额外尾数舍入误差。缩放后以 FP16 存储，乘积采用 FP32 累加，并在计算结束后对行输出恢复尺度。</li>
-              <li><strong>稀疏残差修正与选择性 FP32 回退：</strong>当某行误差估计超过阈值时，执行稀疏残差修正以恢复关键条目精度；对于行内数值跨度过大的异常行，则直接回退至 FP32。</li>
+              <li><strong>稀疏残差修正与选择性 FP32 回退：</strong>当某行误差估计超过阈值时，执行稀疏残差修正以恢复关键条目精度。对于行内数值跨度过大的异常行，则直接回退至 FP32。</li>
             </ul>
 
             <figure class="research-fig">
@@ -1981,7 +1981,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               <p>I really like conferences. You usually meet people first through their papers and names; in person, you finally get to hear how they think and trade ideas face to face. Getting advice, encouragement, and even differing opinions means a lot when you’re just starting out.</p>
             </div>
             <div data-lang="zh">
-              <p>我很喜欢学术会议。平时读论文，认识一个人往往是从他的名字和工作开始的；到了现场，才有机会见到名字背后鲜活而有趣的人，听他们讲想法，也聊聊我的。刚开始做科研时，能收到建议、鼓励，甚至是不同的意见，都是很珍贵的事情。</p>
+              <p>我很喜欢学术会议。平时读论文，认识一个人往往是从他的名字和工作开始的。到了现场，才有机会见到名字背后鲜活而有趣的人，听他们讲想法，也聊聊我的。刚开始做科研时，能收到建议、鼓励，甚至是不同的意见，都是很珍贵的事情。</p>
             </div>
           </div>
         </div>
@@ -2152,7 +2152,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               <h4>时间线排查顺序</h4>
               <ol>
                 <li>先定位这一层耗时最长的 rank，对比其 token 数与集群中位数，区分负载倾斜与算子本身偏慢。</li>
-                <li>检查相邻 GEMM 之间的空隙：若空隙较宽且被 HCCL 传输覆盖，可继续尝试分块或检查流依赖；若空隙已窄但单个 GEMM 明显变慢，说明分块过细。</li>
+                <li>检查相邻 GEMM 之间的空隙：若空隙较宽且被 HCCL 传输覆盖，可继续尝试分块或检查流依赖。若空隙已窄但单个 GEMM 明显变慢，说明分块过细。</li>
                 <li>优先通过算子融合减少 GM（HBM）往返流量（将 Permute、量化、激活与 Unpermute 融至 UB/L1），再调节通信分块粒度。</li>
               </ol>
               <pre><code># 调整 chunk_size 前的排查顺序
@@ -2207,7 +2207,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
                   <tbody>
                     <tr>
                       <td><strong>输入舍入与溢出</strong></td>
-                      <td>FP16 在 1 附近会丢失小于 <code>2⁻¹¹</code> 的扰动，绝对值超过约 65,504 会溢出为 <code>Inf</code>；若复核残差时仍复用舍入后的矩阵，即使采用 FP64 也会得到零残差。</td>
+                      <td>FP16 在 1 附近会丢失小于 <code>2⁻¹¹</code> 的扰动，绝对值超过约 65,504 会溢出为 <code>Inf</code>。若复核残差时仍复用舍入后的矩阵，即使采用 FP64 也会得到零残差。</td>
                       <td>按行二次幂缩放（<code>Pyramid-SpMV</code>），并用原始未舍入矩阵 <code>A</code> 做最终复核。</td>
                     </tr>
                     <tr>
@@ -3114,7 +3114,7 @@ reduce_replica_grads_if_training(replicas)</code></pre>
         setTimeout(() => { btn.innerHTML = prev; }, 1600);
       } catch (err) {
         alert(lang === "zh"
-          ? "本地 file:// 直接打开时浏览器限制导出画布图片；部署到 GitHub Pages（https://maeveyyx.github.io/）后即可一键保存高清正反面明信片。"
+          ? "本地 file:// 直接打开时浏览器限制导出画布图片，部署到 GitHub Pages（https://maeveyyx.github.io/）后即可一键保存高清正反面明信片。"
           : "Browsers restrict canvas export from local file:// URLs. Once deployed on https://maeveyyx.github.io/, saving the high-res PNG works directly.");
       }
     }

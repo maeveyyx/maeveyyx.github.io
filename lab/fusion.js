@@ -107,7 +107,7 @@
       `;
 
       host.querySelector("#f-rigor").innerHTML = zh ? `
-        <details><summary>数学模型与局限性</summary><div class="rbody">未融合执行 3 个独立核函数，读写总量约 <code>6·N·B</code>；融合后只需读写输入输出 <code>2·N·B</code>，算术强度从 <code>3N / 6NB</code> 提升至 <code>3N / 2NB</code>。进阶模式展示当寄存器压力导致 Occupancy 下降时，有效带宽可能缩水甚至使融合变慢。</div></details>
+        <details><summary>数学模型与局限性</summary><div class="rbody">未融合执行 3 个独立核函数，读写总量约 <code>6·N·B</code>，融合后只需读写输入输出 <code>2·N·B</code>，算术强度从 <code>3N / 6NB</code> 提升至 <code>3N / 2NB</code>。进阶模式展示当寄存器压力导致 Occupancy 下降时，有效带宽可能缩水甚至使融合变慢。</div></details>
       ` : `
         <details><summary>Mathematical model &amp; limitations</summary><div class="rbody">Three unfused elementwise kernels read/write ~<code>6·N·B</code> bytes; a fused kernel transfers only <code>2·N·B</code> bytes (ignoring small broadcast scalars). Advanced mode illustrates how excessive register pressure lowers occupancy and effective memory bandwidth.</div></details>
       `;

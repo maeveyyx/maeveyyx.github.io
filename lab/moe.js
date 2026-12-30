@@ -491,7 +491,7 @@
 
       // Rigor notes
       host.querySelector("#m-rigor").innerHTML = zh ? `
-        <details><summary>工作原理与数学模型</summary><div class="rbody">使用确定性 Zipf 分布模拟路由倾斜；开启 <code>Dynamic Replication</code> 后真实克隆最热专家至最轻设备并扣除权重复制开销；<code>Load Imbalance = max_i(L_i) / mean(L)</code>；分块重叠使用依赖调度（<code>gemm_start = max(prev_gemm_end, dispatch_end)</code>），并计入每块启动开销及小 tile 利用率衰减。</div></details>
+        <details><summary>工作原理与数学模型</summary><div class="rbody">使用确定性 Zipf 分布模拟路由倾斜。开启 <code>Dynamic Replication</code> 后真实克隆最热专家至最轻设备并扣除权重复制开销。<code>Load Imbalance = max_i(L_i) / mean(L)</code>。分块重叠使用依赖调度（<code>gemm_start = max(prev_gemm_end, dispatch_end)</code>），并计入每块启动开销及小 tile 利用率衰减。</div></details>
         <details><summary>模型假设与局限性</summary><div class="rbody">假设有效互联带宽 200 GB/s、HBM 1.6 TB/s、峰值算力 250 TFLOP/s，采用代表性维度 H=2048、I=1024。真实硬件还受网络拓扑拥塞、集合通信算法与缓存复用影响。</div></details>
       ` : `
         <details><summary>How it works &amp; mathematical model</summary><div class="rbody">Deterministic Zipf routing generates token skew. Enabling replication clones hottest experts onto the lightest ranks and bills weight-copy latency and extra memory. <code>Load Imbalance = max_i(L_i) / mean(L)</code>. Overlap uses a dependency-based chunk pipeline (<code>gemm_start = max(prev_gemm_end, dispatch_end)</code>) with per-chunk launch overhead and tile efficiency decay.</div></details>

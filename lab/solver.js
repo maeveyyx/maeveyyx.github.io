@@ -15,7 +15,7 @@
     spd: {
       en: "SPD (Symmetric Positive Definite)", zh: "对称正定 (SPD)",
       noteEn: "CG is valid and cheap per iteration; AMG converges in fewest steps but carries a higher setup cost.",
-      noteZh: "CG 合法且单步开销低；AMG 迭代步数最少，但预处理构建成本较高。"
+      noteZh: "CG 合法且单步开销低，AMG 迭代步数最少，但预处理构建成本较高。"
     },
     nonsym: {
       en: "Nonsymmetric", zh: "非对称矩阵",
@@ -25,7 +25,7 @@
     ill: {
       en: "Ill-conditioned", zh: "病态矩阵",
       noteEn: "Unpreconditioned solvers stall early; ILU/AMG dominate despite higher setup overhead.",
-      noteZh: "无预条件组合很快陷入停滞；虽然 ILU/AMG 构建更慢，但总体求解时间显著更短。"
+      noteZh: "无预条件组合很快陷入停滞。虽然 ILU/AMG 构建更慢，但总体求解时间显著更短。"
     },
     diag: {
       en: "Diagonally Dominant", zh: "对角占优矩阵",

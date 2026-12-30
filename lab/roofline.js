@@ -53,7 +53,7 @@
         return Math.min(24, flops / Math.max(1, mem));
       },
       noteEn: "Autoregressive decode streams the KV cache for each generated token; increasing batch size or using lower KV precision shifts it slightly right.",
-      noteZh: "Decode 每生成一个 Token 都要扫描 KV Cache；增大 Batch 或降低 KV 精度可略微右移算术强度。"
+      noteZh: "Decode 每生成一个 Token 都要扫描 KV Cache，增大 Batch 或降低 KV 精度可略微右移算术强度。"
     },
     elem: {
       en: "Elementwise (ReLU+Add)", zh: "Elementwise 逐元素算子",
@@ -62,7 +62,7 @@
         return 1 / (2 * bytes);
       },
       noteEn: "Elementwise ops do minimal math per byte moved; operator fusion removes intermediate HBM round-trips rather than raising peak FLOPs.",
-      noteZh: "逐元素算子每字节计算量极少；优化核心是通过算子融合消除中间结果回写 HBM，而不是追算力。"
+      noteZh: "逐元素算子每字节计算量极少，优化核心是通过算子融合消除中间结果回写 HBM，而不是追算力。"
     }
   };
 
@@ -281,7 +281,7 @@
         </div>
       `;
       host.querySelector("#rf-obs").innerHTML = zh
-        ? `<strong>观察</strong>当前拐点为 ${fmtAI(ridge)} FLOP/B；${op.zh} 处于${isCompute ? "算力受限区" : "访存受限区"}（AI = ${fmtAI(ai)}），理论上界为 ${fmtP(perf)} TFLOP/s。${isCompute ? "继续提高算术强度不会再抬高理论上限。" : `距拐点还差 ${(ridge / Math.max(1e-6, ai)).toFixed(1)}×，优先减少访存字节或提升数据复用更有收益。`}`
+        ? `<strong>观察</strong>当前拐点为 ${fmtAI(ridge)} FLOP/B，${op.zh} 处于${isCompute ? "算力受限区" : "访存受限区"}（AI = ${fmtAI(ai)}），理论上界为 ${fmtP(perf)} TFLOP/s。${isCompute ? "继续提高算术强度不会再抬高理论上限。" : `距拐点还差 ${(ridge / Math.max(1e-6, ai)).toFixed(1)}×，优先减少访存字节或提升数据复用更有收益。`}`
         : `<strong>Observation</strong>With ridge point ${fmtAI(ridge)} FLOP/B, ${op.en} is ${isCompute ? "compute-bound" : "memory-bound"} (AI = ${fmtAI(ai)}), capped theoretically at ${fmtP(perf)} TFLOP/s. ${isCompute ? "Raising AI further will not increase the ceiling." : `It sits ${(ridge / Math.max(1e-6, ai)).toFixed(1)}× below the ridge, so reducing bytes moved matters most.`}`;
 
       // Build Roofline SVG
@@ -364,7 +364,7 @@
 
       host.querySelector("#rf-op-note").textContent = (zh ? op.noteZh : op.noteEn) +
         (manualAI !== null
-          ? (zh ? "（当前正在手动拖动 AI；点击上方算子或调整 Batch 可重置为公式值。）" : " (Manual AI override active; pick an operator or adjust Batch to snap back to analytical estimate.)")
+          ? (zh ? "（当前正在手动拖动 AI，点击上方算子或调整 Batch 可重置为公式值。）" : " (Manual AI override active; pick an operator or adjust Batch to snap back to analytical estimate.)")
           : "");
 
       host.querySelector("#rf-rigor").innerHTML = zh ? `
