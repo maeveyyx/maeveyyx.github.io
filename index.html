@@ -483,6 +483,24 @@
       font: italic 14.5px/1.72 var(--serif);
       color: var(--muted);
     }
+    .acad-story {
+      margin: 15px 0 0;
+      max-width: 66ch;
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: var(--muted);
+    }
+    .acad-story p { margin: 0 0 10px; }
+    .acad-story p:last-child { margin-bottom: 0; }
+    .acad-story blockquote {
+      margin: 10px 0 12px;
+      padding: 4px 0 4px 14px;
+      border-left: 2px solid #d5dbe6;
+      font: italic 14.5px/1.72 var(--serif);
+      color: #363a42;
+    }
+    .acad-lead p { margin: 0 0 9px; }
+    .acad-lead p:last-child { margin-bottom: 0; }
     /* Minimal chapter jump-bar (timeline anchor) */
     .acad-index {
       display: flex;
@@ -1729,23 +1747,31 @@ reduce_replica_grads_if_training(replicas)</code></pre>
         </div>
       </section>
 
-      <!-- 6. Academic Moments (Chronological story: 2024 ASC -> 2025 Reunions -> 2026 On Stage) -->
+      <!-- 6. The Path So Far (Chronological story: 2024 ASC -> 2025 Reunions -> 2026 On Stage) -->
       <section id="academic-moments">
         <div class="section-head">
-          <h2><span data-lang="en">Academic Moments</span><span data-lang="zh">学术掠影</span></h2>
+          <h2><span data-lang="en">The Path So Far</span><span data-lang="zh">来时路</span></h2>
         </div>
 
-        <p class="acad-lead acad-reveal">
-          <span data-lang="en">A few photos from competitions, conferences, and friends I met along the way. Starting from ASC, meeting good people made it easy to keep going.</span>
-          <span data-lang="zh">这里收着几张这几年打比赛、开会和见朋友的照片。从 ASC 第一次接触超算开始，遇到了一些很好的人，也慢慢顺着这条路做到了现在。</span>
-        </p>
+        <div class="acad-lead acad-reveal">
+          <div data-lang="en">
+            <p>I actually started out studying bioengineering. Later I switched to computer science, joined ASC during undergrad, and ended up finding high-performance computing.</p>
+            <p>Looking back, some of the most important choices in life don’t come with a long-term plan at the moment you make them.</p>
+            <p>I’m glad I made those choices anyway. They led me to a field I genuinely enjoy, and to many people I really admire.</p>
+          </div>
+          <div data-lang="zh">
+            <p>其实我最初的专业是生物工程。后来转到了计算机专业，又在本科期间参加了 ASC，就这样接触到了高性能计算。</p>
+            <p>现在想想，人生中有些很重要的选择，做决定的那一刻，其实并没有想得那么远。</p>
+            <p>很庆幸当时的自己做了这些选择。让我有机会去探索一个很有意思的领域，也认识了许多我非常欣赏的人。</p>
+          </div>
+        </div>
 
         <nav class="acad-index acad-reveal" aria-label="Academic timeline">
-          <a href="#acad-jack">2024–2025 · <span data-lang="en">ASC &amp; Prof. Dongarra</span><span data-lang="zh">ASC 与 Dongarra 教授</span></a>
+          <a href="#acad-jack">2024–2025 · <span data-lang="en">Two Years, Two Photographs</span><span data-lang="zh">两年，两张照片</span></a>
           <span class="acad-sep" aria-hidden="true">/</span>
-          <a href="#acad-thai">2024–2025 · <span data-lang="en">Shanghai → Qinghai</span><span data-lang="zh">上海 → 青海</span></a>
+          <a href="#acad-thai">2024–2025 · <span data-lang="en">Friends from Far Away</span><span data-lang="zh">远道而来的朋友</span></a>
           <span class="acad-sep" aria-hidden="true">/</span>
-          <a href="#acad-stage">2026 · <span data-lang="en">Talks</span><span data-lang="zh">会议报告</span></a>
+          <a href="#acad-stage">2026 · <span data-lang="en">On Stage</span><span data-lang="zh">学术报告</span></a>
         </nav>
 
         <!-- Chapter 1: 2024–2025 with Professor Jack Dongarra -->
@@ -1796,18 +1822,30 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               <figcaption class="acad-cap"><strong>2025</strong></figcaption>
             </figure>
           </div>
-          <p class="acad-diptych-note">
-            <span data-lang="en">Two photos with Professor Jack Dongarra, a year apart in Shanghai and Qinghai. Spent most of that year working on sparse matrices and solvers, and felt a lot more at home the second time around.</span>
-            <span data-lang="zh">2024 和 2025 年，在上海和青海两次遇到 Jack Dongarra 教授。中间这一年一直在折腾稀疏矩阵和求解器，再拍照的时候，心里踏实了不少。</span>
-          </p>
+          <div class="acad-story">
+            <div data-lang="en">
+              <p>These are probably my two favorite photos from undergrad.</p>
+              <p>In Shanghai in 2024 and Qinghai in 2025, I was lucky enough to meet Professor Jack Dongarra at ASC two years in a row.</p>
+              <p>When we took the first photo, I hadn’t started doing research yet. I certainly didn’t expect to spend so much time later thinking about sparse matrices, iterative solvers, and mixed-precision computing.</p>
+              <p>Today I can read papers that used to go right over my head, and I’ve started finding problems of my own that I want to solve.</p>
+              <p>I wonder when there will be a third photo. I hope by then I’ll have some work worth telling him about.</p>
+            </div>
+            <div data-lang="zh">
+              <p>这大概是我本科期间最喜欢的两张合影了。</p>
+              <p>2024 年在上海，2025 年在青海，连续两年有幸在 ASC 见到了 Jack Dongarra 教授。</p>
+              <p>第一次合影的时候，我还没有开始做科研，更不会想到，后来自己会花这么多时间研究稀疏矩阵、迭代求解器和混合精度计算。</p>
+              <p>现在的我能够读懂一些当时还看不懂的论文，也开始有了自己想要解决的问题。</p>
+              <p>不知道什么时候会有第三张合影呢？希望到那个时候，我已经有了一些值得向他介绍的工作。</p>
+            </div>
+          </div>
         </div>
 
         <!-- Chapter 2: Mirrored diptych — Shanghai 2024 & Qinghai 2025 postcard to Kasetsart University friends -->
         <div class="acad-reveal" id="acad-thai" style="scroll-margin-top:80px;">
           <p class="acad-subhead">
             <span class="acad-years">2024 — 2025</span>
-            <span data-lang="en">Shanghai to Qinghai · Friends from Far Away</span>
-            <span data-lang="zh">从上海到青海 · 远道而来的朋友</span>
+            <span data-lang="en">Friends from Far Away</span>
+            <span data-lang="zh">远道而来的朋友</span>
           </p>
           <div class="acad-diptych-flip">
             <figure class="acad-fig">
@@ -1850,10 +1888,26 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               <figcaption class="acad-cap"><strong>2025 · <span data-lang="en">Qinghai</span><span data-lang="zh">青海</span></strong></figcaption>
             </figure>
           </div>
-          <p class="acad-diptych-note">
-            <span data-lang="en">Met friends from Kasetsart University at ASC 2024 in Shanghai, and ran into them again in Qinghai a year later. I gave them a postcard I had picked up in Japan. Later that summer I made it to Thailand and we tried to grab dinner on Instagram, though our schedules never quite lined up. <a class="acad-bridge-link" href="#photos" onclick="openThailandGallery(event)">See the Thailand photos →</a></span>
-            <span data-lang="zh">2024 年在上海 ASC 认识了泰国农业大学（Kasetsart University）的朋友。一年后在青海又碰到，顺手把从日本带回来的明信片写给了他们。后来那个夏天我真的去了泰国，还在 ins 上约了饭，可惜没凑上时间。 <a class="acad-bridge-link" href="#photos" onclick="openThailandGallery(event)">去看看泰国的照片 →</a></span>
-          </p>
+          <div class="acad-story">
+            <div data-lang="en">
+              <p>Another thing I love about international competitions is meeting people my own age from around the world.</p>
+              <p>In Shanghai in 2024, we met friends from Kasetsart University in Thailand. The following year, ASC happened to be hosted at my alma mater, Qinghai University, and we got to meet again.</p>
+              <p>I gave them a postcard I had brought back from Japan, and wrote:</p>
+              <blockquote>I hope I can have the opportunity to visit Thailand and see you this summer!</blockquote>
+              <p>I really love this postcard. When I wrote that sentence, it was still just a wish — and that summer, I really did go to Thailand.</p>
+              <p>We even tried to grab dinner over Instagram while I was there, though our schedules didn’t line up. I guess that’s a good excuse to visit Thailand again.</p>
+              <p><a class="acad-bridge-link" style="margin-left:0;" href="#photos" onclick="openThailandGallery(event)">Here are some photos from that summer in Thailand. ↗</a></p>
+            </div>
+            <div data-lang="zh">
+              <p>参加国际竞赛还有一件很令我开心的事情，就是有机会认识来自世界各地的同龄人。</p>
+              <p>2024 年在上海，我们认识了来自泰国农业大学的朋友们。第二年，ASC 恰好在我的母校青海大学举办，于是我们又见面了。</p>
+              <p>我送给他们一张从日本带回来的明信片，上面写着：</p>
+              <blockquote>I hope I can have the opportunity to visit Thailand and see you this summer!</blockquote>
+              <p>很喜欢这张明信片。因为写下这句话的时候，我还只是有这样一个想法，而那个夏天，我真的去了泰国。</p>
+              <p>后来我们还在 Instagram 上约了饭，可惜没能凑上时间。看来还有再去一次泰国的理由。</p>
+              <p><a class="acad-bridge-link" style="margin-left:0;" href="#photos" onclick="openThailandGallery(event)">这是那个夏天，我在泰国拍下的一些照片。↗</a></p>
+            </div>
+          </div>
           <details class="acad-letter">
             <summary><span data-lang="en">Read the postcard note</span><span data-lang="zh">展开明信片原文</span></summary>
             <div class="acad-letter-paper">
@@ -1864,12 +1918,12 @@ reduce_replica_grads_if_training(replicas)</code></pre>
           </details>
         </div>
 
-        <!-- Chapter 3: Talks (2026) -->
+        <!-- Chapter 3: On Stage (2026) -->
         <div class="acad-reveal" id="acad-stage" style="scroll-margin-top:80px;">
           <p class="acad-subhead">
             <span class="acad-years">2026</span>
-            <span data-lang="en">Talks</span>
-            <span data-lang="zh">会议报告</span>
+            <span data-lang="en">On Stage</span>
+            <span data-lang="zh">学术报告</span>
           </p>
           <div class="acad-grid-2">
             <figure class="acad-fig">
@@ -1920,17 +1974,31 @@ reduce_replica_grads_if_training(replicas)</code></pre>
               </figcaption>
             </figure>
           </div>
-          <p class="acad-diptych-note">
-            <span data-lang="en">Shared SpecGMRES at ChinaSys and SPTuner at HPC China in 2026. Still learning.</span>
-            <span data-lang="zh">2026 年在 ChinaSys 和 HPC China 分享了 SpecGMRES 和 SPTuner 的工作，还在继续学。</span>
-          </p>
+          <div class="acad-story">
+            <div data-lang="en">
+              <p>This year, I had the chance to present the work my collaborators and I did at ChinaSys and HPC China.</p>
+              <p>I really like academic conferences. Normally, when reading papers, you first get to know someone through their name and their work. At a conference, you finally get to meet the people behind those names, hear how they think, and share a bit of your own.</p>
+              <p>As a student just starting out in research, getting advice, encouragement, and even differing opinions means a lot.</p>
+              <p>I hope to keep bringing work I care about to more places, and to meet more interesting people along the way.</p>
+            </div>
+            <div data-lang="zh">
+              <p>这一年，我有机会在 ChinaSys 和 HPC China 分享了自己与合作者们的研究工作。</p>
+              <p>我很喜欢学术会议。平时读论文的时候，认识一个人往往是从他的名字和研究工作开始的。到了会议现场，才有机会见到这些名字背后鲜活而有趣的人，听他们讲自己的想法，也和他们聊聊我的。</p>
+              <p>作为一名刚刚开始科研生涯的学生，能够得到一些建议、鼓励，甚至是不同的意见，对我来说都是很珍贵的事情。</p>
+              <p>期待以后能够带着更多自己喜欢的工作，去更多地方，认识更多有趣的人。</p>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- 7. Honors & Awards (Scheme A: Competition photos + awards list) -->
       <section id="honors">
         <div class="section-head">
-          <h2><span data-lang="en">Honors &amp; Awards</span><span data-lang="zh">获奖经历</span></h2>
+          <h2><span data-lang="en">Honors &amp; Awards</span><span data-lang="zh">荣誉与竞赛</span></h2>
+        </div>
+        <div class="acad-lead acad-reveal" style="margin-bottom:22px;">
+          <p data-lang="en">A big part of my college years went into competitions. If I had to name the best thing they gave me, it would be finding a research direction I want to stick with in my early twenties, and meeting a group of people who enjoy it just as much.</p>
+          <p data-lang="zh">我的大学生活里，有很大一部分时间都花在了各类竞赛上。如果要说这些比赛带给我最重要的东西，大概是让我在二十岁出头的时候，就找到了自己愿意长期投入的研究方向，也遇到了一群同样喜欢这件事情的人。</p>
         </div>
         <div class="acad-grid-3 acad-reveal">
           <figure class="acad-fig">
